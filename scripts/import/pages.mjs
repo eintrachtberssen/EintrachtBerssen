@@ -49,7 +49,6 @@ async function toMarkdown(page, imgDir, MIRROR, { dropFirstImage = false } = {})
 const PAGES = [
   ['verein/chronik.html', 'chronik'],
   ['verein/sportgelaende.html', 'sportgelaende'],
-  ['verein/anfahrt.html', 'anfahrt'],
   ['verein/belegungsplan.html', 'belegungsplan'],
   ['impressum.html', 'impressum'],
   ['datenschutzerklaerung.html', 'datenschutz'],

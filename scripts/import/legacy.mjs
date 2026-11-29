@@ -49,6 +49,7 @@ export function mapLegacyUrl(oldPath) {
   if (p === '/impressum.html') return '/impressum/';
   if (p === '/datenschutzerklaerung.html') return '/datenschutz/';
   if (p === '/verein/intern.html') return '/';
+  if (p === '/verein/anfahrt.html') return '/verein/sportgelaende/'; // Anfahrt-Seite entfernt
   const foto = /^\/verein\/fotos\/(\d{4})\/(.+)\.html$/.exec(p);
   if (foto) return `/verein/fotos/${foto[1]}-${foto[2]}/`;
   const verein = /^\/verein\/([a-z-]+)\.html$/.exec(p);

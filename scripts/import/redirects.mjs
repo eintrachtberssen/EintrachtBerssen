@@ -10,5 +10,7 @@ for (const p of paths) {
   if (!to) throw new Error(`Keine Weiterleitung für ${p}`);
   out[p] = to;
 }
+// Entfernte Seiten der neuen Homepage
+out['/verein/anfahrt/index.html'] = '/verein/sportgelaende/';
 writeFileSync('src/data/redirects.json', JSON.stringify(out, null, 2) + '\n');
 console.log(`${Object.keys(out).length} Weiterleitungen`);

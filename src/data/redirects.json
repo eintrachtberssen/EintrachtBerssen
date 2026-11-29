@@ -180,7 +180,7 @@
   "/sportabteilungen/tennis/tennis-termine.html": "/sport/tennis/",
   "/sportabteilungen/tennis/tennis-vorstand.html": "/sport/tennis/",
   "/sportabteilungen/volleyball.html": "/sport/volleyball/",
-  "/verein/anfahrt.html": "/verein/anfahrt/",
+  "/verein/anfahrt.html": "/verein/sportgelaende/",
   "/verein/belegungsplan.html": "/verein/belegungsplan/",
   "/verein/chronik.html": "/verein/chronik/",
   "/verein/downloads.html": "/verein/downloads/",
@@ -198,5 +198,6 @@
   "/verein/fotos/2026/legendenspiel.html": "/verein/fotos/2026-legendenspiel/",
   "/verein/sportgelaende.html": "/verein/sportgelaende/",
   "/verein/vorstand.html": "/verein/vorstand/",
-  "/verein/intern.html": "/"
+  "/verein/intern.html": "/",
+  "/verein/anfahrt/index.html": "/verein/sportgelaende/"
 }

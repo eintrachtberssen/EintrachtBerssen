@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import raw from '../../data/sportgelaende.json';
 import { sportgelaendeSchema } from '../../lib/schemas';
 import { url } from '../../lib/url';
+import { SITE } from '../../data/site';
 
 const data = sportgelaendeSchema.parse(raw);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
@@ -52,10 +53,10 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').
     <div class="container cta">
       <div>
         <h2>Besuch uns am Platz</h2>
-        <p class="muted">Am Schützenplatz, 49777 Klein Berssen – wer wann wo trainiert, steht im Belegungsplan.</p>
+        <p class="muted">{SITE.address.join(', ')} – wer wann wo trainiert, steht im Belegungsplan.</p>
       </div>
       <div class="cta__btns">
-        <a class="btn" href={url('/verein/anfahrt/')}>Anfahrt</a>
+        <a class="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.address.join(', '))}`} rel="noopener" target="_blank">Route planen</a>
         <a class="btn btn--ghost" href={url('/verein/belegungsplan/')}>Belegungsplan</a>
       </div>
     </div>

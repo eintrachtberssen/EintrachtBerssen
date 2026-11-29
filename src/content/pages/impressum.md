@@ -3,7 +3,7 @@ title: "Impressum"
 ---
 
 **SV Eintracht Berssen 1946 e.V.**  
-Zum Sportzentrum  
+Zum Sportzentrum 6  
 49777 Klein Berssen  
   
 **Telefon:** +49 (0)5965/899  

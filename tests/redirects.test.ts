@@ -9,7 +9,7 @@ const legacy = readFileSync('tests/fixtures/legacy-paths.txt', 'utf8').split('\n
 const posts = new Set(readdirSync('src/content/posts').map((f) => f.replace(/\.md$/, '')));
 const galleries = new Set(readdirSync('src/content/galleries').map((f) => f.replace(/\.md$/, '')));
 const sections = new Set(flattenSections().map((s) => `/sport/${s.path.join('/')}/`));
-const STATIC = new Set(['/', '/aktuelles/', '/kontakt/', '/sport/', '/verein/', '/verein/vorstand/', '/verein/chronik/', '/verein/fotos/', '/verein/sportgelaende/', '/verein/belegungsplan/', '/verein/anfahrt/', '/verein/downloads/', '/impressum/', '/datenschutz/', '/spielplan/']);
+const STATIC = new Set(['/', '/aktuelles/', '/kontakt/', '/sport/', '/verein/', '/verein/vorstand/', '/verein/chronik/', '/verein/fotos/', '/verein/sportgelaende/', '/verein/belegungsplan/', '/verein/downloads/', '/impressum/', '/datenschutz/', '/spielplan/']);
 
 function routeExists(p: string): boolean {
   const post = /^\/beitrag\/([^/]+)\/$/.exec(p);
@@ -29,6 +29,10 @@ describe('mapLegacyUrl', () => {
   });
   it('sends removed notices to the news overview', () => {
     expect(mapLegacyUrl('/179-einladung-zur-generalversammlung-2026.html')).toBe('/aktuelles/');
+  });
+  it('sends the removed Anfahrt page (old and new address) to the Sportgelände page', () => {
+    expect(mapLegacyUrl('/verein/anfahrt.html')).toBe('/verein/sportgelaende/');
+    expect(JSON.parse(readFileSync('src/data/redirects.json', 'utf8'))['/verein/anfahrt/index.html']).toBe('/verein/sportgelaende/');
   });
   it('maps renamed team pages', () => {
     expect(mapLegacyUrl('/sportabteilungen/fussball/juniorinnen/c-jugend.html')).toBe('/sport/fussball/juniorinnen/c-juniorinnen/');

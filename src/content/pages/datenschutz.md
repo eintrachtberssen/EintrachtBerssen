@@ -7,7 +7,7 @@ In dieser Datenschutzerklärung informieren wir Sie über die Verarbeitung perso
 ## Verantwortlicher
 
 SV Eintracht Berssen 1946 e.V.  
-Zum Sportzentrum, 49777 Klein Berssen
+Zum Sportzentrum 6, 49777 Klein Berssen
 
 Ansprechpartner für den Datenschutz:  
 Sebastian Untiedt (1. Vorsitzender)  
@@ -43,7 +43,6 @@ Einige Seiten enthalten Inhalte externer Anbieter. Diese werden **erst geladen, 
 
 **YouTube (Videos in Beiträgen):** Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir binden Videos im „erweiterten Datenschutzmodus“ (youtube-nocookie.com) ein. Einzelheiten in der [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
-**Google Maps (Anfahrt):** Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Einzelheiten in der [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
 ## Links zu anderen Websites
 
