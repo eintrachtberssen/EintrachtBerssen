@@ -8,7 +8,7 @@ const isActive = (href: string) => current.startsWith(url(href));
   <div class="container bar">
     <a class="brand" href={url('/')} aria-label={`${SITE.name} – Startseite`}>
       <img src={url('/images/site/wappen.png')} alt="" width="44" height="50" />
-      <span><strong>Eintracht</strong> Berssen</span>
+      <span><strong>SV Eintracht</strong> Berssen <span class="brand__year">1946</span></span>
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
       <span></span><span></span><span></span>
@@ -54,6 +54,8 @@ const isActive = (href: string) => current.startsWith(url(href));
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 1.15rem; letter-spacing: -0.01em; }
   .brand img { width: 38px; height: auto; }
   .brand strong { color: var(--red); font-weight: 800; }
+  .brand__year { font-weight: 400; color: var(--ink-3); }
+  @media (max-width: 400px) { .brand { font-size: 1rem; gap: 8px; } }
   .nav ul { list-style: none; margin: 0; padding: 0; }
   .nav > ul { display: flex; gap: 4px; }
   .nav a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.97rem; }
