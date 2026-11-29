@@ -4,6 +4,11 @@ date: 2026-11-27
 tags:
   - Verein
   - Veranstaltung
+image: /images/uploads/IMG_3657.jpg
+gallery:
+  - /images/uploads/IMG_3657-1.jpg
+  - /images/uploads/IMG_3648.jpg
+  - /images/uploads/IMG_3647.jpg
 ---
 Nach vielen Jahren war es im Oktober endlich wieder so weit: Wir durften wieder einen Sportlerball feiern. Unter dem Motto „Rot-Weiße Nacht“ kamen Vereinsmitglieder, Freunde und Unterstützer zusammen, und wir sind sehr froh, dass diese Tradition wieder auflebt.
 
