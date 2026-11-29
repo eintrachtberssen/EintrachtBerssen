@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import raw from '../../data/belegung.json';
 import { belegungSchema, DAYS, assignLanes, axisRange, toMinutes, teamKind, clubKey, type Entry, type Day } from '../../lib/belegung';
 import { SITE } from '../../data/site';
+import RichText from '../../components/RichText.astro';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -92,7 +93,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
       <div>
         <div class="club">{SITE.legalName}</div>
         <h1>{title}</h1>
-        {area.intro && <p class="intro">{area.intro}</p>}
+        {area.intro && <p class="intro"><RichText text={area.intro} /></p>}
       </div>
       <div class="right">
         {area.season && <div class="season">{area.season}</div>}
@@ -133,7 +134,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
           <><span><i class="berssen"></i>Eintracht Berssen</span><span><i class="hueven"></i>SV Eisten/Hüven</span><span><i class="stavern"></i>SV Stavern</span></>
         )}
       </div>
-      {area.notes.length > 0 && <ul class="notes">{area.notes.map((n) => <li>{n}</li>)}</ul>}
+      {area.notes.length > 0 && <ul class="notes">{area.notes.map((n) => <li><RichText text={n} /></li>)}</ul>}
       <div class="meta">Immer aktuell online:<br /><b>{site}</b></div>
     </footer>
   </div>

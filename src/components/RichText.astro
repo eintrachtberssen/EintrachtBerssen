@@ -1,0 +1,12 @@
+---
+// Freitext mit Zeilenumbrüchen (<br> oder Enter) und klickbaren Links, sonst reiner Text.
+import { textLines } from '../lib/text';
+interface Props { text: string }
+const lines = textLines(Astro.props.text);
+---
+{lines.map((line, i) => (
+  <>
+    {i > 0 && <br />}
+    {line.map((s) => (s.href ? <a href={s.href} rel="noopener" target="_blank">{s.text}</a> : s.text))}
+  </>
+))}

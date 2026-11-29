@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import WeekPlan from '../../components/WeekPlan.astro';
+import RichText from '../../components/RichText.astro';
 import raw from '../../data/belegung.json';
 import { belegungSchema } from '../../lib/belegung';
 import { BELEGUNG_PDFS } from '../../data/generated-downloads';
@@ -25,7 +26,7 @@ const { platz, halle } = belegungSchema.parse(raw);
       <div class="head">
         <div>
           <h2>{platz.title ?? 'Fußballplätze'}</h2>
-          {platz.intro && <p class="muted">{platz.intro}</p>}
+          {platz.intro && <p class="muted"><RichText text={platz.intro} /></p>}
         </div>
         <ul class="legend" aria-label="Legende">
           <li><span class="sw sw--jugend"></span>Junioren & Juniorinnen</li>
@@ -41,7 +42,7 @@ const { platz, halle } = belegungSchema.parse(raw);
       <div class="head">
         <div>
           <h2>{halle.title ?? 'Turnhalle'} {halle.season && <span class="season">{halle.season}</span>}</h2>
-          {halle.intro && <p class="muted">{halle.intro}</p>}
+          {halle.intro && <p class="muted"><RichText text={halle.intro} /></p>}
         </div>
         <ul class="legend" aria-label="Legende">
           <li><span class="sw sw--berssen"></span>Eintracht Berssen</li>
@@ -53,7 +54,7 @@ const { platz, halle } = belegungSchema.parse(raw);
       {halle.notes.length > 0 && (
         <aside class="rules card">
           <h3>Hinweise zur Halle</h3>
-          <ul>{halle.notes.map((n) => <li>{n}</li>)}</ul>
+          <ul>{halle.notes.map((n) => <li><RichText text={n} /></li>)}</ul>
         </aside>
       )}
     </div>

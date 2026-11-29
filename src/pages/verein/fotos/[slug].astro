@@ -4,7 +4,8 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Gallery from '../../../components/Gallery.astro';
 import { url } from '../../../lib/url';
-import { albumImages, linkify } from '../../../lib/gallery';
+import { albumImages } from '../../../lib/gallery';
+import RichText from '../../../components/RichText.astro';
 export async function getStaticPaths() {
   return (await getCollection('galleries')).map((album) => ({ params: { slug: album.id }, props: { album } }));
 }
@@ -15,7 +16,7 @@ const images = albumImages(album.id, album.data.images);
   <PageHero title={album.data.title} lead={images.length ? `${album.data.year} · ${images.length} Bilder` : `${album.data.year}`} crumbs={[{ label: 'Verein', href: '/verein/' }, { label: 'Fotos', href: '/verein/fotos/' }]} />
   <section class="section">
     <div class="container">
-      {album.data.description && <p class="album-text">{linkify(album.data.description).map((p) => (p.href ? <a href={p.href} rel="noopener" target="_blank">{p.text}</a> : p.text))}</p>}
+      {album.data.description && <p class="album-text"><RichText text={album.data.description} /></p>}
       {images.length ? <Gallery images={images} title={album.data.title} /> : <p class="muted">Fotos folgen.</p>}
     </div>
   </section>
