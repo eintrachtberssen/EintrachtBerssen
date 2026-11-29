@@ -28,7 +28,7 @@ const hasText = Boolean(entry?.body?.trim());
 const base = `/sport/${path.join('/')}/`;
 // Abschnitte abwechselnd weiß/grau: Intro → Mannschaften → Spielplan → Neues → Ansprechpartner
 const hasIntro = hasText || Boolean(trainingHtml);
-const teamsAlt = hasIntro;
+const teamsAlt = hasIntro && !Astro.slots.has('belegung');
 const spielplanAlt = section.children ? !teamsAlt : hasIntro;
 ---
 <PageHero title={section.title} crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} image={entry?.data.image} />
@@ -44,6 +44,12 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
         </aside>
       )}
     </div>
+  </section>
+)}
+
+{Astro.slots.has('belegung') && (
+  <section class="section section--alt" id="belegung">
+    <div class="container"><slot name="belegung" /></div>
   </section>
 )}
 
@@ -106,7 +112,7 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
   .tile { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 700; transition: 0.15s; }
   .tile:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); box-shadow: var(--shadow); }
   .tile__go { color: var(--red); }
-  #spielplan { scroll-margin-top: 80px; }
+  #spielplan, #belegung { scroll-margin-top: 80px; }
   .spielplan { max-width: none; margin-bottom: 24px; }
   .spielplan :global(table) { min-width: min(100%, 560px); }
   .empty { padding: 28px; }

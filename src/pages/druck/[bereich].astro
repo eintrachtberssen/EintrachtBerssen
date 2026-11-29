@@ -2,38 +2,37 @@
 // Druckansicht des Belegungsplans (A4 quer) – Quelle für die PDFs (scripts/belegung-pdf.mjs).
 import '@fontsource-variable/inter';
 import raw from '../../data/belegung.json';
-import { belegungSchema, DAYS, assignLanes, axisRange, toMinutes, teamKind, clubKey, type Entry, type Day } from '../../lib/belegung';
+import { belegungSchema, DAYS, assignLanes, axisRange, toMinutes, teamKind, clubKey, type Entry, type Day, type Mode } from '../../lib/belegung';
 import { SITE } from '../../data/site';
 import RichText from '../../components/RichText.astro';
 import { url } from '../../lib/url';
 
 export function getStaticPaths() {
-  return [{ params: { bereich: 'platz' } }, { params: { bereich: 'halle' } }];
+  return [{ params: { bereich: 'platz' } }, { params: { bereich: 'tennis' } }, { params: { bereich: 'halle' } }];
 }
-const mode = Astro.params.bereich as 'platz' | 'halle';
+const mode = Astro.params.bereich as Mode;
 const data = belegungSchema.parse(raw);
-const area = mode === 'platz' ? data.platz : data.halle;
+const area = data[mode];
 const entries = area.entries;
 const days = DAYS.filter((d, i) => i < 5 || entries.some((e) => e.day === d)) as Day[];
 const [h0, h1] = axisRange(entries);
 const span = (h1 - h0) * 60;
 const hours = Array.from({ length: h1 - h0 + 1 }, (_, i) => h0 + i);
 
-// Unterspalten je Tag: Fußball nach Platz, Halle eine Spalte
-const placesOf = (day: Day) =>
-  mode === 'platz' ? [...new Set(entries.filter((e) => e.day === day).map((e) => e.place ?? '–'))].sort() : [''];
-const allPlaces = mode === 'platz' ? [...new Set(entries.map((e) => e.place ?? '–'))].sort() : [''];
+// Unterspalten je Tag: Fußball/Tennis nach Platz (sofern Plätze eingetragen sind), Halle eine Spalte
+const byPlace = mode !== 'halle' && entries.some((e) => e.place);
+const allPlaces = byPlace ? [...new Set(entries.map((e) => e.place ?? '–'))].sort() : [''];
 const cols = days.map((day) => ({
   day,
-  places: (mode === 'platz' ? allPlaces : placesOf(day)).map((place) => {
-    const list = entries.filter((e) => e.day === day && (mode === 'halle' || (e.place ?? '–') === place));
+  places: allPlaces.map((place) => {
+    const list = entries.filter((e) => e.day === day && (!byPlace || (e.place ?? '–') === place));
     return { place, ...assignLanes(list) };
   }),
 }));
-const color = (e: Entry) => (mode === 'platz' ? teamKind(e.team) : /^(belegt|schulsport)$/i.test(e.team) ? 'blocked' : clubKey(e.club));
+const color = (e: Entry) => (mode !== 'halle' ? teamKind(e.team) : /^(belegt|schulsport)$/i.test(e.team) ? 'blocked' : clubKey(e.club));
 const top = (e: Entry) => ((toMinutes(e.from) - h0 * 60) / span) * 100;
 const height = (e: Entry) => ((toMinutes(e.to) - toMinutes(e.from)) / span) * 100;
-const title = mode === 'platz' ? 'Belegungsplan Fußballplätze' : `Belegungsplan ${area.title ?? 'Turnhalle'}`;
+const title = `Belegungsplan ${area.title ?? { platz: 'Fußballplätze', tennis: 'Tennisplätze', halle: 'Turnhalle' }[mode]}`;
 const stand = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' }).format(new Date());
 const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
@@ -106,7 +105,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
       {cols.map((c) => (
         <div>
           <div class="dayhead">{c.day}</div>
-          {mode === 'platz' && <div class="subhead">{c.places.map((p) => <span style={`flex: ${Math.max(p.lanes, 1) + 1}`}>{p.place}</span>)}</div>}
+          {byPlace && <div class="subhead">{c.places.map((p) => <span style={`flex: ${Math.max(p.lanes, 1) + 1}`}>{p.place}</span>)}</div>}
         </div>
       ))}
       <div class="axis">{hours.map((h, i) => <span style={`top: ${(i / (h1 - h0)) * 100}%`}>{String(h).padStart(2, '0')}:00</span>)}</div>
@@ -130,6 +129,8 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
       <div class="legend">
         {mode === 'platz' ? (
           <><span><i class="jugend"></i>Junioren & Juniorinnen</span><span><i class="senioren"></i>Herren & Damen</span></>
+        ) : mode === 'tennis' ? (
+          <><span><i class="jugend"></i>Kinder & Jugend</span><span><i class="senioren"></i>Damen & Herren</span></>
         ) : (
           <><span><i class="berssen"></i>Eintracht Berssen</span><span><i class="hueven"></i>SV Eisten/Hüven</span><span><i class="stavern"></i>SV Stavern</span></>
         )}

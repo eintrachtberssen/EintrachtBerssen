@@ -37,7 +37,9 @@ const area = z
   .transform((a) => ({ title: a?.title, season: a?.season, intro: a?.intro, notes: a?.notes ?? [], entries: (a?.entries ?? []).filter(valid) as Entry[] }));
 
 /** Belegungsplan (src/data/belegung.json), tolerant gegenüber Eingabefehlern aus der Eingabemaske. */
-export const belegungSchema = z.object({ platz: area, halle: area });
+export const belegungSchema = z.object({ platz: area, tennis: area, halle: area });
+
+export type Mode = 'platz' | 'tennis' | 'halle';
 
 export function byDay(entries: Entry[], days: readonly Day[]): { day: Day; entries: Entry[] }[] {
   return days.map((day) => ({
@@ -47,7 +49,7 @@ export function byDay(entries: Entry[], days: readonly Day[]): { day: Day; entri
 }
 
 export function teamKind(team: string): 'jugend' | 'senioren' {
-  return /junior|jugend|minikicker|minis|bambini/i.test(team) ? 'jugend' : 'senioren';
+  return /junior|jugend|kinder|minikicker|minis|bambini/i.test(team) ? 'jugend' : 'senioren';
 }
 
 export function clubKey(club: string | undefined): 'berssen' | 'stavern' | 'hueven' | 'other' {

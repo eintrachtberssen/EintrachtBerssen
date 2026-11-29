@@ -9,6 +9,13 @@ import { getPosts } from '../../lib/content';
 import { postsForTags } from '../../lib/posts';
 import { parseFussballdeWidget } from '../../lib/fussballde';
 import { SITE } from '../../data/site';
+import WeekPlan from '../../components/WeekPlan.astro';
+import BelegungLegend from '../../components/BelegungLegend.astro';
+import RichText from '../../components/RichText.astro';
+import belegungRaw from '../../data/belegung.json';
+import { belegungSchema } from '../../lib/belegung';
+import { BELEGUNG_PDFS } from '../../data/generated-downloads';
+import { url } from '../../lib/url';
 
 export const getStaticPaths = (() =>
   flattenSections().map(({ path, section }) => ({ params: { path: path.join('/') }, props: { path, section } }))) satisfies GetStaticPaths;
@@ -22,6 +29,9 @@ const trainingHtml = entry?.data.training ? await marked.parse(entry.data.traini
 const spielplanHtml = entry?.data.spielplan ? await marked.parse(entry.data.spielplan) : undefined;
 const widget = parseFussballdeWidget(entry?.data.fussballde);
 const widgetLink = section.slug === 'fussball' ? SITE.fussballdeClub : undefined;
+// Tennis: Platzbelegung direkt unter der Beschreibung
+const tennis = section.slug === 'tennis' ? belegungSchema.parse(belegungRaw).tennis : undefined;
+const tennisPdf = BELEGUNG_PDFS.find((d) => d.href.includes('Tennis'));
 const crumbs = path.slice(0, -1).map((_, i) => {
   const p = path.slice(0, i + 1);
   return { label: findSection(p)!.title, href: `/sport/${p.join('/')}/` };
@@ -30,5 +40,24 @@ const crumbs = path.slice(0, -1).map((_, i) => {
 <Base title={section.title} image={entry?.data.image}>
   <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} widgetLink={widgetLink} crumbs={crumbs}>
     {Content && <Content />}
+    {tennis && tennis.entries.length > 0 && (
+      <Fragment slot="belegung">
+        <div class="section-head">
+          <div><h2>Platzbelegung {tennis.season && <span class="season">{tennis.season}</span>}</h2>{tennis.intro && <p class="muted bel-intro"><RichText text={tennis.intro} /></p>}</div>
+          <BelegungLegend mode="tennis" />
+        </div>
+        <WeekPlan entries={tennis.entries} mode="tennis" />
+        <p class="bel-links">
+          {tennisPdf && <a class="link-arrow" href={url(tennisPdf.href)} download>PDF herunterladen</a>}
+          <a class="link-arrow" href={url('/verein/belegungsplan/#tennis')}>Alle Belegungspläne</a>
+        </p>
+      </Fragment>
+    )}
   </SectionView>
 </Base>
+
+<style>
+  .season { font-size: 0.85rem; font-weight: 700; background: var(--red); color: #fff; padding: 4px 12px; border-radius: 999px; letter-spacing: 0; vertical-align: middle; }
+  .bel-intro { margin: 6px 0 0; max-width: 60ch; }
+  .bel-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 0; }
+</style>

@@ -3,17 +3,19 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import WeekPlan from '../../components/WeekPlan.astro';
 import RichText from '../../components/RichText.astro';
+import BelegungLegend from '../../components/BelegungLegend.astro';
 import raw from '../../data/belegung.json';
 import { belegungSchema } from '../../lib/belegung';
 import { BELEGUNG_PDFS } from '../../data/generated-downloads';
 import { url } from '../../lib/url';
 
-const { platz, halle } = belegungSchema.parse(raw);
+const { platz, tennis, halle } = belegungSchema.parse(raw);
 ---
-<Base title="Belegungsplan" description="Trainingszeiten auf den Fußballplätzen und in der Turnhalle Klein Berssen.">
-  <PageHero title="Belegungsplan" lead="Wer trainiert wann – auf unseren Fußballplätzen und in der Turnhalle Klein Berssen." crumbs={[{ label: 'Verein', href: '/verein/' }]}>
+<Base title="Belegungsplan" description="Trainingszeiten auf den Fußballplätzen, den Tennisplätzen und in der Turnhalle Klein Berssen.">
+  <PageHero title="Belegungsplan" lead="Wer trainiert wann – auf unseren Fußball- und Tennisplätzen und in der Turnhalle Klein Berssen." crumbs={[{ label: 'Verein', href: '/verein/' }]}>
     <nav class="tabs" aria-label="Bereiche">
       <a href="#platz">⚽ {platz.title ?? 'Fußballplätze'}</a>
+      <a href="#tennis">🎾 {tennis.title ?? 'Tennisplätze'}</a>
       <a href="#halle">🏠 Turnhalle</a>
     </nav>
     <div class="pdfs">
@@ -28,27 +30,39 @@ const { platz, halle } = belegungSchema.parse(raw);
           <h2>{platz.title ?? 'Fußballplätze'}</h2>
           {platz.intro && <p class="muted"><RichText text={platz.intro} /></p>}
         </div>
-        <ul class="legend" aria-label="Legende">
-          <li><span class="sw sw--jugend"></span>Junioren & Juniorinnen</li>
-          <li><span class="sw sw--senioren"></span>Herren & Damen</li>
-        </ul>
+        <BelegungLegend mode="platz" />
       </div>
       <WeekPlan entries={platz.entries} mode="platz" />
     </div>
   </section>
 
-  <section class="section section--alt" id="halle">
+  <section class="section section--alt" id="tennis">
+    <div class="container">
+      <div class="head">
+        <div>
+          <h2>{tennis.title ?? 'Tennisplätze'} {tennis.season && <span class="season">{tennis.season}</span>}</h2>
+          {tennis.intro && <p class="muted"><RichText text={tennis.intro} /></p>}
+        </div>
+        <BelegungLegend mode="tennis" />
+      </div>
+      <WeekPlan entries={tennis.entries} mode="tennis" />
+      {tennis.notes.length > 0 && (
+        <aside class="rules card">
+          <h3>Hinweise zu den Tennisplätzen</h3>
+          <ul>{tennis.notes.map((n) => <li><RichText text={n} /></li>)}</ul>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="halle">
     <div class="container">
       <div class="head">
         <div>
           <h2>{halle.title ?? 'Turnhalle'} {halle.season && <span class="season">{halle.season}</span>}</h2>
           {halle.intro && <p class="muted"><RichText text={halle.intro} /></p>}
         </div>
-        <ul class="legend" aria-label="Legende">
-          <li><span class="sw sw--berssen"></span>Eintracht Berssen</li>
-          <li><span class="sw sw--hueven"></span>SV Eisten/Hüven</li>
-          <li><span class="sw sw--stavern"></span>SV Stavern</li>
-        </ul>
+        <BelegungLegend mode="halle" />
       </div>
       <WeekPlan entries={halle.entries} mode="halle" />
       {halle.notes.length > 0 && (
@@ -79,12 +93,6 @@ const { platz, halle } = belegungSchema.parse(raw);
   .head h2 { margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .head p { margin: 0; max-width: 60ch; }
   .season { font-size: 0.85rem; font-weight: 700; background: var(--red); color: #fff; padding: 4px 12px; border-radius: 999px; letter-spacing: 0; }
-  .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.88rem; color: var(--ink-2); font-weight: 600; }
-  .legend li { display: inline-flex; align-items: center; gap: 8px; }
-  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-  .sw--jugend, .sw--hueven { background: #3f9a3a; }
-  .sw--senioren, .sw--stavern { background: #2f6fd6; }
-  .sw--berssen { background: var(--red); }
   .rules { margin-top: 24px; padding: 22px 24px; }
   .rules h3 { margin: 0 0 10px; font-size: 1.05rem; }
   .rules ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); }

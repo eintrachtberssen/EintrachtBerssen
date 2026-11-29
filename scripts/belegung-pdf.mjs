@@ -1,4 +1,4 @@
-// Erzeugt die Belegungspläne als PDF (A4 quer) aus den Druckseiten /druck/platz/ und /druck/halle/.
+// Erzeugt die Belegungspläne als PDF (A4 quer) aus den Druckseiten /druck/platz/, /druck/tennis/ und /druck/halle/.
 // Usage: npm run build && node scripts/belegung-pdf.mjs [Zielordner]   (Standard: dist/downloads)
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -11,6 +11,7 @@ const base = (process.env.BASE_PATH ?? '/EintrachtBerssen').replace(/\/+$/, '');
 const PORT = 4341;
 const FILES = [
   ['platz', 'Belegungsplan-Fussballplaetze.pdf'],
+  ['tennis', 'Belegungsplan-Tennis.pdf'],
   ['halle', 'Belegungsplan-Turnhalle.pdf'],
 ];
 

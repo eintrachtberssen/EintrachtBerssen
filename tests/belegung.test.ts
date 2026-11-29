@@ -75,3 +75,17 @@ describe('print layout helpers', () => {
     expect(axisRange([])).toEqual([16, 21]);
   });
 });
+
+describe('tennis area', () => {
+  it('parses a tennis area like the football pitches and colours kids/youth green', () => {
+    const d = belegungSchema.parse({ tennis: { title: 'Tennisplätze', entries: [{ day: 'Montag', from: '15:00', to: '17:00', team: 'Kindertennis', place: '' }] } });
+    expect(d.tennis.entries).toHaveLength(1);
+    expect(d.tennis.entries[0].place).toBeUndefined();
+    expect(teamKind('Kindertennis')).toBe('jugend');
+    expect(teamKind('Jugendtraining')).toBe('jugend');
+    expect(teamKind('Damen')).toBe('senioren');
+  });
+  it('missing tennis area does not break the build', () => {
+    expect(belegungSchema.parse({}).tennis.entries).toEqual([]);
+  });
+});

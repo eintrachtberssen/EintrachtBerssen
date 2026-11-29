@@ -240,6 +240,52 @@ content:
               - name: note
                 label: Hinweis (optional)
                 type: string
+      - name: tennis
+        label: Tennisplätze
+        type: object
+        fields:
+          - name: title
+            label: Überschrift
+            type: string
+          - name: season
+            label: Saison (optional)
+            type: string
+          - name: intro
+            label: Einleitung
+            type: text
+          - name: notes
+            label: Hinweise (je Punkt ein Eintrag)
+            type: string
+            list: true
+          - name: entries
+            label: Zeiten
+            type: object
+            list: true
+            fields:
+              - name: day
+                label: Wochentag
+                type: select
+                required: true
+                options:
+                  values: [Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag]
+              - name: from
+                label: Von (z. B. 17:30)
+                type: string
+                required: true
+              - name: to
+                label: Bis (z. B. 19:00)
+                type: string
+                required: true
+              - name: team
+                label: Mannschaft / Gruppe
+                type: string
+                required: true
+              - name: place
+                label: Platz (z. B. Platz 1, optional)
+                type: string
+              - name: note
+                label: Hinweis (optional)
+                type: string
       - name: halle
         label: Turnhalle
         type: object
