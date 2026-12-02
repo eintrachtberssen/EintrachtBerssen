@@ -46,12 +46,29 @@ const ogImage = new URL(image ?? url('/images/site/banner.png'), Astro.site).hre
           a.textContent = m;
         });
 
-        // Zwei-Klick-Inhalte
+        // Zwei-Klick-Inhalte – nur https und nur bekannte Anbieter (zweite Sicherung, geprüft wird schon beim Bauen)
+        var HOSTS = {
+          youtube: ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com'],
+          maps: ['www.google.com', 'maps.google.com', 'www.google.de']
+        };
+        function embedAllowed(kind, src, script) {
+          try {
+            if (kind === 'fussballde') {
+              if (!/^[A-Za-z0-9-]{8,64}$/.test(src || '')) return false;
+              if (!script) return true;
+              var su = new URL(script);
+              return su.protocol === 'https:' && /(^|\.)fussball\.de$/.test(su.hostname);
+            }
+            var u = new URL(src);
+            return u.protocol === 'https:' && (HOSTS[kind] || []).indexOf(u.hostname) !== -1;
+          } catch (err) { return false; }
+        }
         document.addEventListener('click', function (e) {
           var btn = e.target.closest && e.target.closest('[data-consent-load]');
           if (!btn) return;
           var box = btn.closest('.consent');
           var kind = box.dataset.consentKind, src = box.dataset.consentSrc, title = box.dataset.consentTitle || '';
+          if (!embedAllowed(kind, src, box.dataset.consentScript)) return;
           box.classList.add('loaded');
           if (kind === 'fussballde') {
             var type = box.dataset.consentType, script = box.dataset.consentScript;
