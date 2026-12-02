@@ -6,6 +6,7 @@ import { belegungSchema, DAYS, assignLanes, axisRange, toMinutes, teamKind, club
 import { SITE } from '../../data/site';
 import RichText from '../../components/RichText.astro';
 import { url } from '../../lib/url';
+import { CSP } from '../../lib/csp';
 
 export function getStaticPaths() {
   return [{ params: { bereich: 'platz' } }, { params: { bereich: 'tennis' } }, { params: { bereich: 'halle' } }];
@@ -40,6 +41,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
 <html lang="de">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content={CSP} />
   <meta name="robots" content="noindex" />
   <title>{title}</title>
   <style>

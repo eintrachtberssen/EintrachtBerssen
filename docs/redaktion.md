@@ -96,6 +96,6 @@ Jedes Fotoalbum zeigt automatisch **alle Bilder aus seinem Ordner** `public/imag
 ## Wenn etwas nicht klappt
 
 - Beitrag erscheint nach 5 Minuten nicht? Die Seite neu laden (Strg + F5 bzw. am Handy herunterziehen).
-- Formatierung verschwunden? Aus Sicherheitsgründen entfernt die Seite beim Veröffentlichen Skripte, Inline-Styles (`style="…"`), iframes und Links mit `javascript:`. Normale Formatierung (fett, Listen, Tabellen, Bilder, Links) bleibt erhalten. Videos und Karten nur von YouTube bzw. Google Maps werden über den Platzhalter mit „Inhalt laden“ eingebunden.
+- Formatierung verschwunden? Aus Sicherheitsgründen entfernt die Seite beim Veröffentlichen Skripte, Inline-Styles (`style="…"`), iframes und Links mit `javascript:`. Normale Formatierung (fett, Listen, Tabellen, Bilder, Links) bleibt erhalten. Videos nur von YouTube werden über den Platzhalter mit „Inhalt laden“ eingebunden (Karten von Google Maps werden aus Datenschutzgründen nicht eingebettet – stattdessen einen normalen Link setzen).
 - Fehlermeldung beim Speichern? Nicht schlimm – es geht nichts kaputt. Bitte einen Screenshot an die technische Betreuung schicken.
 - Ein falscher Beitrag ist online? Einfach ändern oder löschen; nach 2 Minuten ist die Seite aktualisiert. Alle früheren Fassungen bleiben gespeichert und können wiederhergestellt werden.

@@ -16,10 +16,12 @@ export function safeHref(value) {
   }
 }
 
-/** Erlaubte Anbieter für Zwei-Klick-Einbettungen (iframe) – nur https und nur diese Hosts. */
+/**
+ * Erlaubte Anbieter für Zwei-Klick-Einbettungen (iframe) – nur https und nur diese Hosts.
+ * Neue Anbieter nur zusammen mit einem Abschnitt in der Datenschutzerklärung ergänzen!
+ */
 export const EMBED_HOSTS = {
   youtube: ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com'],
-  maps: ['www.google.com', 'maps.google.com', 'www.google.de'],
 };
 
 /**
@@ -34,7 +36,8 @@ export function safeEmbedSrc(kind, src) {
   try {
     const u = new URL(s);
     if (u.protocol !== 'https:' || !hosts.includes(u.hostname)) return undefined;
-    if (kind === 'maps' && !u.pathname.startsWith('/maps')) return undefined;
+    // YouTube immer im erweiterten Datenschutzmodus (und passend zur Content-Security-Policy)
+    if (kind === 'youtube') u.hostname = 'www.youtube-nocookie.com';
     return u.href;
   } catch {
     return undefined;

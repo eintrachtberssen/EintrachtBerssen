@@ -30,20 +30,6 @@ const isActive = (href: string) => current.startsWith(url(href));
   </div>
 </header>
 
-<script is:inline>
-  (function () {
-    var b = document.querySelector('.burger');
-    var n = document.getElementById('site-nav');
-    if (!b || !n) return;
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!open));
-      b.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schließen');
-      n.classList.toggle('open', !open);
-      document.body.classList.toggle('nav-open', !open);
-    });
-  })();
-</script>
 
 <style>
   /* Unschärfe auf eigener Ebene: backdrop-filter direkt am Header würde ihn zum Bezugsrahmen

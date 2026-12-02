@@ -11,7 +11,7 @@ import { url } from '../../lib/url';
 
 const { platz, tennis, halle } = belegungSchema.parse(raw);
 ---
-<Base title="Belegungsplan" description="Trainingszeiten auf den Fußballplätzen, den Tennisplätzen und in der Turnhalle Klein Berssen.">
+<Base title="Belegungsplan" scripts={['/js/belegung.js']} description="Trainingszeiten auf den Fußballplätzen, den Tennisplätzen und in der Turnhalle Klein Berssen.">
   <PageHero title="Belegungsplan" lead="Wer trainiert wann – auf unseren Fußball- und Tennisplätzen und in der Turnhalle Klein Berssen." crumbs={[{ label: 'Verein', href: '/verein/' }]}>
     <nav class="tabs" aria-label="Bereiche">
       <a href="#platz">⚽ {platz.title ?? 'Fußballplätze'}</a>
@@ -75,12 +75,6 @@ const { platz, tennis, halle } = belegungSchema.parse(raw);
   </section>
 </Base>
 
-<script is:inline>
-  (function () {
-    var d = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][new Date().getDay()];
-    document.querySelectorAll('.day[data-day="' + d + '"]').forEach(function (el) { el.classList.add('today'); });
-  })();
-</script>
 
 <style>
   .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }

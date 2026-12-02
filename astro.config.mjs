@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import { unified } from '@astrojs/markdown-remark';
+import sitemap from '@astrojs/sitemap';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import { rehypeBase, rehypeConsentEmbed } from './src/lib/rehype.mjs';
@@ -17,7 +18,11 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  integrations: [legacyRedirects(redirects, base, site)],
+  integrations: [
+    legacyRedirects(redirects, base, site),
+    // sitemap-index.xml für Suchmaschinen; Druckseiten und Weiterleitungen gehören nicht hinein
+    sitemap({ filter: (page) => !/\/(druck|spielplan)\//.test(page) && !page.endsWith('/404/') }),
+  ],
   build: { format: 'directory' },
   markdown: {
     // remark/rehype-Verarbeitung (seit Astro 7 nicht mehr Standard), damit unsere Filter laufen.

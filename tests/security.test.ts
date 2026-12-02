@@ -20,15 +20,16 @@ describe('safeHref', () => {
 
 describe('safeEmbedSrc', () => {
   it('accepts known providers over https only', () => {
-    expect(safeEmbedSrc('youtube', 'https://www.youtube.com/embed/abc')).toBe('https://www.youtube.com/embed/abc');
-    expect(safeEmbedSrc('maps', 'https://www.google.com/maps/embed?pb=1')).toBe('https://www.google.com/maps/embed?pb=1');
+    expect(safeEmbedSrc('youtube', 'https://www.youtube.com/embed/abc')).toBe('https://www.youtube-nocookie.com/embed/abc');
+    expect(safeEmbedSrc('youtube', 'https://youtube.com/embed/abc?start=5')).toBe('https://www.youtube-nocookie.com/embed/abc?start=5');
     expect(safeEmbedSrc('fussballde', '138b2849-4bc8-4b61-8460-7d80eff6bbf1')).toBe('138b2849-4bc8-4b61-8460-7d80eff6bbf1');
   });
   it('rejects other hosts, http, javascript: and unknown providers', () => {
     expect(safeEmbedSrc('youtube', 'http://www.youtube.com/embed/abc')).toBeUndefined();
     expect(safeEmbedSrc('youtube', 'https://www.youtube.com.evil.example/embed/abc')).toBeUndefined();
     expect(safeEmbedSrc('youtube', 'javascript:alert(1)')).toBeUndefined();
-    expect(safeEmbedSrc('maps', 'https://www.google.com/search?q=x')).toBeUndefined();
+    // Google Maps steht nicht in der Datenschutzerklärung → wird nicht eingebettet
+    expect(safeEmbedSrc('maps', 'https://www.google.com/maps/embed?pb=1')).toBeUndefined();
     expect(safeEmbedSrc('other', 'https://example.org/')).toBeUndefined();
     expect(safeEmbedSrc('fussballde', '"><script>')).toBeUndefined();
   });
@@ -69,7 +70,7 @@ describe('Markdown pipeline (raw → sanitize → consent)', () => {
     String(unified().use(rehypeParse, { fragment: true }).use(rehypeRaw).use(rehypeSanitize, sanitizeSchema).use(rehypeConsentEmbed).use(rehypeStringify, { allowDangerousHtml: true }).processSync(html));
   it('keeps consent-embed placeholders working after sanitizing', () => {
     const out = run('<div class="consent-embed" data-kind="youtube" data-src="https://www.youtube.com/embed/abc"><a href="x">x</a></div><script>alert(1)</script>');
-    expect(out).toContain('data-consent-src="https://www.youtube.com/embed/abc"');
+    expect(out).toContain('data-consent-src="https://www.youtube-nocookie.com/embed/abc"');
     expect(out).toContain('Inhalt laden');
     expect(out).not.toContain('<script');
   });
@@ -84,5 +85,20 @@ describe('downloadsSchema', () => {
       { title: 'Mail', url: 'mailto:a@b.de' },
     ] });
     expect(r.map((d) => d.title)).toEqual(['Antrag', 'Extern']);
+  });
+});
+
+import { CSP } from '../src/lib/csp';
+
+describe('Content-Security-Policy', () => {
+  const dir = (name: string) => CSP.split('; ').find((d) => d.startsWith(name + ' '))!;
+  it('forbids inline scripts and plugins', () => {
+    expect(dir('script-src')).not.toMatch(/unsafe-inline|unsafe-eval|\*(?!\.fussball\.de)/);
+    expect(dir('object-src')).toBe("object-src 'none'");
+  });
+  it('allows exactly the embed providers we use', () => {
+    expect(dir('frame-src')).toContain('https://www.youtube-nocookie.com');
+    expect(dir('frame-src')).toContain('fussball.de');
+    expect(dir('frame-src')).not.toContain('google');
   });
 });

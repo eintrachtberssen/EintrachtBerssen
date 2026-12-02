@@ -4,7 +4,6 @@ import { safeEmbedSrc, safeFussballdeScript } from './safe-url.mjs';
 
 export const PROVIDERS = {
   youtube: 'YouTube (Google)',
-  maps: 'Google Maps',
   fussballde: 'fussball.de',
   other: 'einem externen Anbieter',
 };
@@ -29,7 +28,7 @@ export function consentHtml(kind, src, title = 'Externer Inhalt', { type, script
 
 /** Ersetzt <div class="consent-embed" data-kind data-src> durch den Zwei-Klick-Platzhalter. */
 const RAW_EMBED = /<div class="consent-embed" data-kind="([a-z]+)" data-src="([^"]*)">[\s\S]*?<\/div>/g;
-const titleFor = (kind) => (kind === 'youtube' ? 'Video' : kind === 'maps' ? 'Karte' : 'Externer Inhalt');
+const titleFor = (kind) => (kind === 'youtube' ? 'Video' : 'Externer Inhalt');
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 export function rehypeConsentEmbed() {

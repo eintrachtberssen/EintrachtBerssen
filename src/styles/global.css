@@ -122,7 +122,6 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .consent__text { font-size: 0.88rem; color: var(--ink-2); margin: 0 0 16px; }
 .consent.loaded { display: block; background: none; border: 0; min-height: 0; }
 .consent iframe { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; border-radius: var(--radius); }
-.consent--maps iframe { aspect-ratio: 4 / 3; }
 .consent--fussballde.loaded { min-height: 400px; }
 
 /* Lightbox */
