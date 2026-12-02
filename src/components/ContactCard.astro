@@ -14,7 +14,8 @@ const [user, domain] = (email ?? '').split('@');
     {role && <p class="role">{role}</p>}
     <p class="links">
       {phone && <a href={`tel:${tel}`}>{phone}</a>}
-      {email && <a class="mail" data-u={user} data-d={domain} href="#">{user} [at] {domain}</a>}
+      {/* ohne href: Ohne JavaScript bleibt die lesbare Adresse „name [at] domain“ stehen statt eines toten Links; site.js macht daraus mailto: */}
+      {email && <a class="mail" data-u={user} data-d={domain}>{user} [at] {domain}</a>}
     </p>
   </div>
 </div>

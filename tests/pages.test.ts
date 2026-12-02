@@ -63,14 +63,14 @@ describe('rehype plugins', () => {
     (rehypeConsentEmbed as any)()(tree);
     const v = (tree.children[0] as any).value;
     expect(v).toContain('data-consent-load');
-    expect(v).toContain('data-consent-src="https://www.youtube.com/embed/abc"');
+    expect(v).toContain('data-consent-src="https://www.youtube-nocookie.com/embed/abc"');
     expect(v).not.toContain('consent-embed');
   });
   it('turns consent-embed placeholders into a two-click box without iframe', () => {
     const out = run('<div class="consent-embed" data-kind="youtube" data-src="https://www.youtube.com/embed/abc"><a href="x">x</a></div>');
     expect(out).not.toContain('<iframe');
     expect(out).toContain('Inhalt laden');
-    expect(out).toContain('data-consent-src="https://www.youtube.com/embed/abc"');
+    expect(out).toContain('data-consent-src="https://www.youtube-nocookie.com/embed/abc"');
   });
 });
 

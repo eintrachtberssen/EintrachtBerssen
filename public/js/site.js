@@ -1,0 +1,104 @@
+// Wird von allen Seiten geladen (Base.astro). Eigene Datei statt Inline-Skript, damit die
+// Content-Security-Policy Inline-Skripte komplett verbieten kann.
+
+// Handy-Menü
+(function () {
+  var b = document.querySelector('.burger');
+  var n = document.getElementById('site-nav');
+  if (!b || !n) return;
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    b.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schließen');
+    n.classList.toggle('open', !open);
+    document.body.classList.toggle('nav-open', !open);
+  });
+})();
+
+(function () {
+  // E-Mail-Adressen erst im Browser zusammensetzen (Spam-Schutz)
+  document.querySelectorAll('a.mail[data-u]').forEach(function (a) {
+    var m = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + m;
+    a.textContent = m;
+  });
+
+  // Zwei-Klick-Inhalte – nur https und nur bekannte Anbieter (zweite Sicherung, geprüft wird schon beim Bauen)
+  var HOSTS = {
+    youtube: ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com']
+  };
+  function embedAllowed(kind, src, script) {
+    try {
+      if (kind === 'fussballde') {
+        if (!/^[A-Za-z0-9-]{8,64}$/.test(src || '')) return false;
+        if (!script) return true;
+        var su = new URL(script);
+        return su.protocol === 'https:' && /(^|\.)fussball\.de$/.test(su.hostname);
+      }
+      var u = new URL(src);
+      return u.protocol === 'https:' && (HOSTS[kind] || []).indexOf(u.hostname) !== -1;
+    } catch (err) { return false; }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-consent-load]');
+    if (!btn) return;
+    var box = btn.closest('.consent');
+    var kind = box.dataset.consentKind, src = box.dataset.consentSrc, title = box.dataset.consentTitle || '';
+    if (!embedAllowed(kind, src, box.dataset.consentScript)) return;
+    box.classList.add('loaded');
+    if (kind === 'fussballde') {
+      var type = box.dataset.consentType, script = box.dataset.consentScript;
+      var s = document.createElement('script');
+      if (type && script) {
+        // neuer fussball.de-Einbettungscode: Platzhalter-Element + Script
+        var w = document.createElement('div');
+        w.className = 'fussballde_widget';
+        w.setAttribute('data-id', src);
+        w.setAttribute('data-type', type);
+        box.innerHTML = '';
+        box.appendChild(w);
+        s.src = script;
+      } else {
+        var id = 'fbde-' + Math.random().toString(36).slice(2);
+        box.innerHTML = '<div id="' + id + '"></div>';
+        s.src = 'https://www.fussball.de/static/layout/fbde2/egm//js/widget2.js';
+        s.onload = function () { new window.fussballdeWidgetAPI().showWidget(id, src); };
+      }
+      document.body.appendChild(s);
+      return;
+    }
+    if (kind === 'youtube') src = src.replace('www.youtube.com/embed', 'www.youtube-nocookie.com/embed');
+    var f = document.createElement('iframe');
+    f.src = src; f.title = title; f.loading = 'lazy'; f.allowFullscreen = true;
+    f.setAttribute('allow', 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    box.innerHTML = '';
+    box.appendChild(f);
+  });
+
+  // Lightbox für Galerien
+  var dlg = document.querySelector('.lightbox');
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('.lightbox__img'), count = dlg.querySelector('.lightbox__count');
+  var list = [], idx = 0;
+  function show(i) { idx = (i + list.length) % list.length; img.src = list[idx].href; img.alt = list[idx].querySelector('img').alt; count.textContent = (idx + 1) + ' / ' + list.length; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-gallery] a');
+    if (!a) return;
+    e.preventDefault();
+    list = Array.prototype.slice.call(a.closest('[data-gallery]').querySelectorAll('a'));
+    show(list.indexOf(a));
+    dlg.showModal();
+  });
+  dlg.querySelector('.lightbox__close').onclick = function () { dlg.close(); };
+  dlg.querySelector('.lightbox__prev').onclick = function () { show(idx - 1); };
+  dlg.querySelector('.lightbox__next').onclick = function () { show(idx + 1); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;
+  dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
