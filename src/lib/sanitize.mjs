@@ -6,6 +6,7 @@ import rehypeParse from 'rehype-parse';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 
+/** @type {import('rehype-sanitize').Options} */
 export const sanitizeSchema = {
   ...defaultSchema,
   // Überschriften-IDs nicht mit „user-content-“ verfremden (es gibt keine Kommentarfunktion, die kollidieren könnte)

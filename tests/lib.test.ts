@@ -73,6 +73,10 @@ describe('parseContacts', () => {
     const list = parseContacts(JSON.stringify({ contacts: [{ group: 'Vorstand', name: 'A B' }, { group: 'Vorstand', name: 'A B' }] }));
     expect(new Set(list.map((c) => c.id)).size).toBe(2);
   });
+  it('keeps the CMS order as a number, so sorting by id cannot scramble it', () => {
+    const list = parseContacts(JSON.stringify({ contacts: [{ group: 'Vorstand', name: 'Zoe' }, { group: 'Vorstand', name: 'Anna' }] }));
+    expect(list.map((c) => [c.name, c.order])).toEqual([['Zoe', 0], ['Anna', 1]]);
+  });
   it('tolerates an empty file', () => {
     expect(parseContacts(JSON.stringify({}))).toEqual([]);
   });

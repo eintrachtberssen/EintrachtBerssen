@@ -1,0 +1,28 @@
+# Dependabot schlägt Updates als Pull Request vor. Jeder PR wird automatisch gebaut und getestet
+# (deploy.yml, ohne Veröffentlichung). Erst nach dem Zusammenführen geht die Änderung live.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    groups:
+      # kleine Updates gesammelt in einem PR, große Versionssprünge einzeln
+      kleinere-updates:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "Abhängigkeiten"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Europe/Berlin
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Actions"
