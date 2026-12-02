@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { safeHref } from './safe-url.mjs';
 
 /** Fotoalben: tolerant gegenüber leeren Feldern aus der Eingabemaske. */
 export const gallerySchema = z.object({
@@ -45,6 +46,8 @@ export const downloadsSchema = z
   })
   .transform(({ downloads }) =>
     downloads
-      .filter((d) => d.title && (d.file || d.url))
-      .map((d) => ({ category: d.category ?? 'Weitere Dokumente', title: d.title!, href: (d.file ?? d.url)!, note: d.note })),
+      // Nur Seitenpfade oder http(s)-Links – javascript: & Co. werden verworfen
+      .map((d) => ({ ...d, href: safeHref(d.file ?? d.url) }))
+      .filter((d) => d.title && d.href && (d.href.startsWith('/') || /^https?:/i.test(d.href)))
+      .map((d) => ({ category: d.category ?? 'Weitere Dokumente', title: d.title!, href: d.href!, note: d.note })),
   );

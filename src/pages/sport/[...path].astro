@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { marked } from 'marked';
+import { sanitizeHtml } from '../../lib/sanitize.mjs';
 import Base from '../../layouts/Base.astro';
 import SectionView from '../../components/SectionView.astro';
 import { flattenSections, allTags, findSection } from '../../data/sections';
@@ -25,8 +26,8 @@ const posts = postsForTags(await getPosts(), allTags(section));
 const contacts = await getCollection('contacts');
 const entry = await getEntry('sections', section.slug);
 const Content = entry ? (await render(entry)).Content : null;
-const trainingHtml = entry?.data.training ? await marked.parse(entry.data.training) : undefined;
-const spielplanHtml = entry?.data.spielplan ? await marked.parse(entry.data.spielplan) : undefined;
+const trainingHtml = entry?.data.training ? sanitizeHtml(await marked.parse(entry.data.training)) : undefined;
+const spielplanHtml = entry?.data.spielplan ? sanitizeHtml(await marked.parse(entry.data.spielplan)) : undefined;
 const widget = parseFussballdeWidget(entry?.data.fussballde);
 const widgetLink = section.slug === 'fussball' ? SITE.fussballdeClub : undefined;
 // Tennis: Platzbelegung direkt unter der Beschreibung

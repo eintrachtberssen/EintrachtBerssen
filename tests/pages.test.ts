@@ -76,13 +76,13 @@ describe('rehype plugins', () => {
 
 describe('consentHtml for fussball.de widgets', () => {
   it('carries widget type and script URL as data attributes, escaped', () => {
-    const h = consentHtml('fussballde', 'ABC123', 'Spielplan', { type: 'table', script: 'https://www.fussball.de/widgets.js?a=1&b="2"' });
+    const h = consentHtml('fussballde', '138b2849-4bc8-4b61-8460-7d80eff6bbf1', 'Spielplan', { type: 'table', script: 'https://www.fussball.de/widgets.js?a=1&b="2"' });
     expect(h).toContain('data-consent-type="table"');
-    expect(h).toContain('data-consent-script="https://www.fussball.de/widgets.js?a=1&amp;b=&quot;2&quot;"');
+    expect(h).toContain('data-consent-script="https://www.fussball.de/widgets.js?a=1&amp;b=%222%22"');
     expect(h).toContain('fussball.de');
   });
   it('omits the attributes when not given', () => {
-    expect(consentHtml('fussballde', 'ABC123', 'Spielplan')).not.toContain('data-consent-type');
+    expect(consentHtml('fussballde', '138b2849-4bc8-4b61-8460-7d80eff6bbf1', 'Spielplan')).not.toContain('data-consent-type');
   });
 });
 
