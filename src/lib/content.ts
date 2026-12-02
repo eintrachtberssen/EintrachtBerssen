@@ -9,6 +9,11 @@ export async function getPosts(): Promise<Post[]> {
   return sortByDate(await getCollection('posts', (p) => isPublished(p)));
 }
 
+/** Ansprechpartner in der Reihenfolge der Eingabemaske (wichtig z. B. für den Vorstand). */
+export async function getContacts(): Promise<CollectionEntry<'contacts'>[]> {
+  return (await getCollection('contacts')).sort((a, b) => a.data.order - b.data.order);
+}
+
 /** Tags in fester Reihenfolge, die mindestens einen Beitrag haben. */
 export function usedTags(posts: Post[]): Tag[] {
   const used = new Set(posts.flatMap((p) => p.data.tags));

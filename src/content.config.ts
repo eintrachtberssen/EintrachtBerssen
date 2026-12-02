@@ -46,6 +46,7 @@ const contacts = defineCollection({
     phone: z.string().nullish(),
     email: z.string().nullish(),
     image: z.string().nullish(),
+    order: z.number().default(0),
   }),
 });
 

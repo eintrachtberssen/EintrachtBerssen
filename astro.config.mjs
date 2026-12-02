@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
+import { unified } from '@astrojs/markdown-remark';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import { rehypeBase, rehypeConsentEmbed } from './src/lib/rehype.mjs';
@@ -19,7 +20,10 @@ export default defineConfig({
   integrations: [legacyRedirects(redirects, base, site)],
   build: { format: 'directory' },
   markdown: {
+    // remark/rehype-Verarbeitung (seit Astro 7 nicht mehr Standard), damit unsere Filter laufen.
     // Reihenfolge wichtig: rohes HTML einlesen → bereinigen → Zwei-Klick-Platzhalter → Base-Pfad
-    rehypePlugins: [rehypeRaw, [rehypeSanitize, sanitizeSchema], rehypeConsentEmbed, [rehypeBase, { base }]],
+    processor: unified({
+      rehypePlugins: [rehypeRaw, [rehypeSanitize, sanitizeSchema], rehypeConsentEmbed, [rehypeBase, { base }]],
+    }),
   },
 });

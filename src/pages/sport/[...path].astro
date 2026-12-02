@@ -1,12 +1,12 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection, getEntry, render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import { marked } from 'marked';
 import { sanitizeHtml } from '../../lib/sanitize.mjs';
 import Base from '../../layouts/Base.astro';
 import SectionView from '../../components/SectionView.astro';
 import { flattenSections, allTags, findSection } from '../../data/sections';
-import { getPosts } from '../../lib/content';
+import { getPosts, getContacts } from '../../lib/content';
 import { postsForTags } from '../../lib/posts';
 import { parseFussballdeWidget } from '../../lib/fussballde';
 import { SITE } from '../../data/site';
@@ -23,7 +23,7 @@ export const getStaticPaths = (() =>
 
 const { path, section } = Astro.props;
 const posts = postsForTags(await getPosts(), allTags(section));
-const contacts = await getCollection('contacts');
+const contacts = await getContacts();
 const entry = await getEntry('sections', section.slug);
 const Content = entry ? (await render(entry)).Content : null;
 const trainingHtml = entry?.data.training ? sanitizeHtml(await marked.parse(entry.data.training)) : undefined;

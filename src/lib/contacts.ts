@@ -20,14 +20,17 @@ export function contactsForSection<T extends ContactLike>(section: Section, cont
   return matching.length ? matching : inGroup;
 }
 
-/** Parser für src/data/contacts.json ({ contacts: [...] }), vergibt stabile IDs aus Gruppe + Name. */
+/**
+ * Parser für src/data/contacts.json ({ contacts: [...] }), vergibt stabile IDs aus Gruppe + Name.
+ * `order` merkt sich die Position aus der Eingabemaske – Astro sortiert Einträge sonst nach ID.
+ */
 export function parseContacts(text: string): ({ id: string } & Record<string, unknown>)[] {
   const list: Record<string, unknown>[] = JSON.parse(text).contacts ?? [];
   const seen = new Map<string, number>();
-  return list.map((c) => {
+  return list.map((c, order) => {
     const base = slugify(`${c.group ?? ''} ${c.name ?? ''}`);
     const n = (seen.get(base) ?? 0) + 1;
     seen.set(base, n);
-    return { ...c, id: n > 1 ? `${base}-${n}` : base };
+    return { ...c, order, id: n > 1 ? `${base}-${n}` : base };
   });
 }

@@ -3,6 +3,8 @@ name: Seite bauen und veröffentlichen
 on:
   push:
     branches: [main]
+  # Pull Requests (z. B. von Dependabot) nur bauen und testen, nicht veröffentlichen
+  pull_request:
   # Täglicher Neubau kurz nach Mitternacht (deutsche Zeit), damit vorgeplante
   # Beiträge (Datum in der Zukunft) an ihrem Tag automatisch erscheinen.
   schedule:
@@ -15,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -35,6 +37,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npx astro check
       - run: node scripts/optimize-uploads.mjs
       - run: npm run build
       # Belegungspläne als PDF (A4) aus den Druckseiten erzeugen → dist/downloads/
@@ -46,6 +49,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
