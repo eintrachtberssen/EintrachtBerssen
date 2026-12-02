@@ -9,6 +9,13 @@ updates:
       day: monday
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
+    ignore:
+      # Node-Typen passend zur Node-Version im Workflow (22) halten
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript-Hauptversionen erst, wenn die Astro-Prüfwerkzeuge sie unterstützen
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       # kleine Updates gesammelt in einem PR, große Versionssprünge einzeln
       kleinere-updates:
