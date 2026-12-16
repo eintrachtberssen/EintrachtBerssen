@@ -10,4 +10,11 @@ fussballde: |-
     data-type="team-matches"
     style="width: 100%"
   ></div>
+tabelle: |-
+  <div 
+    class="fussballde_widget"
+    data-id="325ac7ea-f9d4-44f3-8c17-0467f369ff4a"
+    data-type="table"
+    style="width: 100%"
+  ></div>
 ---
