@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const base = (process.env.BASE_PATH ?? '/EintrachtBerssen').replace(/\/+$/, '');
+const base = (process.env.BASE_PATH ?? '/').replace(/\/+$/, '');
 const PORT = 4329;
 const PAGES = ['/', '/aktuelles/', '/beitrag/2020-09-17-fussballcamp-auf-unserem-sportgelaende/', '/sport/tennis/', '/sport/fussball/juniorinnen/d-juniorinnen/', '/kontakt/', '/sport/fussball/', '/spielplan/', '/verein/fotos/2026-legendenspiel/', '/impressum.html'];
 

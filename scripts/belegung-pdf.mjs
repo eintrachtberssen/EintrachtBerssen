@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const out = process.argv[2] ?? 'dist/downloads';
-const base = (process.env.BASE_PATH ?? '/EintrachtBerssen').replace(/\/+$/, '');
+const base = (process.env.BASE_PATH ?? '/').replace(/\/+$/, '');
 const PORT = 4341;
 const FILES = [
   ['platz', 'Belegungsplan-Fussballplaetze.pdf'],
