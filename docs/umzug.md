@@ -12,7 +12,7 @@ Nach der Übertragung prüfen:
 - **Settings → Collaborators:** persönliche Konten der Betreuer (z. B. `sebutd`) mit Rolle *Admin* oder *Write* eintragen, damit niemand das Vereinspasswort benutzen muss.
 - Vereinskonto mit **Zwei-Faktor-Anmeldung** absichern; Zugangsdaten bei mindestens zwei Vorstandsmitgliedern hinterlegen.
 
-Die Testadresse ist im Code hinterlegt; Repo-Variablen sind dafür nicht nötig.
+Seit dem Domain-Umzug ist `https://eintracht-berssen.de` im Code hinterlegt (siehe Schritt 4).
 
 ## 2. Domain und Postfächer bei INWX
 
@@ -41,9 +41,7 @@ Die Testadresse ist im Code hinterlegt; Repo-Variablen sind dafür nicht nötig.
 
 1. Repository → **Settings → Pages → Custom domain**: `eintracht-berssen.de` → *Save*. Warten, bis der DNS-Check grün ist.
 2. **Enforce HTTPS** anhaken (das Zertifikat kommt automatisch, kann bis zu einer Stunde dauern).
-3. Variablen anpassen (**Settings → Secrets and variables → Actions → Variables**):
-   - `SITE_URL` = `https://eintracht-berssen.de`
-   - `BASE_PATH` = `/`
+3. Die Adresse `https://eintracht-berssen.de` (ohne Unterordner) ist im Code hinterlegt; Repo-Variablen sind nicht nötig. Nur wer zurück auf die Testadresse will, setzt unter **Settings → Secrets and variables → Actions → Variables** `SITE_URL` = `https://eintrachtberssen.github.io` und `BASE_PATH` = `/EintrachtBerssen`.
 4. Unter **Actions** den Workflow „Seite bauen und veröffentlichen“ einmal per **Run workflow** starten.
 5. Testen: `https://eintracht-berssen.de` und eine alte Adresse wie `https://eintracht-berssen.de/impressum.html` (muss auf die neue Seite weiterleiten).
 
