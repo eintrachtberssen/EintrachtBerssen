@@ -45,28 +45,42 @@
     var box = btn.closest('.consent');
     var kind = box.dataset.consentKind, src = box.dataset.consentSrc, title = box.dataset.consentTitle || '';
     if (!embedAllowed(kind, src, box.dataset.consentScript)) return;
-    box.classList.add('loaded');
     if (kind === 'fussballde') {
-      var type = box.dataset.consentType, script = box.dataset.consentScript;
-      var s = document.createElement('script');
-      if (type && script) {
-        // neuer fussball.de-Einbettungscode: Platzhalter-Element + Script
-        var w = document.createElement('div');
-        w.className = 'fussballde_widget';
-        w.setAttribute('data-id', src);
-        w.setAttribute('data-type', type);
-        box.innerHTML = '';
-        box.appendChild(w);
-        s.src = script;
-      } else {
-        var id = 'fbde-' + Math.random().toString(36).slice(2);
-        box.innerHTML = '<div id="' + id + '"></div>';
-        s.src = 'https://www.fussball.de/static/layout/fbde2/egm//js/widget2.js';
-        s.onload = function () { new window.fussballdeWidgetAPI().showWidget(id, src); };
+      // Ein Klick lädt alle fussball.de-Inhalte der Seite (z. B. Spielplan und Tabelle) – Skripte nur einmal
+      var scripts = {}, legacy = [];
+      document.querySelectorAll('.consent[data-consent-kind="fussballde"]:not(.loaded)').forEach(function (b) {
+        var bsrc = b.dataset.consentSrc, type = b.dataset.consentType, script = b.dataset.consentScript;
+        if (!embedAllowed('fussballde', bsrc, script)) return;
+        b.classList.add('loaded');
+        if (type && script) {
+          // neuer fussball.de-Einbettungscode: Platzhalter-Element + Script
+          var w = document.createElement('div');
+          w.className = 'fussballde_widget';
+          w.setAttribute('data-id', bsrc);
+          w.setAttribute('data-type', type);
+          b.innerHTML = '';
+          b.appendChild(w);
+          scripts[script] = true;
+        } else {
+          var id = 'fbde-' + Math.random().toString(36).slice(2);
+          b.innerHTML = '<div id="' + id + '"></div>';
+          legacy.push([id, bsrc]);
+        }
+      });
+      Object.keys(scripts).forEach(function (src2) {
+        var s = document.createElement('script');
+        s.src = src2;
+        document.body.appendChild(s);
+      });
+      if (legacy.length) {
+        var s2 = document.createElement('script');
+        s2.src = 'https://www.fussball.de/static/layout/fbde2/egm//js/widget2.js';
+        s2.onload = function () { legacy.forEach(function (l) { new window.fussballdeWidgetAPI().showWidget(l[0], l[1]); }); };
+        document.body.appendChild(s2);
       }
-      document.body.appendChild(s);
       return;
     }
+    box.classList.add('loaded');
     if (kind === 'youtube') src = src.replace('www.youtube.com/embed', 'www.youtube-nocookie.com/embed');
     var f = document.createElement('iframe');
     f.src = src; f.title = title; f.loading = 'lazy'; f.allowFullscreen = true;

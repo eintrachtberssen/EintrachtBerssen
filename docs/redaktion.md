@@ -56,7 +56,7 @@ So lassen sich Beiträge auch gegenlesen, bevor sie erscheinen: in die Zukunft d
 
 ## Spielplan einer Mannschaft
 
-Unter **Abteilungen & Teams** gibt es für jede Mannschaft zwei Felder. Ist mindestens eins ausgefüllt, erscheint auf der Teamseite ein Bereich „Spielplan“:
+Unter **Abteilungen & Teams** gibt es für jede Mannschaft drei Felder. Ist mindestens eins ausgefüllt, erscheint auf der Teamseite ein Bereich „Spielplan“:
 
 - **Spielplan** – Spiele selbst eintragen, z. B. als Liste („Sa 14.03., 15:00 Uhr – Heimspiel gegen …“) oder als Tabelle.
 - **fussball.de-Widget** – den Spielplan direkt von fussball.de anzeigen:
@@ -65,7 +65,9 @@ Unter **Abteilungen & Teams** gibt es für jede Mannschaft zwei Felder. Ist mind
   3. fussball.de zeigt zwei Kästen: „Einbindung des API-Javascripts im `<head>`-Bereich“ und „Einbindung des Widgets im `<body>`-Bereich“. Es genügt, den Code aus dem **`<body>`-Kasten** in das Feld zu kopieren (beide Kästen zusammen gehen auch). Das Skript aus dem `<head>`-Kasten lädt die Seite selbst.
   4. Speichern. Wichtig: Das Widget erscheint nur auf der Website, die bei fussball.de eingetragen ist – also z. B. erst nach dem Umzug auf `eintracht-berssen.de`, wenn es dafür angelegt wurde.
 
-Das Widget lädt aus Datenschutzgründen erst, wenn Besucher auf „Inhalt laden“ klicken. Der Vereinsspielplan aller Mannschaften steht auf der Fußball-Seite.
+**Tabelle:** Genauso gibt es das Feld **fussball.de-Widget Tabelle**. Auf fussball.de für die Mannschaft ein zweites Widget mit der Anzeige *Tabelle* erzeugen und den Code aus dem `<body>`-Kasten dort einfügen. Auf der Teamseite erscheint dann unter dem Spielplan ein Bereich „Tabelle“. Bleibt das Feld leer, gibt es keinen Tabellen-Bereich.
+
+Die Widgets laden aus Datenschutzgründen erst, wenn Besucher auf „Inhalt laden“ klicken – ein Klick lädt Spielplan und Tabelle zusammen. Der Vereinsspielplan aller Mannschaften steht auf der Fußball-Seite.
 
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 

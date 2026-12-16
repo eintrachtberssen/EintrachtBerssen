@@ -65,7 +65,10 @@ content:
         label: Spielplan (Spiele selbst eintragen, z. B. als Liste oder Tabelle)
         type: rich-text
       - name: fussballde
-        label: fussball.de-Widget (Code aus dem <body>-Kasten von fussball.de einfügen – der <head>-Teil ist nicht nötig)
+        label: fussball.de-Widget Spielplan (Code aus dem <body>-Kasten von fussball.de einfügen – der <head>-Teil ist nicht nötig)
+        type: text
+      - name: tabelle
+        label: fussball.de-Widget Tabelle (optional, Code aus dem <body>-Kasten eines Tabellen-Widgets von fussball.de)
         type: text
       - name: body
         label: Beschreibung

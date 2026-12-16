@@ -18,10 +18,11 @@ interface Props {
   trainingHtml?: string;
   spielplanHtml?: string;
   widget?: { id: string; type?: string; script?: string };
+  tableWidget?: { id: string; type?: string; script?: string };
   widgetLink?: string;
   crumbs?: { label: string; href: string }[];
 }
-const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, widgetLink, crumbs = [] } = Astro.props;
+const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, crumbs = [] } = Astro.props;
 const shown = posts.slice(0, 9);
 const people = contactsForSection(section, contacts);
 const hasText = Boolean(entry?.body?.trim());
@@ -69,12 +70,22 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
   </section>
 )}
 
-{(spielplanHtml || widget) && (
+{(spielplanHtml || widget || tableWidget) && (
   <section class:list={['section', { 'section--alt': spielplanAlt }]} id="spielplan">
     <div class="container">
-      <div class="section-head"><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}</div>
-      {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
-      {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
+      {(spielplanHtml || widget) && (
+        <>
+          <div class="section-head"><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}</div>
+          {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
+          {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
+        </>
+      )}
+      {tableWidget && (
+        <div class:list={['tabelle', { 'tabelle--after': spielplanHtml || widget }]} id="tabelle">
+          <div class="section-head"><h2>Tabelle</h2></div>
+          <ConsentEmbed kind="fussballde" src={tableWidget.id} type={tableWidget.type} script={tableWidget.script} title={`Tabelle ${section.title} von fussball.de`} />
+        </div>
+      )}
     </div>
   </section>
 )}
@@ -112,7 +123,8 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
   .tile { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 700; transition: 0.15s; }
   .tile:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); box-shadow: var(--shadow); }
   .tile__go { color: var(--red); }
-  #spielplan, #belegung { scroll-margin-top: 80px; }
+  #spielplan, #belegung, #tabelle { scroll-margin-top: 80px; }
+  .tabelle--after { margin-top: clamp(32px, 5vw, 56px); }
   .spielplan { max-width: none; margin-bottom: 24px; }
   .spielplan :global(table) { min-width: min(100%, 560px); }
   .empty { padding: 28px; }

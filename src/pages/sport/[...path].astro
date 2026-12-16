@@ -29,6 +29,7 @@ const Content = entry ? (await render(entry)).Content : null;
 const trainingHtml = entry?.data.training ? sanitizeHtml(await marked.parse(entry.data.training)) : undefined;
 const spielplanHtml = entry?.data.spielplan ? sanitizeHtml(await marked.parse(entry.data.spielplan)) : undefined;
 const widget = parseFussballdeWidget(entry?.data.fussballde);
+const tableWidget = parseFussballdeWidget(entry?.data.tabelle);
 const widgetLink = section.slug === 'fussball' ? SITE.fussballdeClub : undefined;
 // Tennis: Platzbelegung direkt unter der Beschreibung
 const tennis = section.slug === 'tennis' ? belegungSchema.parse(belegungRaw).tennis : undefined;
@@ -39,7 +40,7 @@ const crumbs = path.slice(0, -1).map((_, i) => {
 });
 ---
 <Base title={section.title} image={entry?.data.image}>
-  <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} widgetLink={widgetLink} crumbs={crumbs}>
+  <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} tableWidget={tableWidget} widgetLink={widgetLink} crumbs={crumbs}>
     {Content && <Content />}
     {tennis && tennis.entries.length > 0 && (
       <Fragment slot="belegung">
