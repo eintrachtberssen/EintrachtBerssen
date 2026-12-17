@@ -94,3 +94,57 @@ Der demografische Wandel macht auch der Eintracht zu schaffen. Dies zeigt sich i
 Die Anfänge der Tischtennisabteilung reichen ins Jahr 1967 zurück. Zwischenzeitliche Auflösung der Mannschaften aufgrund von Spielermangel sowie erfolgreiche Zeiten unter Bernhard Lübken prägen das Bild. Herausragend bleiben die Siege im Kreispokal 2003 und 2007. Zum 1. Oktober 2010 wurde die Tischtennisabteilung aufgelöst, die Spieler schlossen sich den Mannschaften in Haselünne und Lähden an.
 
 Hervorzuheben ist, wie auch in einem anderen Artikel ausführlicher beschrieben, der Aufbau des Damenfußballs, beginnend im Jahr 2006. Die Weltmeisterschaft im eigenen Land führte wohl auch dazu, dass zahlreiche Frauen und Mädchen sich zusammenschlossen und die erste Damenmannschaft der Eintracht gründeten. Es folgten Mädchenmannschaften im Jugendbereich und der Aufbau des Mädchen- und Damenfußballes als fester Bestandteil im Vereinsleben.
+
+* * *
+
+# Fortschreibung: Die Jahre 2016 bis 2026
+
+## Ein dritter Platz und neue Spielgemeinschaften
+
+Das Jahr 2019 brachte gleich mehrere Meilensteine. Am 14. Juni 2019 wurde im Vorfeld des Betreuerfestes der neue, dritte Fußballplatz offiziell eingeweiht – im Beisein von Vertretern der Gemeinden Groß und Klein Berßen, der Samtgemeinde Sögel und der Emsländischen Sparkassenstiftung. Der Platz liegt direkt hinter dem Hauptplatz und verfügt über ein Entwässerungssystem, eine Flutlichtanlage und eine eingebaute Beregnung.
+
+![](/images/posts/2019-06-21-platzeinweihung/1.jpg)
+
+Im selben Sommer gründeten die Sportvereine aus Berßen, Eisten, Holte, Hüven und Lähden nach Jahren erfolgreicher Zusammenarbeit im Damen- und Juniorinnenbereich auch im Juniorenbereich eine Spielgemeinschaft: Unter dem Namen **JSG Südhümmling** gehen seitdem die A- und B-Junioren an den Start. Die Zusammenarbeit mit dem SV Eisten-Hüven besteht inzwischen seit über 20 Jahren in allen Altersklassen.
+
+## Erfolgreiche Damen
+
+Der 2006 begonnene Aufbau des Damenfußballs trug weiter Früchte. In der Saison 2018/2019 wurde die 1. Damenmannschaft mit 46 Punkten aus 18 Spielen souverän Meister der Kreisliga und stieg in die Bezirksliga Weser-Ems Süd auf. Gleichzeitig sicherte sich die 2. Damenmannschaft der SPG Lähden/Berßen/Eisten-Hüven die Meisterschaft in der 2. Kreisklasse Nord/Mitte.
+
+![](/images/posts/2019-06-14-1-damen-meister-der-kreisliga-2018-2019/1.jpg)
+
+Auch im Juniorinnenbereich wurden Titel gefeiert: 2023 wurden die D-Juniorinnen der Spielgemeinschaft Eintracht Berßen/SV Stavern Meister der Kreisliga Nord, 2026 holten die C-Juniorinnen der JSG Südhümmling die Meisterschaft. 2022 verabschiedeten sich mit Tatjana Wahmes und Heike Menger zwei Spielerinnen und Trainerinnen, die seit der Gründung 2006 Teil der Damenmannschaft waren.
+
+## Vorstand und Trainer
+
+Bei der Generalversammlung 2019 stand Richard Witte als 1. Vorsitzender an der Spitze des Vereins, Kassenwart war Christoph Brinkmann. Neu in den Vorstand gewählt wurden Matthias Freese als Schriftführer und Andrea Jansen. Spätestens seit 2022 führt Sebastian Untiedt den Verein als 1. Vorsitzender.
+
+Die 1. Herrenmannschaft trainierte ab Sommer 2021 Burkhard Gerull als Nachfolger von Christian Brands. Er führte die Mannschaft trotz teils großer Personalengpässe durch die 1. Kreisklasse. Im Sommer 2024 übernahm mit Tobias Untiedt ein bekanntes Gesicht, der das Team bereits von 2014 bis 2017 trainiert hatte.
+
+## Jahre der Pandemie
+
+Das 75-jährige Vereinsjubiläum im Jahr 2021 konnte aufgrund der Corona-Pandemie nicht wie geplant gefeiert werden. Erst 2022 durfte nach der Coronapause auch das Schützenfest wieder stattfinden.
+
+## Starke Jugendarbeit
+
+Die Jugendarbeit blieb ein Aushängeschild der Eintracht. Die B-Junioren gewannen 2023 und 2024 jeweils den Kreispokal Emsland Mitte – beide Endspiele wurden vor großer Kulisse auf unserem Sportgelände ausgetragen. Mit dem Lehrgang 2022 und neuen Minitoren 2024 wurde der neue Kinderfußball eingeführt. 2024 richtete der Verein zudem das erste E-Juniorinnenturnier in der „Raddearena“ und den Samtgemeindepokal der 1. Herrenmannschaften aus.
+
+![](/images/posts/2023-06-08-pokalsieger-2022-23-b-jugend-gewinnt-den-kreispokal-im-emsland-mitte/01.jpg)
+
+## Mehr als Fußball
+
+Neben dem Fußball gehören die Tennisabteilung, Volleyball und die Frauensportgruppe fest zum Verein. Die Volleyballdamen nehmen seit der Saison 2025/26 an einer Hobbyliga teil. 2025 erhielt das Sportgelände eine neue Schließanlage, im selben Jahr ging der vereinseigene Fanshop online. 2026 folgte die Eintracht-Card, mit der Mitglieder Rabatte bei Partnern erhalten.
+
+## 80 Jahre Eintracht Berßen
+
+Vom 12. bis 14. Juni 2026 feierte die Eintracht ihr 80-jähriges Bestehen – zugleich wurde die Tribüne 25 Jahre alt. Zur Vorbereitung brachten zahlreiche Helferinnen und Helfer die Anlage auf Vordermann: Pflaster und Tribüne wurden aufgearbeitet, am C-Platz entstand ein neuer Unterstand und die Mannschaftshäuschen am A-Platz wurden saniert.
+
+Auf das Cliquenturnier am Freitag folgte am Samstag nach dem F-Jugendturnier der Höhepunkt: das Legendenspiel gegen die Traditionself des 1. FC Köln vor weit über 700 Zuschauern. Andi Wester wurde für 20 Jahre Vorstandsarbeit mit der Aktion „Ehrenamt überrascht“ des Kreissportbundes geehrt. Beim Betreuerfest am Sonntag erhielten Ludger Becker (über 23 Jahre Trainer der A-Jugend) die Goldene Ehrenamtsnadel des Kreissportbundes, Wilfried Vooren und Jens Hoormann das bronzene Ehrenamtszertifikat sowie Jürgen Brinker die silberne Ehrenamtsnadel des NFV.
+
+![](/images/posts/2026-06-17-ein-unvergessliches-wochenende-rueckblick-auf-unser-80-jaehriges-vereinsjubilaeum/010-dsc04716.jpg)
+
+Im Oktober 2026 lebte mit der „Rot-Weißen Nacht“ nach über 15 Jahren auch der Sportlerball wieder auf – mit Gästen aus allen Sparten.
+
+## In Erinnerung
+
+In diesen Jahren nahm der Verein Abschied von Menschen, die ihn über Jahrzehnte geprägt haben: von Hans Knoll (2023), 21 Jahre Schriftführer im Vorstand, von Waltraud Perk (2025), die mit ihrem Mann Hermann über 20 Jahre das „Eintracht-Stübchen“ führte, und von Ehrenvorsitzendem Bernhard Mensen (2026), 13 Jahre 1. Vorsitzender und federführend beim Bau der Tribüne und der Erweiterung der Kabinen.
