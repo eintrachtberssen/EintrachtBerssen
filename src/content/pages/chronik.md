@@ -148,4 +148,4 @@ Im Oktober 2026 lebte mit der „Rot-Weißen Nacht“ nach über 15 Jahren auch 
 
 ## In Erinnerung
 
-In diesen Jahren nahm der Verein Abschied von langjährigen Wegbegleitern, darunter Ehrenvorsitzender Bernhard Mensen (2026), der den Bau der Tribüne und die Kabinenerweiterung federführend vorangetrieben hat.
+In diesen Jahren nahm der Verein Abschied von langjährigen Wegbegleitern, darunter Hans Knoll (2023), der 21 Jahre als Schriftführer im Vorstand tätig war, und Ehrenvorsitzender Bernhard Mensen (2026), der den Bau der Tribüne und die Kabinenerweiterung federführend vorangetrieben hat.
