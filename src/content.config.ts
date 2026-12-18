@@ -25,6 +25,8 @@ const sections = defineCollection({
     spielplan: z.string().nullish().transform((v) => v || undefined),
     fussballde: z.string().nullish().transform((v) => v || undefined),
     tabelle: z.string().nullish().transform((v) => v || undefined),
+    meinspielplan: z.string().nullish().transform((v) => v || undefined),
+    meinspielplanTeam: z.string().nullish().transform((v) => v?.trim() || undefined),
   }),
 });
 

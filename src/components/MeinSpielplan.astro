@@ -1,0 +1,163 @@
+---
+// Spielplan + Tabelle einer Mannschaft aus meinspielplan.de (beim Bauen geladen).
+import type { MspMatch, MspPlan } from '../lib/meinspielplan';
+import { teamMatches } from '../lib/meinspielplan';
+
+interface Props {
+  plan: MspPlan;
+  /** Name der eigenen Mannschaft, wie er im Spielplan steht (z. B. „Berßen“) */
+  team: string;
+  /** Anzeigename auf der Seite, z. B. „Eintracht Berßen“ */
+  label?: string;
+}
+const { plan, team, label = 'Eintracht Berßen' } = Astro.props;
+
+// „Heute“ in deutscher Zeit – die Seite wird täglich kurz nach Mitternacht neu gebaut.
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const parts = (d: string) => {
+  const [y, m, day] = d.split('-').map(Number);
+  return { y, m, day, wd: WD[new Date(Date.UTC(y, m - 1, day)).getUTCDay()] };
+};
+
+const matches = teamMatches(plan, team);
+const isHome = (m: MspMatch) => m.home === team;
+const opp = (m: MspMatch) => (isHome(m) ? m.away : m.home);
+const own = (m: MspMatch, p?: [number, number]) => (p ? (isHome(m) ? p : ([p[1], p[0]] as [number, number])) : undefined);
+const next = matches.find((m) => !m.result && m.date >= today);
+const rankOf = (t: string) => plan.table.find((r) => r.team === t)?.rank;
+const me = plan.table.find((r) => r.team === team);
+const homeCount = matches.filter(isHome).length;
+const status = (m: MspMatch) => (m.result ? 'played' : m === next ? 'next' : m.date < today ? 'open' : 'upcoming');
+const nd = next && parts(next.date);
+---
+<div class="msp">
+  {(next || me) && (
+    <div class="msp-top">
+      {next && nd && (
+        <div class="msp-next card">
+          <span class="eyebrow">Nächstes Spiel</span>
+          <div class="msp-next__row">
+            <span class="msp-next__day">{nd.day}.{nd.m}.</span>
+            <span class="msp-next__vs">{isHome(next) ? 'Heimspiel gegen' : 'Auswärts bei'}<br /><strong>{opp(next)}</strong></span>
+          </div>
+          <p>{nd.wd}., {nd.day}. {MON[nd.m - 1]} {nd.y}{next.time && `, ${next.time} Uhr`}</p>
+          {next.venue && <p class="muted">{next.venue}</p>}
+          {rankOf(opp(next)) && <p class="muted">{opp(next)} steht aktuell auf Platz {rankOf(opp(next))}.</p>}
+        </div>
+      )}
+      {me && (
+        <dl class="msp-figs">
+          <div><dt>Tabellenplatz</dt><dd>{me.rank}<small> von {plan.table.length}</small></dd></div>
+          <div><dt>Siege – Niederlagen</dt><dd>{me.won} – {me.lost}</dd></div>
+          <div><dt>Sätze</dt><dd>{me.sets[0]}:{me.sets[1]}</dd></div>
+          <div><dt>Heim / Auswärts</dt><dd>{homeCount} / {matches.length - homeCount}</dd></div>
+        </dl>
+      )}
+    </div>
+  )}
+
+  <div class="msp-cols">
+    <div>
+      <h3>Unsere {matches.length} Spiele</h3>
+      <ol class="msp-plan">
+        {matches.map((m) => {
+          const d = parts(m.date);
+          const st = status(m);
+          const r = own(m, m.result);
+          const win = r && r[0] > r[1];
+          return (
+            <li class:list={['msp-game', `is-${st}`]}>
+              <div class="msp-game__date"><strong>{d.day}.{d.m}.</strong><span>{d.wd}{m.time && `, ${m.time}`}</span></div>
+              <div class="msp-game__match">
+                <span class:list={['msp-ha', { 'msp-ha--home': isHome(m) }]}>{isHome(m) ? 'Heim' : 'Auswärts'}</span>
+                <strong>{isHome(m) ? 'gegen' : 'bei'} {opp(m)}</strong>
+                {m.venue && <span class="msp-game__venue">{m.venue}</span>}
+              </div>
+              <div class="msp-game__res">
+                {r ? (
+                  <>
+                    <strong class:list={[win ? 'win' : 'loss']}>{r[0]}:{r[1]}</strong>
+                    <span>{m.sets.map((s) => own(m, s)!.join(':')).join(' · ')}</span>
+                  </>
+                ) : st === 'open' ? <span class="msp-open">Ergebnis folgt</span> : rankOf(opp(m)) ? <span>Platz {rankOf(opp(m))}</span> : null}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    {plan.table.length > 0 && (
+      <div id="tabelle">
+        <h3>Tabelle</h3>
+        <div class="table-scroll">
+          <table class="msp-table">
+            <thead><tr><th>#</th><th>Team</th><th title="Spiele">Sp</th><th title="Siege">S</th><th>Sätze</th><th title="Punkte">Pkt</th></tr></thead>
+            <tbody>
+              {plan.table.map((r) => (
+                <tr class:list={{ me: r.team === team }}>
+                  <td>{r.rank}</td><td>{r.team === team ? label : r.team}</td><td>{r.played}</td><td>{r.won}</td><td>{r.sets[0]}:{r.sets[1]}</td><td class="pts">{r.points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+  </div>
+
+  <p class="msp-src muted">
+    {plan.title && <>{plan.title} · </>}Stand {plan.updated ?? 'unbekannt'} · Quelle: <a href={plan.url} rel="noopener">meinspielplan.de</a>
+  </p>
+</div>
+
+<style>
+  .msp-top { display: grid; gap: 20px; margin-bottom: clamp(28px, 4vw, 44px); }
+  @media (min-width: 900px) { .msp-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; } }
+  .msp-next { padding: 22px 24px; border-top: 5px solid var(--red); }
+  .msp-next p { margin: 2px 0 0; }
+  .msp-next__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 8px 0 10px; }
+  .msp-next__day { font-size: clamp(2.8rem, 7vw, 4rem); font-weight: 800; line-height: 1; color: var(--red); letter-spacing: -0.02em; }
+  .msp-next__vs { font-size: 1.05rem; line-height: 1.3; }
+  .msp-next__vs strong { font-size: 1.3rem; }
+  .msp-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .msp-figs div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column-reverse; justify-content: center; }
+  .msp-figs dt { font-size: 0.85rem; color: var(--ink-3); }
+  .msp-figs dd { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; line-height: 1.1; }
+  .msp-figs small { font-size: 0.9rem; font-weight: 500; color: var(--ink-3); }
+  .msp-cols { display: grid; gap: 40px; }
+  @media (min-width: 1000px) { .msp-cols { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+  .msp h3 { font-size: 1.25rem; margin: 0 0 8px; }
+  .msp-plan { list-style: none; margin: 0; padding: 0; }
+  .msp-game { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .msp-game__date strong { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+  .msp-game__date span, .msp-game__venue, .msp-game__res span { font-size: 0.85rem; color: var(--ink-3); }
+  .msp-game__venue { display: block; }
+  .msp-game__res { text-align: right; }
+  .msp-game__res strong { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+  .msp-game__res .win { color: #0b7a3b; }
+  .msp-game__res .loss { color: var(--red); }
+  .msp-game.is-played .msp-game__date strong { color: var(--ink-3); }
+  .msp-game.is-next { background: var(--red-soft); margin: 0 -12px; padding: 12px; border-radius: var(--radius-sm); border-bottom-color: transparent; }
+  .msp-game.is-next .msp-game__date strong { color: var(--red); }
+  .msp-ha { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; margin-right: 8px; border: 1.5px solid var(--ink-2); border-radius: 999px; vertical-align: 2px; }
+  .msp-ha--home { background: var(--red); border-color: var(--red); color: #fff; }
+  .msp-open { color: var(--red) !important; font-weight: 700; }
+  @media (max-width: 560px) {
+    .msp-game { grid-template-columns: 4.6em minmax(0, 1fr); }
+    .msp-game__res { grid-column: 2; text-align: left; }
+    .msp-game__res strong { display: inline; margin-right: 8px; }
+  }
+  .table-scroll { overflow-x: auto; }
+  .msp-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: #fff; }
+  .msp-table th, .msp-table td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .msp-table th { font-size: 0.8rem; color: var(--ink-3); font-weight: 600; border-bottom: 2px solid var(--ink); }
+  .msp-table th:nth-child(2), .msp-table td:nth-child(2) { text-align: left; white-space: normal; }
+  .msp-table td:first-child { color: var(--ink-3); font-weight: 700; }
+  .msp-table .pts { font-weight: 800; }
+  .msp-table tr.me td { background: var(--red-soft); font-weight: 800; }
+  .msp-table tr.me td:first-child { color: var(--red); }
+  .msp-src { font-size: 0.85rem; margin: 24px 0 0; }
+</style>
