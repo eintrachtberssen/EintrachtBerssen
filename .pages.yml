@@ -70,6 +70,12 @@ content:
       - name: tabelle
         label: fussball.de-Widget Tabelle (optional, Code aus dem <body>-Kasten eines Tabellen-Widgets von fussball.de)
         type: text
+      - name: meinspielplan
+        label: meinspielplan.de – Link zum Spielplan (z. B. https://www.meinspielplan.de/plan/zsPkN2)
+        type: string
+      - name: meinspielplanTeam
+        label: meinspielplan.de – Name unserer Mannschaft genau wie im Spielplan (z. B. Berßen)
+        type: string
       - name: body
         label: Beschreibung
         type: rich-text

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+ <head>
+ <title>Volleyball Hobby-Liga 2026/2027 (Ligatabelle) - meinSpielplan.de</title>
+ <base href="https://www.meinspielplan.de" />
+ </head>
+ <body class="framework_guest ">
+ <a name="top"></a>
+ <div class="global_top" role="banner">
+<a id="logo" class="nolink" href='https://www.meinspielplan.de' aria-label="meinSpielplan.de" alt="meinSpielplan.de" title="meinSpielplan.de"></a>
+ <ul id="header_menu_left">
+ <li id="dropdown_plans" class="header_dropdown">
+ <a href="https://www.meinspielplan.de/preise" class=" ut_click" ut_element="button_top:'Preise'">Preise</a>
+ </li>
+<li id="header_faq_button"><span class="header_menu button_search" onclick="header_faq_open();"><span class="icon icon-search"></span><span style="margin-left: 9px;">Suche</span></span></li>
+<div id="header_faq">
+ <div class="faq_search_out">
+ <input class="form_input" id="faq_search" type="text" name="faq_search" oninput="faq_check_pre();" onfocusout="setTimeout('resize_faq();', 100);" placeholder="Was suchst du?" />
+ <span class="icon icon-search" onclick="header_faq_focus();"></span>
+ <span class="icon icon-cross" onclick="header_faq_close();"></span>
+ </div>
+ <div class="faq_resultcount"></div>
+ <div class="faq_results">
+ <div class="faq_links">
+ <a id="faq_0" class="faq faq_link" href="https://www.meinspielplan.de/suche" onmousedown="faq_click( $(this).attr('id').replace(/faq_/, '') );">
+ <span class="faq_button faq_button_open icon icon-arrow-right2"></span>
+ <div class="faq_title">Spielplan suchen</div>
+ </a>
+ </div>
+ <div class="faq_articles">
+ <div id="faq_1" class="faq tr_cancellation">
+ <span class="faq_button faq_button_close icon icon-info" onclick="faq_close(this);"></span>
+ <span class="faq_button faq_button_open icon icon-info" onclick="faq_open(this);"></span>
+ <div class="faq_title">Du möchtest dein Paket kündigen?</div>
+ <div class="faq_content">Melde dich an und gehe im Mitgliedsbereich ins Menü auf Bestellungen. Dort kannst du dein aktives Paket kündigen.</div>
+ <div class="faq_link"><a class="form_button_2 form_button_2_highlight" href="https://www.meinspielplan.de/mycredits.html">Deine Bestellungen</a></div>
+ </div>
+ </div>
+ <div class="faq_plans">
+ <a id="faq_plan_0" class="faq faq_link" href="https://www.meinspielplan.de">
+ <div class="tooltip progress_bar_out" style="display: inline;">
+ <img class="progress_bar" data-percent="81" src="https://www.meinspielplan.de/images/progress_bar.png?2" style="background-position: -4px 50%;">
+ </div>
+ <div class="faq_title"></div>
+ <div class="faq_date">
+ <span class="icon icon-clock2" style="font-size: 11px;vertical-align: text-bottom;"></span>
+ <span class="date"></span>
+ </div>
+ </a>
+ </div>
+ <div class="faq_more">
+ Nichts Passendes gefunden? Dann probiere es einfach selbst aus! <div class="spacer_half"></div>
+ <a class="form_button_2 form_button_2_highlight" href="https://www.meinspielplan.de/signup.html">Neu anmelden</a>&nbsp;&nbsp;oder&nbsp;&nbsp;<a class="form_button_2" href="https://www.meinspielplan.de/login.html">Login</a>
+ </div>
+ </div>
+</div>
+ </ul>
+ <ul id="header_menu_right">
+ <li><a class="header_register_button ut_click" ut_element="signup-top:'Neu anmelden'" href="https://www.meinspielplan.de/signup.html">Neu anmelden</a></li> <li id="header_login_button" class=""><a class="" href="https://www.meinspielplan.de/login.html">Login</a></li>
+ <li id="dropdown_language" class="header_dropdown">
+ <div onclick="language_change_open();" class="header_menu ut_click" ut_element="button_top:'Sprache ändern'"><div class="flag-icon flag-icon-de flag-icon-squared"></div><span class="icon_down">&rsaquo;</span></div>
+ </li>
+ </ul>
+ </div>
+ <div class="global_main" role="main">
+<div id="public_settings" >
+ <div class="public_settings_title noselect" onclick="public_settings_toggle();"><span class="icon icon-arrow-left"></span><b>Einstellungen</b></div>
+ <div class="public_settings_inner"> 
+ </div>
+</div>
+<div id="public_settings_right" onclick="public_settings_close();">
+</div>
+<div id="public_settings_main"></div>
+<div id="public_head_background" class=" header_type_external">
+ <div id="public_style_new">
+ </div>
+<div id="public_head_shadow">
+ <div id="public_head_inner">
+ <div id="public_head" class="table">
+ <span id="public_logo" class="public_image" href="https://www.meinspielplan.de/plan/zsPkN2"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAABhCAMAAADx2D+RAAAC+lBMVEUAAAD////////+/v7////////////4+Pj+/v719fU0NDT+/v7+/v42NjY3Nzf////+/v42Njb///////84ODj39/f////19fU4ODj///83NzdBQUL+/v77+/s1NTU8PDz////19fU2NjZGRkd9fn9lZWawsLA7Ozs5OTlSU1Onp6jb2tv5+flQUFDMzM1HR0h1dXVAQECPkJL///8/Pz+tra82NjZZWVkyMjN4eHjAwcKLjI7k5OVISEiAgICMjIyTk5PZ2dm7u7z+/v6srKxUVFTc3Ns+Pj5vb298fH50dXk/Pz8gICCwsLDs7Oz4+Pnw8PH/fwAzMzPy9ff///83Nzf/gAH9gAI4ODjw9vn+fQHw9Pfy9vn/gQL8//////3+///z9Pf/kh3/fAD/myz/dgD/egD/sE//rEnx/P/8gAL/eQDz9vj/liP/jhb/njDz9/vx9PP+pz//oDT+fwny+f/w9/v+sVT/mSnx9/b/yHb/w27/1pD/ozr9hBD/6LH+r0z/6rf/04r/v2n/ihDy////0Ib/tVb+iBn/gwnu+f3/8MH/25n/2JX5/f709fry8+//5a3/4qn/3J35sGn/vWT/qUT5+vz2+fz+/fr//Pbx8er+9uT/4KT2y57/zX7/xnNBQUH9jCH/hwvu///8/P309fL/+NP/9cz22Lj/t1z7mT09PT3+ojb8lTT++O304c3/8cb/3qD3xJD/z4L/zHz/ynn/umA6Ojr8ki/y+P3y+/v3+Pjz8OX/7bz3uXru8fLm5+j+8NzLy8z21LD4x5f3wIh9fX36o1L8kCjy9vv05dH+4bz916X4vIH/cQDr7O3f4eP06Nb+xoD+umz5rWL7p1n7n0n0693+7NHBw8T13L74tXNiYmJaWltSUlL//O7+5sb13sP+6b64ubr2z6eFhoZpamv+99zS1demp6iXmJlycnP8qlL0+/7z+Pj79/Ly6uDX2Nf+2rD9zJGOjo/+wnj38+jb3d3805suLy4gICCwr7Dw0qukBTgeAAAAUXRSTlMABAkQFA0HFxoe91Ix8OQpIfZJNrhaOijNC953Qy3WlVwT6qSCWyyupJWPcGUpO8e2iYJuYFHCqINxZWNPRD0mp5F7eXZ2St/VnZnay8N0S0W6k0rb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" alt="" /><div></div></span>
+ <div class="table-row">
+ <div class="table-cell box_mobile">
+ <div class="public_infobox">
+ <div class="public_infbox_inner" >
+ <div>
+ <div class="plan_title "><h1>
+ Volleyball Hobby-Lig&shy;a 2026/2027
+ </h1></div>
+ <div class="spacer_half"></div>
+ <span title="Sportart ist Volleyball" class="hint_sport tooltip_html"><img src="https://www.meinspielplan.de/images/sport/volleyball.svg" />Volleyball</span> 
+ <div id="plan_status"><span class="plan_status_green"></span><span class="plan_status_text">Fortschritt bei 11&#037;</span><div class="spacer_half"></div><span class="icon icon-clock2"></span><span class="lastupdate" style="margin-right: 5px;">Aktualisiert am Mittwoch, 9. Dezember 2026 <span class="nowrap">um 12:43 Uhr</span></span></div>
+ </div>
+ <div class="public_description">
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="print_qrcode"><img src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQMAAAAMyBcgAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAB/ElEQVR4nO2aSY7EIAxFLXEAjsTVcyQOgEQHT0BV0lKrd/j/BVUJfqwsT4QIgiAIgiDoP+qqRrwQ5d556Rele8lmcAEKAslDvqFhQGXg/K7UsZvbZgcoAMQuM6Be0+pQpfuGHwQoEmSPbpUBAZLMI/lmBBaJOIBiQeR7HFgqeWBpsrHaATofUjWNKV+LGQAKAi346EgspqRfTQEdDS3lKC1F6C0lrYMFFAMq/JoNqrkRsUONxfMNoDAQ2fTKJlpbqnE3IgIUBRIfSRI6xIqjS7cGxTwNUBzIOtMuA+9pJf2KHwkoAsSzbskyckZf48xrfgJ0LDQ0Z1vapUj62VzrS4COhaz0lLQiCYaN234aoBhQsfswXarPv+3Ih0kGoKMhDR2Sb4pNMmS2deX2RAI6GBJt1YYNvNu2CygGpOPN6s0Ikz7y5BBTOqBA0NKjevHhj/MSFVAciAtO/p+bu1Gycca8IAEUBZr21qgytIwungILoLMh9Rv9Z1fodtBShgAKAs20cvkkfB9rvQUWQKdBj7g7D7+zGxFAIaCu0gQzfWlmHilICFAQyJ1HFw8inn4sugAKAvl1x+cQo9JbqgEUA/JwQnI99jHvAhQQUpfRmGKTcPEqAhQF4h/PMnpxrv0Kv9NvbQAFgVQKzS+tNLpYnQooCgRBEARBEPR3/QC98G7CFhlHewAAAABJRU5ErkJggg==" /></div>
+ </div>
+</div>
+ </div>
+</div></div>
+<div class="submenu_outer">
+ <div class="submenu_out">
+ <div class="submenu"><div class="submenu_main"><div class="submenu_inner"><a data_action="1" rel="nofollow" href="https://www.meinspielplan.de/plan/zsPkN2"><div class="menu_entry_left"></div><div class="menu_entry">Übersicht</div><div class="menu_entry_right"></div></a><a data_action="table" rel="nofollow" class="active" href="https://www.meinspielplan.de/plan/zsPkN2?a=table"><div class="menu_entry_left"></div><div class="menu_entry">Tabelle</div><div class="menu_entry_right"></div></a><a data_action="dates" rel="nofollow" href="https://www.meinspielplan.de/plan/zsPkN2?a=dates"><div class="menu_entry_left"></div><div class="menu_entry">Spieltermine</div><div class="menu_entry_right"></div></a><a data_action="teamanalysis" rel="nofollow" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis"><div class="menu_entry_left"></div><div class="menu_entry">Teamanalyse</div><div class="menu_entry_right"></div></a></div></div> 
+ <div class="public_button_out"><div class="public_button_inner"><div class="public_button noprint" onclick="plan_print(); return false;"><span class="icon icon-printer"></span></div><div class="public_button noprint" style="width: 15px;" onclick="plan_share(); return false;"><span class="icon icon-share2"></span></div></div></div><div class="submenu_mobile"><a href="javascript:void(0);" class="submenu_mobile_points">&#8226;&#8226;&#8226;</a><ul><li onclick="plan_share(); return false;"><span class="icon icon-share2"></span>Teilen</li><li onclick="plan_print(); return false;"><span class="icon icon-printer"></span>Drucken</li></ul></div></div>
+<div class="spacer submenu_spacer"></div>
+ </div>
+</div>
+ <div class="main">
+ <div class="main_content">
+ <div class="noprint">
+ </div>
+ <div id="ajax_content">
+<div class="text_content show_notmobile">
+ <table class="tableless" cellspacing="0">
+ <tr>
+ <td><div class="liststyle">&nbsp;</div></td>
+ <td>
+ Aktuelle Tabelle auf einem Blick. Es sind insgesamt <b>noch 59 Spiele</b> auszutragen. 
+ <span class="links">
+ <br /><a href="https://www.meinspielplan.de/plan/zsPkN2?a=dates" rel="nofollow" title="Spieltermine">Spieltermine ansehen</a>
+ </span>
+ </td>
+ </tr>
+ </table>
+</div>
+<div class="spacer show_notmobile"></div>
+<table class="box_main box_mobile" id="groupstage" cellspacing="0">
+ <tr>
+ <td><div class="box_top_left"></div></td>
+ <td class="box_top_background"></td>
+ <td><div class="box_top_right"></div></td>
+ </tr>
+ <tr>
+ <td class="box_left"></td>
+ <td class="box_content_container">
+<table class="box_content" cellspacing="0">
+<tr>
+ <td>
+ <div class="box_buttons">
+ <div class="box_current_round"><div class="form_select_out" style="margin-right: 10px;"><select class="form_input" onchange="ajax_content('https://www.meinspielplan.de/plan/zsPkN2?a=table' + $(this).val());"><option value="" selected="selected">Spieltag 1 (Hinrunde)</option></select></div><div class="form_button_3 round_button_prev tooltip" title="Voriger Spieltag" onclick="click_round_button(this, 'prev');"><span class="icon icon-arrow-left" style="margin-right: 1px;"></span></div><div class="form_button_3 round_button_next tooltip" title="Nächster Spieltag" onclick="click_round_button(this, 'next');"><span class="icon icon-arrow-right"></span></div><div class="form_button_3 round_button_current tooltip" title="Aktueller Spieltag" onclick="click_round_button(this, 'current');"><span class="icon icon-play3"></span></div>
+ </div>
+ <a class="form_button_2_transparent form_button_2 form_button_2_active" onclick="ajax_content(this.href); return false;" href="https://www.meinspielplan.de/plan/zsPkN2?a=table"><span class="icon icon-radio-checked2"></span><span>
+ Gesamt </span></a>
+ <a class="form_button_2_transparent form_button_2 " onclick="ajax_content(this.href); return false;" href="https://www.meinspielplan.de/plan/zsPkN2?a=table&view=home"><span>Heimwärts</span></a>
+ <a class="form_button_2_transparent form_button_2 " onclick="ajax_content(this.href); return false;" href="https://www.meinspielplan.de/plan/zsPkN2?a=table&view=away"><span>Auswärts</span></a>
+ </div>
+ </td>
+</tr>
+</table>
+ </td>
+ <td class="box_right"></td>
+ </tr>
+</table>
+<div class="box_mobile_outer">
+<table class="box_main box_mobile" cellspacing="0">
+ <tr>
+ <td class="box_left"></td>
+ <td class="box_content_container">
+<table class="box_content" cellspacing="0">
+<tr>
+ <td class="even_last_1 cell_1 cell_content league_table_out">
+ <div class="table_description_scroll">
+ <div class="table tableless league_table" cellspacing="0" style="width: auto;">
+ <div class="table-row tr_table_description tr_description_scroll">
+ <div class="table-cell table_description">Teams</div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_matches"><span >Spiele</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_winner"><span >Siege</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_loses"><span >Niederl.</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_sum"><span >Ergebnis</span></div> <div class="table-cell-empty"></div>
+ <div class="table-cell column_diff"><span >Diff</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_sets_sum"><span >Sätze</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_sets_diff"><span >Satzdiff</span></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell column_points"><span class="sorting_first">Punkte</span></div>
+ </div>
+ <div class="table-row match winner_1 tablemark_F1C40F">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 1 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=10" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Esterwegen</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">176 : 137</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">+39</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 6 : 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ +5 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 6 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 2 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=1" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Dörpen</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">201 : 160</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">+41</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 6 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ +3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 5 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 3 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=9" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Berßen</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">79 : 48</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">+31</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 3 : 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ +3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 3 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 4 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=7" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Scharrel</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">97 : 86</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">+11</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 3 : 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ +2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 3 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 5 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=11" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Eisten-Hüv&shy;en</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">108 : 107</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">+1</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 3 : 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ +1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 2 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 6 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=2" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Spahnharre&shy;nstätte</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">107 : 108</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-1</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 2 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 1 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 7 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=12" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Heede</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">102 : 109</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-7</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 2 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 1 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 8 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=8" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Wippingen</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">0 : 0</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">0</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 0 : 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 0 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 9 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=6" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Werlte</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">86 : 97</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-11</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 1 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 0 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 10 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=5" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Dersum</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">72 : 99</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-27</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 1 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 0 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 11 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=4" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Neuscharre&shy;l</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 1 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">48 : 79</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-31</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 0 : 3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -3 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 0 </div></div>
+ </div>
+ <div class="table-row match ">
+ <div class="table-cell">
+ <table class="group tableless " cellspacing="0"><tr>
+ <td class="team_number">
+ 12 
+ </td>
+ <td class="team_name" style="width: 194px;"><a class=" team_link" href="https://www.meinspielplan.de/plan/zsPkN2?a=teamanalysis&team=3" onclick="nop=1;" rel="nofollow"><div class="table-out"><div class="table"><div class="table-row"><div class="table-cell"><span class='teamlogo icon icon-user ' style='background: #8fcdff; color: #ffffff;'></span></div><div class="table-cell team_name_inner">Surwold</div></div></div></div></a></td>
+ </tr></table> 
+ </div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_matches"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_winner"><div class="">
+ 0 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_loses"><div class="">
+ 2 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sum"><div class="">123 : 169</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner "><div class="">-46</div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_sum"><div class="">
+ 1 : 6 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_sets_diff"><div class="">
+ -5 </div></div>
+ <div class="table-cell-empty"></div>
+ <div class="table-cell groupstage_values_inner value_points"><div class="sorting_first">
+ 0 </div></div>
+ </div>
+ </div>
+ </div>
+ </td>
+</tr>
+</table>
+ </td>
+ <td class="box_right"></td>
+ </tr>
+ <tr>
+ <td><div class="box_bottom_left"></div></td>
+ <td><div class="box_bottom_background"></div></td>
+ <td><div class="box_bottom_right"></div></td>
+ </tr>
+</table>
+</div> </div>
+ <div style="clear: both; height: 1px;"></div>
+ </div>
+ </div>
+ </div>
+ <div class="global_bottom" role="contentinfo">
+<div class="footer_nobranding">
+ <a href="https://www.meinspielplan.de/contact.html?plan=zsPkN2" target="_blank" class="tooltip_html" title="Für den Inhalt des dargestellten Spielplans ist ausschließlich das jeweilige Mitglied (Ersteller) verantwortlich. Bei Bekanntwerden von Rechtsverstößen wird der Betreiber dieser Website die Inhalte gemäß § 8 Abs. 3 unserer AGB umgehend prüfen und entfernen."><span class="icon icon-warning" style="font-size: 12px;"></span><b>Verstoß melden</b></a> | 
+ <a href="https://www.meinspielplan.de/imprint.html">Impressum</a>
+ | <div class="footer_language_nobranding" onclick="language_change_open();"><div class="flag-icon flag-icon-de flag-icon-squared"></div>Deutsch</div>
+ </div>
+<div class="footer">
+ <div class="footer_copyright">
+ Copyright © 2026<br />
+ <div class="divider"></div>
+ <div class="footer_logo"></div>
+ <a class="social_button youtube" href="https://www.youtube.com/channel/UCzQwYz-tWkMy3jeZCHY--_Q" target="_blank" title="Youtube"><div class="icon lazyload" data-background="https://www.meinspielplan.de/images/social_buttons2.png"></div><span>Youtube</span></a>
+ <a class="social_button instagram" href="https://www.instagram.com/meinspielplan.de" target="_blank" title="Instagram"><div class="icon lazyload" data-background="https://www.meinspielplan.de/images/social_buttons2.png"></div><span>Instagram</span></a>
+ <a class="social_button twitter" href="https://www.x.com/meinspielplan" target="_blank" title="X"><div class="icon lazyload" data-background="https://www.meinspielplan.de/images/social_buttons2.png"></div><span>X</span></a>
+ <a class="social_button facebook" href="https://www.facebook.com/meinspielplan.de" target="_blank" title="Facebook"><div class="icon lazyload" data-background="https://www.meinspielplan.de/images/social_buttons2.png"></div><span>Facebook</span></a>
+ </div>
+ <ul class="footer_menu">
+ <li class="footer_menu_title">Suche<div class="divider"></div></li>
+ <li><a href="https://www.meinspielplan.de/suche">Aktuelles</a></li>
+ <li><a href="https://www.meinspielplan.de/live-spielplaene">Live Spielpläne</a></li>
+ <li><a href="https://www.meinspielplan.de/meistbesuchte-spielplaene">Meistbesuchtes</a></li>
+ <li><a href="https://www.meinspielplan.de/beispiele">Beispiele</a></li>
+ </ul>
+ <ul class="footer_menu">
+ <li class="footer_menu_title">Produkte<div class="divider"></div></li>
+ <li><a href="https://www.meinspielplan.de/turnierverwaltung">Turnierverwaltung</a></li>
+ <li><a href="https://www.meinspielplan.de/bewertungen">Bewertungen</a></li>
+ <li><a href="https://www.meinspielplan.de/preise">Preise</a></li>
+ </ul>
+ <ul class="footer_menu">
+ <li class="footer_menu_title">Support<div class="divider"></div></li>
+ <li><a href="https://www.meinspielplan.de/contact.html">Kontakt</a></li>
+ <li><a href="https://www.meinspielplan.de/help.html">Hilfe</a></li>
+ <li><a href="https://www.meinspielplan.de/partnerprogramm">Partnerprogramm</a></li>
+ <li><a href="https://www.meinspielplan.de/contact.html?plan=zsPkN2" class="tooltip_html" title="Für den Inhalt des dargestellten Spielplans ist ausschließlich das jeweilige Mitglied (Ersteller) verantwortlich. Bei Bekanntwerden von Rechtsverstößen wird der Betreiber dieser Website die Inhalte gemäß § 8 Abs. 3 unserer AGB umgehend prüfen und entfernen."><span class="icon icon-warning" style="font-size: 12px;"></span><b>Verstoß melden</b></a>
+ </li>
+ </ul>
+ <ul class="footer_menu">
+ <li class="footer_menu_title">Über uns<div class="divider"></div></li>
+ <li><a href="https://www.meinspielplan.de/imprint.html">Impressum</a></li>
+ <li><a href="https://www.meinspielplan.de/privacy.html">Datenschutz</a></li>
+ <li><a href="https://www.meinspielplan.de/tac.html">AGB</a></li>
+ <li><a href="https://www.meinspielplan.de/banner.html">Banner</a></li> </ul>
+ <ul class="footer_menu" id="footer_language">
+ <li class="footer_menu_title">Sprache<div class="divider"></div></li>
+ <li class="footer_language language-de">
+ <div onclick="language_change_open(); return false;"><div class="flag-icon flag-icon-de flag-icon-squared"></div><span>Deutsch</span></div>
+ </li>
+ </ul>
+</div>
+ </div>
+ <div class="global_print">
+ <div class="global_print_title">Drucken</div>
+ <div class="spacer"></div>
+ Bitte das Druckersymbol auf dem Spielplan verwenden! 
+ <div class="spacer_3"></div>
+ <div class="spacer_3"></div>
+ <img src="https://www.meinspielplan.de/images/de/2022-spielplan-drucken.jpg" alt="Spielplan ausdrucken" title="Spielplan ausdrucken" />
+ </div>
+ </body>
+</html>

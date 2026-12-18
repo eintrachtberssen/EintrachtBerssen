@@ -69,6 +69,13 @@ Unter **Abteilungen & Teams** gibt es für jede Mannschaft drei Felder. Ist mind
 
 Die Widgets laden aus Datenschutzgründen erst, wenn Besucher auf „Inhalt laden“ klicken – ein Klick lädt Spielplan und Tabelle zusammen. Der Vereinsspielplan aller Mannschaften steht auf der Fußball-Seite.
 
+**meinspielplan.de (z. B. Volleyball):** Für Ligen auf meinspielplan.de gibt es zwei weitere Felder:
+
+- **meinspielplan.de – Link zum Spielplan**, z. B. `https://www.meinspielplan.de/plan/zsPkN2`
+- **meinspielplan.de – Name unserer Mannschaft**, genau so geschrieben wie im Spielplan (bei der Volleyball-Hobbyliga: `Berßen`)
+
+Die Seite holt sich Spiele, Ergebnisse und Tabelle beim Bauen selbst und zeigt sie als eigene Übersicht an: nächstes Spiel, Bilanz, alle Spiele der Mannschaft und die komplette Tabelle. Da die Seite jede Nacht neu gebaut wird, stehen neue Ergebnisse spätestens am nächsten Morgen auf der Homepage (sofort: auf GitHub unter *Actions* den Bau von Hand starten). Besucher laden dabei nichts von meinspielplan.de – es ist kein Klick auf „Inhalt laden“ nötig. Ist meinspielplan.de einmal nicht erreichbar, steht dort nur ein Link zum Spielplan.
+
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 
 - **Abteilungen & Teams:** Für jede Mannschaft gibt es einen Eintrag. Dort kannst du Mannschaftsfoto, Trainingszeiten und eine kurze Beschreibung pflegen. Bitte keine neuen Einträge anlegen – neue Mannschaften richtet die technische Betreuung ein.
