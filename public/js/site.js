@@ -39,6 +39,61 @@
       return u.protocol === 'https:' && (HOSTS[kind] || []).indexOf(u.hostname) !== -1;
     } catch (err) { return false; }
   }
+  // fussball.de-Zustimmung auf Wunsch merken – nur im Browser (localStorage), kein Cookie, nichts geht an uns.
+  var FBDE_KEY = 'eintracht-consent-fussballde';
+  function fbdeRemembered() { try { return localStorage.getItem(FBDE_KEY) === '1'; } catch (err) { return false; } }
+  function fbdeRemember(on) { try { if (on) localStorage.setItem(FBDE_KEY, '1'); else localStorage.removeItem(FBDE_KEY); } catch (err) { /* z. B. privater Modus */ } }
+
+  // Lädt alle fussball.de-Inhalte der Seite (z. B. Spielplan und Tabelle) – Skripte nur einmal
+  function loadFussballde() {
+    var scripts = {}, legacy = [];
+    document.querySelectorAll('.consent[data-consent-kind="fussballde"]:not(.loaded)').forEach(function (b) {
+      var bsrc = b.dataset.consentSrc, type = b.dataset.consentType, script = b.dataset.consentScript;
+      if (!embedAllowed('fussballde', bsrc, script)) return;
+      b.classList.add('loaded');
+      if (type && script) {
+        // neuer fussball.de-Einbettungscode: Platzhalter-Element + Script
+        var w = document.createElement('div');
+        w.className = 'fussballde_widget';
+        w.setAttribute('data-id', bsrc);
+        w.setAttribute('data-type', type);
+        b.innerHTML = '';
+        b.appendChild(w);
+        scripts[script] = true;
+      } else {
+        var id = 'fbde-' + Math.random().toString(36).slice(2);
+        b.innerHTML = '<div id="' + id + '"></div>';
+        legacy.push([id, bsrc]);
+      }
+    });
+    Object.keys(scripts).forEach(function (src2) {
+      var s = document.createElement('script');
+      s.src = src2;
+      document.body.appendChild(s);
+    });
+    if (legacy.length) {
+      var s2 = document.createElement('script');
+      s2.src = 'https://www.fussball.de/static/layout/fbde2/egm//js/widget2.js';
+      s2.onload = function () { legacy.forEach(function (l) { new window.fussballdeWidgetAPI().showWidget(l[0], l[1]); }); };
+      document.body.appendChild(s2);
+    }
+  }
+  if (fbdeRemembered()) loadFussballde();
+
+  // Datenschutz-Seite: Einstellung anzeigen und widerrufen
+  var setting = document.querySelector('[data-consent-setting="fussballde"]');
+  if (setting) {
+    var stateEl = setting.querySelector('[data-consent-state]'), toggle = setting.querySelector('[data-consent-revoke]');
+    var paint = function () {
+      var on = fbdeRemembered();
+      stateEl.textContent = on ? 'fussball.de-Inhalte werden in diesem Browser automatisch geladen.' : 'fussball.de-Inhalte werden erst nach Klick auf „Inhalt laden“ geladen.';
+      toggle.hidden = !on;
+    };
+    toggle.addEventListener('click', function () { fbdeRemember(false); paint(); });
+    setting.hidden = false;
+    paint();
+  }
+
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-consent-load]');
     if (!btn) return;
@@ -46,38 +101,9 @@
     var kind = box.dataset.consentKind, src = box.dataset.consentSrc, title = box.dataset.consentTitle || '';
     if (!embedAllowed(kind, src, box.dataset.consentScript)) return;
     if (kind === 'fussballde') {
-      // Ein Klick lädt alle fussball.de-Inhalte der Seite (z. B. Spielplan und Tabelle) – Skripte nur einmal
-      var scripts = {}, legacy = [];
-      document.querySelectorAll('.consent[data-consent-kind="fussballde"]:not(.loaded)').forEach(function (b) {
-        var bsrc = b.dataset.consentSrc, type = b.dataset.consentType, script = b.dataset.consentScript;
-        if (!embedAllowed('fussballde', bsrc, script)) return;
-        b.classList.add('loaded');
-        if (type && script) {
-          // neuer fussball.de-Einbettungscode: Platzhalter-Element + Script
-          var w = document.createElement('div');
-          w.className = 'fussballde_widget';
-          w.setAttribute('data-id', bsrc);
-          w.setAttribute('data-type', type);
-          b.innerHTML = '';
-          b.appendChild(w);
-          scripts[script] = true;
-        } else {
-          var id = 'fbde-' + Math.random().toString(36).slice(2);
-          b.innerHTML = '<div id="' + id + '"></div>';
-          legacy.push([id, bsrc]);
-        }
-      });
-      Object.keys(scripts).forEach(function (src2) {
-        var s = document.createElement('script');
-        s.src = src2;
-        document.body.appendChild(s);
-      });
-      if (legacy.length) {
-        var s2 = document.createElement('script');
-        s2.src = 'https://www.fussball.de/static/layout/fbde2/egm//js/widget2.js';
-        s2.onload = function () { legacy.forEach(function (l) { new window.fussballdeWidgetAPI().showWidget(l[0], l[1]); }); };
-        document.body.appendChild(s2);
-      }
+      var remember = box.querySelector('[data-consent-remember]');
+      if (remember && remember.checked) fbdeRemember(true);
+      loadFussballde();
       return;
     }
     box.classList.add('loaded');
@@ -88,6 +114,36 @@
     box.innerHTML = '';
     box.appendChild(f);
   });
+
+  // Terminübersicht: Filter nach Abteilung und „Nur Heimspiele“ (ohne JavaScript ist einfach alles sichtbar)
+  var tf = document.querySelector('[data-termine-filter]');
+  if (tf) {
+    var area = tf.closest('[data-termine]'), ab = '', homeOnly = false;
+    var apply = function () {
+      var any = false;
+      area.querySelectorAll('[data-month]').forEach(function (m) {
+        var shown = 0;
+        m.querySelectorAll('[data-abteilung]').forEach(function (row) {
+          var ok = (!ab || row.dataset.abteilung === ab) && (!homeOnly || row.dataset.heim === '1');
+          row.hidden = !ok;
+          if (ok) shown++;
+        });
+        m.hidden = shown === 0;
+        if (shown) any = true;
+      });
+      area.querySelector('[data-termine-none]').hidden = any;
+      tf.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === ab)); });
+      var hb = tf.querySelector('[data-filter-home]');
+      if (hb) hb.setAttribute('aria-pressed', String(homeOnly));
+    };
+    tf.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-filter-home')) homeOnly = !homeOnly; else ab = b.dataset.filter;
+      apply();
+    });
+    tf.hidden = false;
+  }
 
   // Lightbox für Galerien
   var dlg = document.querySelector('.lightbox');

@@ -8,3 +8,7 @@ export const TAGS = [
   'Veranstaltung', 'Nachruf', 'Sponsoren',
 ] as const;
 export type Tag = (typeof TAGS)[number];
+
+/** Auswahl „Mannschaft / Bereich“ bei Terminen (ohne reine Beitrags-Tags). Hier UND in .pages.yml (termine) pflegen. */
+export const BEREICHE = TAGS.filter((t) => t !== 'Nachruf' && t !== 'Sponsoren') as Exclude<Tag, 'Nachruf' | 'Sponsoren'>[];
+export type Bereich = (typeof BEREICHE)[number];

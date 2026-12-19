@@ -1,4 +1,16 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 ---
-<ContentPage id="datenschutz" />
+<ContentPage id="datenschutz">
+  <!-- Wird per site.js sichtbar (ohne JavaScript kann ohnehin nichts gespeichert sein) -->
+  <aside class="consent-setting card" data-consent-setting="fussballde" hidden id="einstellungen">
+    <h2>Deine Einstellung für fussball.de</h2>
+    <p data-consent-state></p>
+    <button type="button" class="btn btn--ghost" data-consent-revoke hidden>Zustimmung widerrufen</button>
+  </aside>
+</ContentPage>
+<style>
+  .consent-setting { max-width: 72ch; margin-top: 32px; padding: 22px 24px; border-left: 5px solid var(--red); }
+  .consent-setting h2 { font-size: 1.2rem; margin: 0 0 6px; }
+  .consent-setting p { margin: 0 0 12px; }
+</style>

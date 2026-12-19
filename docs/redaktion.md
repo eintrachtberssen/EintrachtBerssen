@@ -67,7 +67,7 @@ Unter **Abteilungen & Teams** gibt es für jede Mannschaft drei Felder. Ist mind
 
 **Tabelle:** Genauso gibt es das Feld **fussball.de-Widget Tabelle**. Auf fussball.de für die Mannschaft ein zweites Widget mit der Anzeige *Tabelle* erzeugen und den Code aus dem `<body>`-Kasten dort einfügen. Auf der Teamseite erscheint dann unter dem Spielplan ein Bereich „Tabelle“. Bleibt das Feld leer, gibt es keinen Tabellen-Bereich.
 
-Die Widgets laden aus Datenschutzgründen erst, wenn Besucher auf „Inhalt laden“ klicken – ein Klick lädt Spielplan und Tabelle zusammen. Der Vereinsspielplan aller Mannschaften steht auf der Fußball-Seite.
+Die Widgets laden aus Datenschutzgründen erst, wenn Besucher auf „Inhalt laden“ klicken – ein Klick lädt Spielplan und Tabelle zusammen. Wer dabei das Häkchen „fussball.de-Inhalte künftig immer laden“ setzt, sieht die Widgets in diesem Browser danach überall sofort (widerrufen: ganz unten auf der Datenschutz-Seite). Der Vereinsspielplan aller Mannschaften steht auf der Fußball-Seite.
 
 **meinspielplan.de (z. B. Volleyball):** Für Ligen auf meinspielplan.de gibt es zwei weitere Felder:
 
@@ -75,6 +75,28 @@ Die Widgets laden aus Datenschutzgründen erst, wenn Besucher auf „Inhalt lade
 - **meinspielplan.de – Name unserer Mannschaft**, genau so geschrieben wie im Spielplan (bei der Volleyball-Hobbyliga: `Berßen`)
 
 Die Seite holt sich Spiele, Ergebnisse und Tabelle beim Bauen selbst und zeigt sie als eigene Übersicht an: nächstes Spiel, Bilanz, alle Spiele der Mannschaft und die komplette Tabelle. Da die Seite jede Nacht neu gebaut wird, stehen neue Ergebnisse spätestens am nächsten Morgen auf der Homepage (sofort: auf GitHub unter *Actions* den Bau von Hand starten). Besucher laden dabei nichts von meinspielplan.de – es ist kein Klick auf „Inhalt laden“ nötig. Ist meinspielplan.de einmal nicht erreichbar, steht dort nur ein Link zum Spielplan.
+
+## Termine und Spiele
+
+Unter **Termine** pflegst du alles, was ansteht: Vereinstermine (Generalversammlung, Feste), Turniere und Spiele. Jeder Eintrag erscheint
+
+- in der **Terminübersicht** (Verein → Termine), solange er noch nicht vorbei ist,
+- im Kasten **„Was als Nächstes ansteht“** auf der Startseite (die nächsten fünf),
+- auf der Seite der gewählten **Mannschaft / Abteilung** (und auf den Seiten darüber, z. B. Herren und Fußball).
+
+**Neuer Termin:** *Termine* → *Neu*. Titel, Art „Termin“, Mannschaft/Bereich und Datum ausfüllen, Uhrzeit, Ort und Beschreibung sind freiwillig. Speichern – nach dem nächsten Bau (ein paar Minuten) steht er auf der Seite.
+
+**Neues Spiel:** wie ein Termin, aber Art „Spiel“, dazu **Gegner** und **Heim oder auswärts**. Als Titel z. B. „Punktspiel“, „Testspiel“, „Pokal“ oder „Hallenturnier“. Die Felder „Nur bei Spielen“ bleiben bei normalen Terminen einfach leer.
+
+**Ergebnis nachtragen:** das Spiel öffnen und **Tore Eintracht** und **Tore Gegner** eintragen (immer aus unserer Sicht – bei einem 1:3 auswärts also 1 und 3). Ist ein Spiel vorbei und noch ohne Ergebnis, steht auf der Mannschaftsseite „Ergebnis folgt“.
+
+**Was wo erscheint:**
+
+- **Frei verwaltete Mannschaften** (ohne fussball.de-Widget): Die Mannschaftsseite zeigt die ganze Saison (1. Juli bis 30. Juni) mit nächstem Spiel, Bilanz und allen Ergebnissen – alles aus diesen Einträgen.
+- **Mannschaften mit fussball.de-Widget:** Über dem Widget stehen die nächsten Spiele und Termine aus dem CMS. Ergebnisse und Tabelle zeigt das Widget.
+- **Volleyball:** Die Punktspiele kommen automatisch von meinspielplan.de, auch in die Terminübersicht – bitte **nicht** zusätzlich eintragen. Eigene Termine (z. B. ein Turnier) unter Bereich „Volleyball“ erscheinen auf der Volleyballseite als „Weitere Termine“.
+
+Vergangene Termine fallen beim nächtlichen Neubau automatisch aus der Übersicht. Ein Termin ändern oder absagen: Eintrag öffnen und ändern bzw. löschen.
 
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 
