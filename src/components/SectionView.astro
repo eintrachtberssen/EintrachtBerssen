@@ -4,6 +4,8 @@ import PostList from './PostList.astro';
 import ConsentEmbed from './ConsentEmbed.astro';
 import ContactCard from './ContactCard.astro';
 import MeinSpielplan from './MeinSpielplan.astro';
+import TeamGames, { type TeamGamesMode } from './TeamGames.astro';
+import type { Event } from '../lib/termine';
 import type { MspPlan } from '../lib/meinspielplan';
 import { type Section } from '../data/sections';
 import { contactsForSection, type ContactLike } from '../lib/contacts';
@@ -24,8 +26,10 @@ interface Props {
   widgetLink?: string;
   msp?: { url: string; team?: string; plan?: MspPlan };
   crumbs?: { label: string; href: string }[];
+  /** Spiele/Termine aus dem CMS (Termine) – siehe TeamGames */
+  events?: { mode: TeamGamesMode; items: Event[]; today: string };
 }
-const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, msp, crumbs = [] } = Astro.props;
+const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, msp, crumbs = [], events } = Astro.props;
 const shown = posts.slice(0, 9);
 const people = contactsForSection(section, contacts);
 const hasText = Boolean(entry?.body?.trim());
@@ -73,15 +77,17 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
   </section>
 )}
 
-{(spielplanHtml || widget || tableWidget || msp) && (
+{(spielplanHtml || widget || tableWidget || msp || events) && (
   <section class:list={['section', { 'section--alt': spielplanAlt }]} id="spielplan">
     <div class="container">
+      {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} />}
       {(spielplanHtml || widget || msp) && (
         <>
           <div class="section-head"><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}{msp && <a class="link-arrow" href={msp.url} rel="noopener">Auf meinspielplan.de ansehen</a>}</div>
           {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
           {msp?.plan && msp.team && <MeinSpielplan plan={msp.plan} team={msp.team} />}
           {msp && !msp.plan && <p class="muted">Alle Spiele, Ergebnisse und die Tabelle stehen auf <a href={msp.url} rel="noopener">meinspielplan.de</a>.</p>}
+          {events?.mode === 'extra' && <TeamGames mode="extra" items={events.items} today={events.today} />}
           {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
         </>
       )}
