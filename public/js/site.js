@@ -115,6 +115,36 @@
     box.appendChild(f);
   });
 
+  // Terminübersicht: Filter nach Abteilung und „Nur Heimspiele“ (ohne JavaScript ist einfach alles sichtbar)
+  var tf = document.querySelector('[data-termine-filter]');
+  if (tf) {
+    var area = tf.closest('[data-termine]'), ab = '', homeOnly = false;
+    var apply = function () {
+      var any = false;
+      area.querySelectorAll('[data-month]').forEach(function (m) {
+        var shown = 0;
+        m.querySelectorAll('[data-abteilung]').forEach(function (row) {
+          var ok = (!ab || row.dataset.abteilung === ab) && (!homeOnly || row.dataset.heim === '1');
+          row.hidden = !ok;
+          if (ok) shown++;
+        });
+        m.hidden = shown === 0;
+        if (shown) any = true;
+      });
+      area.querySelector('[data-termine-none]').hidden = any;
+      tf.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === ab)); });
+      var hb = tf.querySelector('[data-filter-home]');
+      if (hb) hb.setAttribute('aria-pressed', String(homeOnly));
+    };
+    tf.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-filter-home')) homeOnly = !homeOnly; else ab = b.dataset.filter;
+      apply();
+    });
+    tf.hidden = false;
+  }
+
   // Lightbox für Galerien
   var dlg = document.querySelector('.lightbox');
   if (!dlg || !dlg.showModal) return;

@@ -4,9 +4,14 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/content';
 import { url } from '../lib/url';
 import { SITE } from '../data/site';
+import EventList from '../components/EventList.astro';
+import { getEvents } from '../lib/content';
+import { berlinToday, upcoming } from '../lib/termine';
 
 const posts = await getPosts();
 const latest = posts.slice(0, 7);
+const today = berlinToday();
+const nextEvents = upcoming(await getEvents(), today).slice(0, 5);
 
 const SPORTS = [
   { title: 'Fußball', href: '/sport/fussball/', img: '/images/site/fussball.jpg', text: 'Herren, Damen, Junioren & Juniorinnen' },
@@ -41,7 +46,19 @@ const SPORTS = [
     </div>
   </section>
 
-  <section class="section section--alt">
+  {nextEvents.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Termine</span><h2>Was als Nächstes ansteht</h2></div>
+          <a class="link-arrow" href={url('/verein/termine/')}>Alle Termine</a>
+        </div>
+        <div class="next-events"><EventList events={nextEvents} today={today} showBereich highlightNext /></div>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { 'section--alt': nextEvents.length === 0 }]}>
     <div class="container">
       <div class="section-head">
         <div><span class="eyebrow">Abteilungen</span><h2>Finde deinen Sport</h2></div>
@@ -58,13 +75,13 @@ const SPORTS = [
     </div>
   </section>
 
-  <section class="section">
+  <section class:list={['section', { 'section--alt': nextEvents.length > 0 }]}>
     <div class="container info">
-      <a class="info__card info__card--red" href={url('/sport/fussball/#spielplan')}>
-        <span class="eyebrow">Fußball</span>
-        <h3>Spielplan</h3>
-        <p>Alle Spiele unserer Mannschaften auf einen Blick.</p>
-        <span class="link-arrow">Zum Spielplan</span>
+      <a class="info__card info__card--red" href={url('/verein/termine/')}>
+        <span class="eyebrow">Termine</span>
+        <h3>Spiele &amp; Termine</h3>
+        <p>Alle Spiele und Vereinstermine auf einen Blick.</p>
+        <span class="link-arrow">Zu den Terminen</span>
       </a>
       <a class="info__card" href={url('/verein/downloads/')}>
         <span class="eyebrow">Mitmachen</span>
@@ -89,6 +106,7 @@ const SPORTS = [
 </Base>
 
 <style>
+  .next-events { max-width: 900px; }
   .hero { position: relative; color: #fff; background-image: linear-gradient(105deg, rgb(140 10 14 / 94%) 0%, rgb(215 20 26 / 82%) 50%, rgb(215 20 26 / 35%) 100%), var(--hero-img); background-size: cover; background-position: center; padding: clamp(64px, 12vw, 150px) 0 clamp(56px, 10vw, 120px); overflow: hidden; }
   .hero__inner { display: flex; gap: 32px; align-items: center; }
   .hero__crest { width: clamp(72px, 12vw, 130px); height: auto; filter: drop-shadow(0 8px 24px rgb(0 0 0 / 30%)); flex: none; }

@@ -15,6 +15,7 @@ export const NAV: NavItem[] = [
   {
     label: 'Verein', href: '/verein/',
     children: [
+      { label: 'Termine', href: '/verein/termine/' },
       { label: 'Vorstand', href: '/verein/vorstand/' },
       { label: 'Chronik', href: '/verein/chronik/' },
       { label: 'Fotos', href: '/verein/fotos/' },

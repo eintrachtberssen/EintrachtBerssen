@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventList from '../../components/EventList.astro';
+import { getEvents } from '../../lib/content';
+import { ABTEILUNGEN, abteilung, berlinToday, groupByMonth, upcoming } from '../../lib/termine';
+
+// Die Seite wird täglich kurz nach Mitternacht neu gebaut – Vergangenes fällt dann heraus.
+const today = berlinToday();
+const events = upcoming(await getEvents(), today);
+const months = groupByMonth(events);
+const used = ABTEILUNGEN.filter((a) => events.some((e) => abteilung(e.bereich) === a));
+const hasHome = events.some((e) => e.kind === 'spiel' && e.home);
+---
+<Base title="Termine" description="Spiele, Turniere und Vereinstermine des SV Eintracht Berssen.">
+  <PageHero title="Termine" lead="Spiele, Turniere und Vereinstermine aller Abteilungen – was als Nächstes ansteht." crumbs={[{ label: 'Verein', href: '/verein/' }]} />
+  <section class="section">
+    <div class="container termine" data-termine>
+      {events.length === 0 ? (
+        <div class="empty card">
+          <p><strong>Gerade stehen keine Termine an.</strong></p>
+          <p class="muted">Schau bald wieder vorbei – oder auf den Seiten unserer Mannschaften.</p>
+        </div>
+      ) : (
+        <>
+          {(used.length > 1 || hasHome) && (
+            <div class="chips" role="group" aria-label="Termine filtern" data-termine-filter hidden>
+              <button type="button" class="chip" data-filter="" aria-pressed="true">Alle</button>
+              {used.length > 1 && used.map((a) => <button type="button" class="chip" data-filter={a} aria-pressed="false">{a}</button>)}
+              {hasHome && <button type="button" class="chip" data-filter-home aria-pressed="false">Nur Heimspiele</button>}
+            </div>
+          )}
+          {months.map((m) => (
+            <div class="month" data-month>
+              <h2>{m.label}</h2>
+              <EventList events={m.events} today={today} showBereich highlightNext={m === months[0]} />
+            </div>
+          ))}
+          <p class="muted none" data-termine-none hidden>Für diese Auswahl stehen gerade keine Termine an.</p>
+          <p class="muted note">Vergangene Termine verschwinden automatisch. Ergebnisse und kurzfristige Änderungen stehen auf den Seiten der Mannschaften.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .termine { max-width: 900px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .chip { font: inherit; font-size: 0.92rem; font-weight: 600; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
+  .chip:hover { border-color: var(--ink-3); }
+  .chip[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: #fff; }
+  .month h2 { font-size: 1.25rem; margin: 32px 0 4px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+  .note, .none { font-size: 0.9rem; margin-top: 28px; }
+  .empty { padding: 28px; }
+  .empty p { margin: 0 0 4px; }
+</style>
