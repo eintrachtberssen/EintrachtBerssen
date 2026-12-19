@@ -43,6 +43,66 @@ content:
         type: image
         list: true
 
+  # Termine und Spiele. Erscheinen in der Terminübersicht, auf der Startseite und auf der Seite der Mannschaft.
+  # Volleyball-Punktspiele kommen automatisch von meinspielplan.de – die bitte nicht hier eintragen.
+  # Bereich-Werte: hier UND in src/data/tags.ts (BEREICHE) pflegen.
+  - name: termine
+    label: Termine
+    type: collection
+    path: src/content/termine
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, bereich]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titel (z. B. Generalversammlung – bei Spielen z. B. Punktspiel, Testspiel, Pokal, Hallenturnier)
+        type: string
+        required: true
+      - name: art
+        label: Art
+        type: select
+        default: Termin
+        options:
+          values: ["Termin", "Spiel"]
+      - name: bereich
+        label: Mannschaft / Bereich (bestimmt, auf welcher Seite der Termin erscheint)
+        type: select
+        required: true
+        options:
+          values: ["Verein", "Fußball", "Herren", "Damen", "Junioren", "Juniorinnen", "1. Herren", "2. Herren", "1. Damen", "2. Damen", "Alte Herren", "A-Jugend", "B-Jugend", "C-Jugend", "D-Jugend", "E-Jugend", "F-Jugend", "Minikicker", "B-Juniorinnen", "C-Juniorinnen", "D-Juniorinnen", "E-Juniorinnen", "Tennis", "Volleyball", "Rückensport", "Fitness/Gymnastik", "Veranstaltung"]
+      - name: date
+        label: Datum (der Termin verschwindet nach diesem Tag automatisch aus der Übersicht)
+        type: date
+        required: true
+      - name: time
+        label: Uhrzeit (optional, z. B. 15:00)
+        type: string
+      - name: ort
+        label: Ort (optional, z. B. A-Platz Berßen oder Sportheim)
+        type: string
+      - name: gegner
+        label: Nur bei Spielen – Gegner (z. B. SV Werpeloh)
+        type: string
+      - name: heim
+        label: Nur bei Spielen – Heim oder auswärts
+        type: select
+        options:
+          values: ["Heim", "Auswärts"]
+      - name: toreWir
+        label: Nur bei Spielen – Ergebnis, Tore Eintracht (nach dem Spiel eintragen)
+        type: number
+      - name: toreGegner
+        label: Nur bei Spielen – Ergebnis, Tore Gegner
+        type: number
+      - name: body
+        label: Beschreibung (optional, z. B. Treffpunkt, Anmeldung)
+        type: rich-text
+
   - name: sections
     label: Abteilungen & Teams
     type: collection

@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob, file } from 'astro/loaders';
-import { TAGS } from './data/tags';
+import { TAGS, BEREICHE } from './data/tags';
 import { parseContacts } from './lib/contacts';
 import { gallerySchema } from './lib/schemas';
 
@@ -30,6 +30,25 @@ const sections = defineCollection({
   }),
 });
 
+// Termine und Spiele (Pages CMS „Termine“). Tolerant gegenüber leeren Feldern aus der Eingabemaske.
+const opt = z.string().nullish().transform((v) => v?.trim() || undefined);
+const goals = z.preprocess((v) => (v === '' || v === null || v === undefined ? undefined : Number(v)), z.number().int().min(0).optional());
+const termine = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/termine' }),
+  schema: z.object({
+    title: z.string(),
+    art: z.enum(['Termin', 'Spiel']).nullish().transform((v) => v ?? 'Termin'),
+    bereich: z.enum(BEREICHE as [string, ...string[]]),
+    date: z.coerce.date(),
+    time: opt.transform((v) => (v && /^\d{1,2}[:.]\d{2}$/.test(v) ? v.replace('.', ':').padStart(5, '0') : undefined)),
+    ort: opt,
+    gegner: opt,
+    heim: z.enum(['Heim', 'Auswärts']).nullish().transform((v) => v ?? undefined),
+    toreWir: goals,
+    toreGegner: goals,
+  }),
+});
+
 const galleries = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/galleries' }),
   schema: gallerySchema,
@@ -53,4 +72,4 @@ const contacts = defineCollection({
   }),
 });
 
-export const collections = { posts, sections, galleries, pages, contacts };
+export const collections = { posts, sections, termine, galleries, pages, contacts };
