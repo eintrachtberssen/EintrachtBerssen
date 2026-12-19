@@ -33,11 +33,13 @@ Die Verarbeitung erfolgt, um die Website sicher und zuverlässig auszuliefern. R
 
 ## Keine Cookies, kein Tracking
 
-Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Schriftarten werden von unserem eigenen Webspace geladen, nicht von externen Anbietern.
+Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Nur wenn Sie bei fussball.de-Inhalten „künftig immer laden“ wählen, wird diese Entscheidung in Ihrem Browser gespeichert (siehe unten). Schriftarten werden von unserem eigenen Webspace geladen, nicht von externen Anbietern.
 
 ## Externe Inhalte (Zwei-Klick-Lösung)
 
 Einige Seiten enthalten Inhalte externer Anbieter. Diese werden **erst geladen, nachdem Sie auf „Inhalt laden“ klicken**. Vorher werden keine Daten an den jeweiligen Anbieter übertragen. Mit dem Klick willigen Sie ein, dass Ihr Browser eine Verbindung zum Anbieter aufbaut und dabei mindestens Ihre IP-Adresse übermittelt wird; der Anbieter kann außerdem Cookies setzen. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Die Einwilligung gilt nur für den einzelnen Aufruf; beim nächsten Seitenaufruf werden die Inhalte wieder erst nach Klick geladen.
+
+**Zustimmung merken (nur fussball.de):** Setzen Sie vor dem Klick das Häkchen „fussball.de-Inhalte künftig immer laden“, speichern wir diese Entscheidung im lokalen Speicher Ihres Browsers (localStorage, Eintrag `eintracht-consent-fussballde`). Das ist kein Cookie und wird nicht an uns übertragen. Ab dann werden fussball.de-Inhalte auf unseren Seiten in diesem Browser sofort geladen. Das Speichern Ihrer Entscheidung ist dafür unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); das Laden selbst beruht auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen – über den Knopf „Zustimmung widerrufen“ am Ende dieser Seite oder indem Sie die Website-Daten in Ihrem Browser löschen. Cookies, die fussball.de nach dem Laden selbst setzt, verwalten Sie über die Cookie-Einstellungen von fussball.de innerhalb des eingebetteten Inhalts.
 
 **fussball.de (Spielplan):** DFB GmbH, Otto-Fleck-Schneise 6, 60528 Frankfurt am Main. Einzelheiten in den [Datenschutzbestimmungen von fussball.de](https://www.fussball.de/privacy).
 

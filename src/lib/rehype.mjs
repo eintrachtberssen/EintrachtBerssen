@@ -23,7 +23,10 @@ export function consentHtml(kind, src, title = 'Externer Inhalt', { type, script
   return `<div class="consent consent--${k}" data-consent-kind="${k}" data-consent-src="${esc(safeSrc)}" data-consent-title="${esc(title)}"${extra}>`
     + `<div class="consent__inner"><p class="consent__title">${esc(title)}</p>`
     + `<p class="consent__text">Dieser Inhalt wird von ${esc(provider)} bereitgestellt. Beim Laden werden Daten (z.&nbsp;B. deine IP-Adresse) an ${esc(provider)} übertragen.</p>`
-    + `<button type="button" class="btn" data-consent-load>Inhalt laden</button></div></div>`;
+    + `<button type="button" class="btn" data-consent-load>Inhalt laden</button>`
+    // fussball.de: Zustimmung auf Wunsch merken (nur im Browser, siehe Datenschutz)
+    + (k === 'fussballde' ? `<label class="consent__remember"><input type="checkbox" data-consent-remember> fussball.de-Inhalte künftig immer laden</label>` : '')
+    + `</div></div>`;
 }
 
 /** Ersetzt <div class="consent-embed" data-kind data-src> durch den Zwei-Klick-Platzhalter. */

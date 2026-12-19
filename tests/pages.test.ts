@@ -84,6 +84,15 @@ describe('consentHtml for fussball.de widgets', () => {
   it('omits the attributes when not given', () => {
     expect(consentHtml('fussballde', '138b2849-4bc8-4b61-8460-7d80eff6bbf1', 'Spielplan')).not.toContain('data-consent-type');
   });
+  it('offers to always load fussball.de content (unchecked by default)', () => {
+    const h = consentHtml('fussballde', '138b2849-4bc8-4b61-8460-7d80eff6bbf1', 'Spielplan');
+    expect(h).toMatch(/<input type="checkbox" data-consent-remember>/);
+    expect(h).not.toMatch(/data-consent-remember[^>]*checked/);
+    expect(h).toContain('künftig immer laden');
+  });
+  it('does not offer the option for other providers', () => {
+    expect(consentHtml('youtube', 'https://www.youtube.com/embed/abc', 'Video')).not.toContain('data-consent-remember');
+  });
 });
 
 import ContactCard from '../src/components/ContactCard.astro';
