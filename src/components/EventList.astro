@@ -1,0 +1,92 @@
+---
+// Liste von Terminen und Spielen (Terminübersicht, Startseite, Mannschaftsseiten).
+import { abteilung, type Event } from '../lib/termine';
+
+interface Props {
+  events: Event[];
+  /** „Heute“ als YYYY-MM-DD (deutsche Zeit) */
+  today: string;
+  /** Bereich-Chip zeigen (z. B. in der Übersicht, wo alle Abteilungen gemischt sind) */
+  showBereich?: boolean;
+  /** Ersten anstehenden Eintrag hervorheben */
+  highlightNext?: boolean;
+}
+const { events, today, showBereich = false, highlightNext = false } = Astro.props;
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const parts = (d: string) => {
+  const [y, m, day] = d.split('-').map(Number);
+  return { m, day, wd: WD[new Date(Date.UTC(y, m - 1, day)).getUTCDay()] };
+};
+const next = highlightNext ? events.find((e) => e.date >= today) : undefined;
+const CHIP: Record<string, string> = { Verein: 'v', Fußball: 'fb', Volleyball: 'vb', Tennis: 'tn' };
+const label = (e: Event) => (e.kind === 'spiel' && e.opponent ? `${e.home === false ? 'bei' : 'gegen'} ${e.opponent}` : e.title);
+const sub = (e: Event) => [e.kind === 'spiel' && e.opponent ? e.title : undefined, e.place].filter(Boolean).join(' · ');
+---
+<ol class="evl">
+  {events.map((e) => {
+    const d = parts(e.date);
+    const ab = abteilung(e.bereich);
+    const past = e.date < today;
+    const r = e.result;
+    return (
+      <li
+        class:list={['evl-row', { 'is-next': e === next, 'is-past': past }]}
+        data-abteilung={ab}
+        data-heim={e.kind === 'spiel' && e.home ? '1' : undefined}
+      >
+        <div class="evl-date"><strong>{d.day}.{d.m}.</strong><span>{d.wd}</span>{e.time && <span>, {e.time}</span>}</div>
+        <div class="evl-main">
+          {showBereich && <span class:list={['evl-chip', CHIP[ab] && `evl-chip--${CHIP[ab]}`]}>{e.bereich}</span>}
+          {e.kind === 'spiel' && e.home !== undefined && <span class:list={['evl-ha', { 'evl-ha--home': e.home }]}>{e.home ? 'Heim' : 'Auswärts'}</span>}
+          <strong class="evl-title">{label(e)}</strong>
+          {sub(e) && <span class="evl-sub">{sub(e)}</span>}
+          {e.bodyHtml && (
+            <details class="evl-more"><summary>Mehr Infos</summary><div class="prose" set:html={e.bodyHtml} /></details>
+          )}
+        </div>
+        <div class="evl-res">
+          {r ? (
+            <>
+              <strong class:list={[r[0] > r[1] ? 'win' : r[0] < r[1] ? 'loss' : 'draw']}>{r[0]}:{r[1]}</strong>
+              {e.detail && <span>{e.detail}</span>}
+            </>
+          ) : e.kind === 'spiel' && past ? <span class="evl-open">Ergebnis folgt</span> : null}
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .evl { list-style: none; margin: 0; padding: 0; }
+  .evl-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .evl-date strong { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1; }
+  .evl-date span, .evl-sub, .evl-res span { font-size: 0.86rem; color: var(--ink-3); }
+  .evl-title { font-size: 1.05rem; }
+  .evl-sub { display: block; }
+  .evl-chip, .evl-ha { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 9px; margin-right: 8px; border-radius: 999px; vertical-align: 2px; }
+  .evl-chip { background: var(--bg-2); color: var(--ink-2); border: 1px solid var(--line); }
+  .evl-chip--v { background: var(--red-soft); color: var(--red-dark); border-color: #f7caca; }
+  .evl-chip--fb { background: #eaf4ee; color: #0b6b35; border-color: #cfe7d8; }
+  .evl-chip--vb { background: #fff4e0; color: #8a5300; border-color: #f6dfb3; }
+  .evl-chip--tn { background: #eef1ff; color: #3346a8; border-color: #d5dbfb; }
+  .evl-ha { border: 1.5px solid var(--ink-2); padding: 0 8px; }
+  .evl-ha--home { background: var(--red); border-color: var(--red); color: #fff; }
+  .evl-res { text-align: right; }
+  .evl-res strong { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+  .evl-res .win { color: #0b7a3b; }
+  .evl-res .loss { color: var(--red); }
+  .evl-res .draw { color: var(--ink-2); }
+  .evl-open { color: var(--red) !important; font-weight: 700; }
+  .evl-row.is-past .evl-date strong { color: var(--ink-3); }
+  .evl-row.is-next { background: var(--red-soft); margin: 0 -12px; padding: 14px 12px; border-radius: var(--radius-sm); border-bottom-color: transparent; }
+  .evl-row.is-next .evl-date strong { color: var(--red); }
+  .evl-more { margin-top: 6px; font-size: 0.92rem; }
+  .evl-more summary { cursor: pointer; color: var(--red); font-weight: 600; }
+  .evl-more .prose { margin-top: 6px; }
+  @media (max-width: 560px) {
+    .evl-row { grid-template-columns: 4.6em minmax(0, 1fr); }
+    .evl-res { grid-column: 2; text-align: left; }
+    .evl-res strong { display: inline; margin-right: 8px; }
+  }
+</style>

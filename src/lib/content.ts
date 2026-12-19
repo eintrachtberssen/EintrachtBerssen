@@ -21,3 +21,25 @@ export function usedTags(posts: Post[]): Tag[] {
 }
 
 export const PAGE_SIZE = 12;
+
+// Termine aus dem CMS + Volleyball von meinspielplan.de, einmal pro Bau geladen.
+import { getEntry } from 'astro:content';
+import { marked } from 'marked';
+import { sanitizeHtml } from './sanitize.mjs';
+import { loadPlan } from './meinspielplan';
+import { fromCms, fromMeinspielplan, mergeEvents, type Event } from './termine';
+
+let eventsPromise: Promise<Event[]> | undefined;
+export function getEvents(): Promise<Event[]> {
+  eventsPromise ??= (async () => {
+    const entries = await getCollection('termine');
+    const cms = fromCms(await Promise.all(entries.map(async (e) => ({
+      id: e.id, data: e.data, bodyHtml: e.body?.trim() ? sanitizeHtml(await marked.parse(e.body)) : undefined,
+    }))));
+    const vb = await getEntry('sections', 'volleyball');
+    const team = vb?.data.meinspielplanTeam;
+    const plan = team ? await loadPlan(vb?.data.meinspielplan) : undefined;
+    return mergeEvents(cms, plan && team ? fromMeinspielplan(plan, team) : []);
+  })();
+  return eventsPromise;
+}
