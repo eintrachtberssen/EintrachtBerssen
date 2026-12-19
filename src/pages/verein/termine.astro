@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import EventList from '../../components/EventList.astro';
+import KalenderAbo from '../../components/KalenderAbo.astro';
 import { getEvents } from '../../lib/content';
 import { ABTEILUNGEN, abteilung, berlinToday, groupByMonth, upcoming } from '../../lib/termine';
 
@@ -11,11 +12,15 @@ const events = upcoming(await getEvents(), today);
 const months = groupByMonth(events);
 const used = ABTEILUNGEN.filter((a) => events.some((e) => abteilung(e.bereich) === a));
 const hasHome = events.some((e) => e.kind === 'spiel' && e.home);
+// Abo-Feeds: alles, dazu je Abteilung (einzelne Mannschaften auf deren Seiten)
+const FEED: Record<string, string> = { Verein: 'verein', Fußball: 'fussball', Volleyball: 'volleyball', Tennis: 'tennis', Rückensport: 'rueckensport', 'Fitness/Gymnastik': 'fitness-gymnastik' };
+const aboFeeds = ['alle', ...used.map((a) => FEED[a])];
 ---
 <Base title="Termine" description="Spiele, Turniere und Vereinstermine des SV Eintracht Berssen.">
   <PageHero title="Termine" lead="Spiele, Turniere und Vereinstermine aller Abteilungen – was als Nächstes ansteht." crumbs={[{ label: 'Verein', href: '/verein/' }]} />
   <section class="section">
     <div class="container termine" data-termine>
+      <KalenderAbo slugs={aboFeeds} label="Termine im Kalender oder als RSS abonnieren" />
       {events.length === 0 ? (
         <div class="empty card">
           <p><strong>Gerade stehen keine Termine an.</strong></p>
@@ -37,7 +42,7 @@ const hasHome = events.some((e) => e.kind === 'spiel' && e.home);
             </div>
           ))}
           <p class="muted none" data-termine-none hidden>Für diese Auswahl stehen gerade keine Termine an.</p>
-          <p class="muted note">Vergangene Termine verschwinden automatisch. Ergebnisse und kurzfristige Änderungen stehen auf den Seiten der Mannschaften.</p>
+          <p class="muted note">Vergangene Termine verschwinden automatisch. Ergebnisse und kurzfristige Änderungen stehen auf den Seiten der Mannschaften – dort gibt es auch den Kalender für jede einzelne Mannschaft zum Abonnieren.</p>
         </>
       )}
     </div>

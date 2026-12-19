@@ -24,6 +24,9 @@ describe('Spiele & Termine auf Mannschaftsseiten', () => {
     expect(html).toContain('Ergebnis folgt');
     expect(html).toMatch(/1 – 1 – 0/);
     expect(html).toContain('6:3');
+    expect(html).toContain('Termine abonnieren');
+    expect(html).toMatch(/href="webcal:\/\/[^"]+\/kalender\/alte-herren\.ics"/);
+    expect(html).toContain('href="/kalender/alte-herren.xml"');
   });
   it('Anstehend-Ansicht: nur Liste, ohne Bilanz', async () => {
     const html = await render({ ...base, events: { mode: 'upcoming', items: season.slice(3), today: '2026-12-19' } });

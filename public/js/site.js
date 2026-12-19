@@ -172,3 +172,18 @@
   dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   dlg.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
 })();
+
+// Kalender-Abo: Adresse in die Zwischenablage (ohne JavaScript bleibt der Knopf versteckt)
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        var t = b.textContent;
+        b.textContent = 'Kopiert ✓';
+        setTimeout(function () { b.textContent = t; }, 2000);
+      });
+    });
+  });
+})();
