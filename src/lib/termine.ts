@@ -39,6 +39,22 @@ export type TerminData = {
   toreGegner?: number;
 };
 
+/** Uhrzeit aus der Eingabemaske → „HH:MM“. YAML liest „9.30“ als Zahl, daher auch Zahlen annehmen. */
+export function parseTime(v: unknown): string | undefined {
+  let h: number, m: number;
+  if (typeof v === 'number' && Number.isFinite(v)) {
+    h = Math.floor(v);
+    m = Math.round((v - h) * 100);
+  } else {
+    const r = /^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(typeof v === 'string' ? v : '');
+    if (!r) return undefined;
+    h = Number(r[1]);
+    m = Number(r[2]);
+  }
+  if (h > 23 || m > 59) return undefined;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
 export function fromCms(entries: { id: string; data: TerminData; bodyHtml?: string }[]): Event[] {
   return entries.map(({ id, data: d, bodyHtml }) => {
     const spiel = d.art === 'Spiel';

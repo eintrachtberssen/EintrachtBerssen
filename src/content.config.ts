@@ -3,6 +3,7 @@ import { glob, file } from 'astro/loaders';
 import { TAGS, BEREICHE } from './data/tags';
 import { parseContacts } from './lib/contacts';
 import { gallerySchema } from './lib/schemas';
+import { parseTime } from './lib/termine';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/posts' }),
@@ -40,7 +41,7 @@ const termine = defineCollection({
     art: z.enum(['Termin', 'Spiel']).nullish().transform((v) => v ?? 'Termin'),
     bereich: z.enum(BEREICHE as [string, ...string[]]),
     date: z.coerce.date(),
-    time: opt.transform((v) => (v && /^\d{1,2}[:.]\d{2}$/.test(v) ? v.replace('.', ':').padStart(5, '0') : undefined)),
+    time: z.unknown().transform(parseTime),
     ort: opt,
     gegner: opt,
     heim: z.enum(['Heim', 'Auswärts']).nullish().transform((v) => v ?? undefined),

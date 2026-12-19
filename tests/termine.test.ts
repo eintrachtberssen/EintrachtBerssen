@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parsePlan, teamMatches } from '../src/lib/meinspielplan';
 import {
-  abteilung, berlinToday, bilanz, forBereiche, fromCms, fromMeinspielplan, groupByMonth, inSeason, mergeEvents, seasonOf, upcoming,
+  abteilung, berlinToday, parseTime, bilanz, forBereiche, fromCms, fromMeinspielplan, groupByMonth, inSeason, mergeEvents, seasonOf, upcoming,
   type Event,
 } from '../src/lib/termine';
 
@@ -15,6 +15,18 @@ const cms = (id: string, data: Record<string, unknown>) =>
 const ev = (e: Partial<Event>): Event => ({ id: Math.random().toString(36), date: '2026-12-20', title: 'X', bereich: 'Verein', kind: 'termin', source: 'cms', ...e });
 
 describe('termine', () => {
+  it('parseTime: Eingaben aus der Maske, auch als Zahl', () => {
+    expect(parseTime('15:00')).toBe('15:00');
+    expect(parseTime('9:30')).toBe('09:30');
+    expect(parseTime('9.30')).toBe('09:30');
+    expect(parseTime(9.3)).toBe('09:30');
+    expect(parseTime(15)).toBe('15:00');
+    expect(parseTime('')).toBeUndefined();
+    expect(parseTime(null)).toBeUndefined();
+    expect(parseTime('abends')).toBeUndefined();
+    expect(parseTime('25:00')).toBeUndefined();
+  });
+
   it('fromCms: Spiel mit Ergebnis aus unserer Sicht', () => {
     const [e] = fromCms([cms('a', { gegner: 'SV Werpeloh', heim: 'Auswärts', toreWir: 2, toreGegner: 1, time: '11:00', ort: 'Halle' })]);
     expect(e).toMatchObject({ kind: 'spiel', home: false, result: [2, 1], opponent: 'SV Werpeloh', date: '2027-01-24', time: '11:00', place: 'Halle', source: 'cms' });
