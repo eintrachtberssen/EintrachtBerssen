@@ -1,0 +1,65 @@
+---
+// „Kalender abonnieren“: Links auf den iCal- und RSS-Feed einer Mannschaft/Abteilung (src/pages/kalender).
+import { feedFor, feeds } from '../lib/kalender';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Feeds, die angeboten werden (Slugs aus lib/kalender) – der erste ist der Hauptfeed */
+  slugs: string[];
+  label?: string;
+}
+const { slugs, label = 'Termine abonnieren' } = Astro.props;
+const list = slugs.map((s) => feedFor(s)).filter((f): f is ReturnType<typeof feeds>[number] => Boolean(f));
+const links = list.map((f) => {
+  const ics = new URL(url(`/kalender/${f.slug}.ics`), Astro.site ?? Astro.url).href;
+  const webcal = ics.replace(/^https?:/, 'webcal:');
+  return {
+    f,
+    ics,
+    icsPath: url(`/kalender/${f.slug}.ics`),
+    rss: url(`/kalender/${f.slug}.xml`),
+    webcal,
+    google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`,
+  };
+});
+---
+{links.length > 0 && (
+  <details class="abo">
+    <summary>{label}</summary>
+    <div class="abo-body">
+      <p class="muted">Spiele und Termine landen automatisch in deinem Kalender und bleiben aktuell – neue Termine, Uhrzeiten und Ergebnisse kommen von selbst dazu. „Kalender-App“ passt für iPhone, Mac, Outlook und Thunderbird, Google Kalender auch für Android.</p>
+      <ul class="abo-list">
+        {links.map((l) => (
+          <li>
+            {links.length > 1 && <strong>{l.f.title}</strong>}
+            <span class="abo-links">
+              <a class="abo-btn abo-btn--main" href={l.webcal}>Kalender-App</a>
+              <a class="abo-btn" href={l.google} rel="noopener">Google Kalender</a>
+              <a class="abo-btn" href={l.icsPath} download>.ics</a>
+              <button type="button" class="abo-btn" data-copy={l.ics} hidden>Adresse kopieren</button>
+              <a class="abo-btn" href={l.rss}>RSS</a>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted abo-hint">Klappt das Abonnieren nicht: Adresse kopieren und in der Kalender-App unter „Kalender abonnieren“ bzw. „Aus dem Internet hinzufügen“ einfügen.</p>
+    </div>
+  </details>
+)}
+
+<style>
+  .abo { margin: 0 0 20px; font-size: 0.95rem; }
+  .abo summary { cursor: pointer; color: var(--red); font-weight: 650; display: inline-block; }
+  .abo-body { margin-top: 10px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); max-width: 720px; }
+  .abo-body p { margin: 0 0 12px; }
+  .abo-list { list-style: none; margin: 0; padding: 0; }
+  .abo-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .abo-list li:first-child { border-top: 0; padding-top: 0; }
+  .abo-list strong { min-width: 8.5em; }
+  .abo-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .abo-btn { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); text-decoration: none; cursor: pointer; }
+  .abo-btn:hover { border-color: var(--ink-3); }
+  .abo-btn--main { background: var(--red); border-color: var(--red); color: #fff; }
+  .abo-btn--main:hover { border-color: var(--red-dark); background: var(--red-dark); }
+  .abo-hint { font-size: 0.85rem; margin: 12px 0 0 !important; }
+</style>

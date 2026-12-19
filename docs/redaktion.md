@@ -98,6 +98,8 @@ Unter **Termine** pflegst du alles, was ansteht: Vereinstermine (Generalversamml
 
 Vergangene Termine fallen beim nächtlichen Neubau automatisch aus der Übersicht. Ein Termin ändern oder absagen: Eintrag öffnen und ändern bzw. löschen.
 
+**Kalender abonnieren:** Alle Termine gibt es auch zum Abonnieren – für Kalender-Apps (iCal/webcal, Google Kalender) und als RSS-Feed. Die Links stehen auf der Terminübersicht (alle Termine bzw. je Abteilung) und auf jeder Mannschaftsseite unter „Termine abonnieren“. Die Adressen lauten `/kalender/<mannschaft>.ics` bzw. `.xml`, z. B. `/kalender/1-herren.ics`, `/kalender/fussball.ics` oder `/kalender/alle.ics`. Wer abonniert hat, bekommt neue und geänderte Termine (und Ergebnisse) automatisch – dafür muss die Redaktion nichts extra tun.
+
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 
 - **Abteilungen & Teams:** Für jede Mannschaft gibt es einen Eintrag. Dort kannst du Mannschaftsfoto, Trainingszeiten und eine kurze Beschreibung pflegen. Bitte keine neuen Einträge anlegen – neue Mannschaften richtet die technische Betreuung ein.
