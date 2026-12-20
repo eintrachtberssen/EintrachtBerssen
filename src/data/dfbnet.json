@@ -1,0 +1,76 @@
+{
+  "datei": "",
+  "mannschaften": [
+    {
+      "name": "SG Berssen/Eisten-Hüven",
+      "bereich": "1. Herren"
+    },
+    {
+      "name": "SG Berßen/Eisten-Hüven 9er 2",
+      "bereich": "2. Herren"
+    },
+    {
+      "name": "SpG Berßen/Eisten-Hüven/Lähden/Stavern 1",
+      "bereich": "1. Damen"
+    },
+    {
+      "name": "SpG Berßen/Eisten-Hüven/Lähden/Stavern II (9er)",
+      "bereich": "2. Damen"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "A-Junioren",
+      "bereich": "A-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "B-Junioren",
+      "bereich": "B-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "C-Junioren",
+      "bereich": "C-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "D-Junioren",
+      "bereich": "D-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "E-Junioren",
+      "bereich": "E-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "F-Junioren",
+      "bereich": "F-Jugend"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "B-Juniorinnen",
+      "bereich": "B-Juniorinnen"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "C-Juniorinnen",
+      "bereich": "C-Juniorinnen"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "D-Juniorinnen",
+      "bereich": "D-Juniorinnen"
+    },
+    {
+      "name": "JSG Südhümmling",
+      "mannschaftsart": "E-Juniorinnen",
+      "bereich": "E-Juniorinnen"
+    },
+    {
+      "name": "SV Lahn",
+      "mannschaftsart": "E-Juniorinnen",
+      "bereich": "E-Juniorinnen"
+    }
+  ]
+}

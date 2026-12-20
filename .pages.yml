@@ -99,9 +99,42 @@ content:
       - name: toreGegner
         label: Nur bei Spielen – Ergebnis, Tore Gegner
         type: number
+      - name: spielkennung
+        label: Nur bei Fußballspielen aus DFBnet – Spielkennung (dann ersetzt dieser Eintrag das importierte Spiel, z. B. bei Verlegung oder um ein Ergebnis einzutragen)
+        type: string
       - name: body
         label: Beschreibung (optional, z. B. Treffpunkt, Anmeldung)
         type: rich-text
+
+  # Spielplan aus DFBnet. Die Datei IMMER zuerst über /spielplan-vorbereiten/ bereinigen –
+  # das Repo ist öffentlich, der Original-Export enthält Schiedsrichter-Daten.
+  - name: dfbnet
+    label: DFBnet-Spielplan
+    type: file
+    path: src/data/dfbnet.json
+    format: json
+    fields:
+      - name: datei
+        label: Bereinigte Spielplan-Datei (NUR die Datei von eintracht-berssen.de/spielplan-vorbereiten/ hochladen, nie den Original-Export!)
+        type: file
+      - name: mannschaften
+        label: Zuordnung der Mannschaften (Name genau wie in DFBnet)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name in DFBnet (z. B. SG Berssen/Eisten-Hüven)
+            type: string
+            required: true
+          - name: mannschaftsart
+            label: Mannschaftsart (nur nötig, wenn derselbe Name mehrere Mannschaften hat, z. B. C-Junioren)
+            type: string
+          - name: bereich
+            label: Unsere Mannschaft
+            type: select
+            required: true
+            options:
+              values: ["Verein", "Fußball", "Herren", "Damen", "Junioren", "Juniorinnen", "1. Herren", "2. Herren", "1. Damen", "2. Damen", "Alte Herren", "A-Jugend", "B-Jugend", "C-Jugend", "D-Jugend", "E-Jugend", "F-Jugend", "Minikicker", "B-Juniorinnen", "C-Juniorinnen", "D-Juniorinnen", "E-Juniorinnen", "Tennis", "Volleyball", "Rückensport", "Fitness/Gymnastik", "Veranstaltung"]
 
   - name: sections
     label: Abteilungen & Teams

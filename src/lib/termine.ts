@@ -21,7 +21,9 @@ export type Event = {
   /** z. B. Satzergebnisse */
   detail?: string;
   place?: string;
-  source: 'cms' | 'meinspielplan';
+  source: 'cms' | 'meinspielplan' | 'dfbnet';
+  /** Spielkennung (DFBnet) – ein CMS-Termin mit derselben Kennung ersetzt das importierte Spiel */
+  key?: string;
   bodyHtml?: string;
 };
 
@@ -37,6 +39,7 @@ export type TerminData = {
   heim?: 'Heim' | 'Auswärts';
   toreWir?: number;
   toreGegner?: number;
+  spielkennung?: string;
 };
 
 /** Uhrzeit aus der Eingabemaske → „HH:MM“. YAML liest „9.30“ als Zahl, daher auch Zahlen annehmen. */
@@ -71,6 +74,7 @@ export function fromCms(entries: { id: string; data: TerminData; bodyHtml?: stri
       result: hasResult ? [d.toreWir!, d.toreGegner!] : undefined,
       place: d.ort,
       source: 'cms',
+      key: d.spielkennung?.trim().replace(/^0+(?=.)/, '') || undefined,
       bodyHtml: bodyHtml?.trim() || undefined,
     };
   });
@@ -104,9 +108,11 @@ const dupKey = (e: Event) => `${e.bereich}|${e.date}|${(e.opponent ?? '').trim()
 /** Alles zusammen, nach Datum/Uhrzeit sortiert. Gleiches Spiel aus mehreren Quellen: der CMS-Eintrag gewinnt. */
 export function mergeEvents(...lists: Event[][]): Event[] {
   const all = lists.flat();
-  const cmsGames = new Set(all.filter((e) => e.source === 'cms' && e.kind === 'spiel' && e.opponent).map(dupKey));
+  const cms = all.filter((e) => e.source === 'cms');
+  const cmsGames = new Set(cms.filter((e) => e.kind === 'spiel' && e.opponent).map(dupKey));
+  const cmsKeys = new Set(cms.map((e) => e.key).filter(Boolean));
   return all
-    .filter((e) => e.source === 'cms' || !cmsGames.has(dupKey(e)))
+    .filter((e) => e.source === 'cms' || (!cmsGames.has(dupKey(e)) && !(e.key && cmsKeys.has(e.key))))
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
 }
 

@@ -62,6 +62,20 @@ describe('termine', () => {
     expect(sorted.map((e) => e.id)).toEqual(['3', '2', '1']);
   });
 
+  it('CMS-Termin mit Spielkennung ersetzt das importierte DFBnet-Spiel (auch mit führender Null, anderes Datum)', () => {
+    const dfb = ev({ id: 'dfb-10529112', key: '10529112', source: 'dfbnet', kind: 'spiel', bereich: '1. Herren', date: '2027-03-07', opponent: 'SV Polle', home: false });
+    const [own] = fromCms([cms('p', { bereich: '1. Herren', date: new Date('2027-03-21'), gegner: 'SV Polle', heim: 'Auswärts', spielkennung: '010529112', toreWir: 3, toreGegner: 1 })]);
+    expect(own.key).toBe('10529112');
+    const merged = mergeEvents([dfb], [own]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({ source: 'cms', date: '2027-03-21', result: [3, 1] });
+  });
+  it('gleiches Spiel ohne Kennung: CMS gewinnt auch gegenüber DFBnet', () => {
+    const dfb = ev({ source: 'dfbnet', kind: 'spiel', bereich: '1. Herren', date: '2027-03-07', opponent: 'SV Polle' });
+    const own = ev({ source: 'cms', kind: 'spiel', bereich: '1. Herren', date: '2027-03-07', opponent: 'sv polle' });
+    expect(mergeEvents([dfb], [own]).map((e) => e.source)).toEqual(['cms']);
+  });
+
   it('upcoming: heute zählt noch dazu', () => {
     expect(upcoming([ev({ date: '2026-12-18' }), ev({ date: '2026-12-19' })], '2026-12-19').map((e) => e.date)).toEqual(['2026-12-19']);
   });

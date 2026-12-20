@@ -6,8 +6,8 @@ import { SITE } from '../data/site';
 import { url } from '../lib/url';
 import { CSP } from '../lib/csp';
 
-interface Props { title?: string; description?: string; image?: string; scripts?: string[] }
-const { title, description = `${SITE.legalName} – Fußball, Tennis, Volleyball und Rückensport in Berssen.`, image, scripts = [] } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; scripts?: string[]; /** nicht in Suchmaschinen */ noindex?: boolean }
+const { title, description = `${SITE.legalName} – Fußball, Tennis, Volleyball und Rückensport in Berssen.`, image, scripts = [], noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} – Rot-Weiß seit 1946`;
 const ogImage = new URL(image ?? url('/images/site/banner.png'), Astro.site).href;
 // Eindeutige Adresse dieser Seite (wichtig für Suchmaschinen, v. a. nach dem Domain-Umzug)
@@ -22,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#d7141a" />
     <link rel="icon" href={url('/images/site/wappen.png')} type="image/png" />
     <link rel="canonical" href={canonical} />

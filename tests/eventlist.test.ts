@@ -16,6 +16,8 @@ describe('EventList', () => {
   it('„Ergebnis folgt“ nur bei vergangenem Spiel ohne Ergebnis', async () => {
     const past = await render({ today: '2027-02-01', events: [ev({ opponent: 'X', home: true })] });
     expect(past).toContain('Ergebnis folgt');
+    const dfb = await render({ today: '2027-02-01', events: [ev({ opponent: 'X', home: true, source: 'dfbnet' })] });
+    expect(dfb).not.toContain('Ergebnis folgt');
     const future = await render({ today: '2027-01-01', events: [ev({ opponent: 'X', home: true })] });
     expect(future).not.toContain('Ergebnis folgt');
   });

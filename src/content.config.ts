@@ -47,6 +47,7 @@ const termine = defineCollection({
     heim: z.enum(['Heim', 'Auswärts']).nullish().transform((v) => v ?? undefined),
     toreWir: goals,
     toreGegner: goals,
+    spielkennung: z.coerce.string().nullish().transform((v) => v?.trim() || undefined),
   }),
 });
 
