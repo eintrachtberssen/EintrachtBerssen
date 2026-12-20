@@ -9,11 +9,14 @@ interface Props { mode: TeamGamesMode; items: Event[]; today: string; showBereic
 const { mode, items, today, showBereich = false, feed } = Astro.props;
 const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-const next = mode === 'season' ? items.find((e) => e.kind === 'spiel' && e.date >= today) : undefined;
+// Nächstes Spiel als Kachel auf jeder Mannschaftsseite (nicht auf Übersichten mit mehreren Mannschaften)
+const next = mode !== 'extra' && !showBereich ? items.find((e) => e.kind === 'spiel' && e.date >= today) : undefined;
 const nd = next && (() => {
   const [y, m, d] = next.date.split('-').map(Number);
   return { y, m, d, wd: WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] };
 })();
+// In der kurzen Ansicht steht das nächste Spiel nur in der Kachel, nicht noch einmal in der Liste
+const list = mode === 'upcoming' && next ? items.filter((e) => e !== next) : items;
 const b = mode === 'season' ? bilanz(items) : undefined;
 ---
 {mode === 'extra' ? (
@@ -26,7 +29,7 @@ const b = mode === 'season' ? bilanz(items) : undefined;
   <div class="tg">
     <div class="section-head"><h2>{mode === 'season' ? 'Spiele & Termine' : 'Nächste Spiele & Termine'}</h2></div>
     {feed && <KalenderAbo slugs={[feed]} />}
-    {mode === 'season' && (next || (b && b.played > 0)) && (
+    {(next || (b && b.played > 0)) && (
       <div class="tg-top">
         {next && nd && (
           <div class="tg-next card">
@@ -50,7 +53,7 @@ const b = mode === 'season' ? bilanz(items) : undefined;
       </div>
     )}
     {mode === 'season' && <h3>Saison {seasonOf(today)}</h3>}
-    <div class="tg-list"><EventList events={items} today={today} showBereich={showBereich} highlightNext /></div>
+    {list.length > 0 && <div class="tg-list"><EventList events={list} today={today} showBereich={showBereich} highlightNext={mode === 'season'} /></div>}
   </div>
 )}
 
