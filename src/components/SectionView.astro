@@ -10,6 +10,7 @@ import type { Event } from '../lib/termine';
 import type { MspPlan } from '../lib/meinspielplan';
 import { type Section } from '../data/sections';
 import { contactsForSection, type ContactLike } from '../lib/contacts';
+import { formatDate } from '../lib/format';
 import { slugify } from '../lib/slug';
 import { url } from '../lib/url';
 import type { PostLike } from '../lib/posts';
@@ -19,7 +20,7 @@ interface Props {
   path: string[];
   posts: (PostLike & { body?: string })[];
   contacts: ContactLike[];
-  entry?: { data: { title: string; image?: string; training?: string }; body?: string };
+  entry?: { data: { title: string; image?: string; training?: string; untertitel?: string }; body?: string };
   trainingHtml?: string;
   spielplanHtml?: string;
   widget?: { id: string; type?: string; script?: string };
@@ -31,95 +32,151 @@ interface Props {
   events?: { mode: TeamGamesMode; items: Event[]; today: string };
 }
 const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, msp, crumbs = [], events } = Astro.props;
-const shown = posts.slice(0, 9);
 const people = contactsForSection(section, contacts);
 const hasText = Boolean(entry?.body?.trim());
 const base = `/sport/${path.join('/')}/`;
-// Abschnitte abwechselnd weiß/grau: Intro → Mannschaften → Spielplan → Neues → Ansprechpartner
-const hasIntro = hasText || Boolean(trainingHtml);
-const teamsAlt = hasIntro && !Astro.slots.has('belegung');
-const spielplanAlt = section.children ? !teamsAlt : hasIntro;
----
-<PageHero title={section.title} crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} image={entry?.data.image} />
+// Ein leerer benannter Slot zählt für Astro trotzdem als vorhanden – deshalb auf den Inhalt prüfen
+const belegungHtml = Astro.slots.has('belegung') ? (await Astro.slots.render('belegung')).trim() : '';
 
-{(hasText || trainingHtml) && (
-  <section class="section">
-    <div class:list={['container', 'intro', { 'intro--split': hasText && trainingHtml }]}>
-      {hasText && <div class="prose"><slot /></div>}
-      {trainingHtml && (
-        <aside class="training card">
+// Aufbau: Hauptspalte (Text, Belegung, Mannschaften, Spiele, Spielplan/Tabelle) + Seitenleiste (Training, Ansprechpartner).
+const hasPlan = Boolean(spielplanHtml || widget || msp);
+const tabbed = hasPlan && Boolean(tableWidget);
+const hasGames = Boolean(events && events.mode !== 'extra');
+// Ist die Hauptspalte leer oder hat sie nur ein paar Termine, stehen die Beiträge dort als kompakte Liste – sonst als Kacheln darunter
+const newsInMain = !hasText && !belegungHtml && !section.children && !hasPlan && !tableWidget;
+// Viele Ansprechpartner (Übersichtsseiten) passen nicht in die Seitenleiste – dann als Raster unter den Beiträgen
+const peopleBelow = people.length > 6;
+const shown = posts.slice(0, newsInMain ? 5 : 3);
+const allPostsHref = section.tags[0] ? url(`/aktuelles/tag/${slugify(section.tags[0])}/`) : undefined;
+---
+<PageHero title={section.title} lead={entry?.data.untertitel} crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} image={entry?.data.image} />
+
+<section class="section section--alt team">
+  <div class="container team-grid">
+    <div class="team-main">
+      {hasText && <div class="card team-card team-text prose"><slot /></div>}
+
+      {belegungHtml && <div class="card team-card team-belegung" id="belegung"><Fragment set:html={belegungHtml} /></div>}
+
+      {section.children && (
+        <div class="team-block">
+          <div class="section-head"><h2>Mannschaften</h2></div>
+          <div class="grid grid--tiles">
+            {section.children.map((c) => (
+              <a class="tile" href={url(`${base}${c.slug}/`)}>
+                <span class="tile__title">{c.title}</span>
+                <span class="tile__go" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(hasGames || hasPlan || tableWidget) && (
+        <div class="team-block" id="spielplan">
+          {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} feed={section.slug} />}
+          {(hasPlan || tableWidget) && (
+            <div class:list={['card', 'plan', { 'plan--tabs': tabbed }]} data-tabs={tabbed ? '' : undefined}>
+              {tabbed && (
+                <div class="plan-tabs" role="tablist" aria-label="Spielplan und Tabelle" hidden>
+                  <button type="button" role="tab" id="tab-spielplan" aria-controls="panel-spielplan" aria-selected="true">Spielplan</button>
+                  <button type="button" role="tab" id="tab-tabelle" aria-controls="tabelle" aria-selected="false" tabindex="-1">Tabelle</button>
+                </div>
+              )}
+              {hasPlan && (
+                <div class="plan-panel" id="panel-spielplan" role={tabbed ? 'tabpanel' : undefined} aria-labelledby={tabbed ? 'tab-spielplan' : undefined}>
+                  <div class:list={['section-head', { 'plan-head--bare': !widgetLink && !msp }]}><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}{msp && <a class="link-arrow" href={msp.url} rel="noopener">Auf meinspielplan.de ansehen</a>}</div>
+                  {msp?.plan && events?.mode !== 'extra' && <KalenderAbo slugs={[section.slug]} label="Spiele im Kalender abonnieren" />}
+                  {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
+                  {msp?.plan && msp.team && <MeinSpielplan plan={msp.plan} team={msp.team} />}
+                  {msp && !msp.plan && <p class="muted">Alle Spiele, Ergebnisse und die Tabelle stehen auf <a href={msp.url} rel="noopener">meinspielplan.de</a>.</p>}
+                  {events?.mode === 'extra' && <TeamGames mode="extra" items={events.items} today={events.today} feed={section.slug} />}
+                  {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
+                </div>
+              )}
+              {tableWidget && (
+                <div class="plan-panel" id="tabelle" role={tabbed ? 'tabpanel' : undefined} aria-labelledby={tabbed ? 'tab-tabelle' : undefined}>
+                  <div class="section-head plan-head--bare"><h2>Tabelle</h2></div>
+                  <ConsentEmbed kind="fussballde" src={tableWidget.id} type={tableWidget.type} script={tableWidget.script} title={`Tabelle ${section.title} von fussball.de`} />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {newsInMain && (
+        <div class="team-block team-news">
+          <div class="section-head">
+            <h2>Neuigkeiten</h2>
+            {posts.length > shown.length && allPostsHref && <a class="link-arrow" href={allPostsHref}>Alle {posts.length} Beiträge</a>}
+          </div>
+          {shown.length ? (
+            <div class="card team-card news-list">
+              {shown.map((p) => (
+                <article class="news-item">
+                  <span class="news-item__img" aria-hidden="true">
+                    {p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" decoding="async" /> : <span class="news-item__ph"><img src={url('/images/site/wappen.png')} alt="" /></span>}
+                  </span>
+                  <div>
+                    <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                    <h3><a href={url(`/beitrag/${p.id}/`)}>{p.data.title}</a></h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div class="empty card team-card">
+              <p><strong>Hier gibt es noch keine Beiträge.</strong></p>
+              <p class="muted">Fragen zum Training oder zur Mannschaft? Sprich unsere Ansprechpartner an.</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+
+    <aside class="team-side" aria-label={`Infos zu ${section.title}`}>
+      {trainingHtml ? (
+        <div class="card team-card team-training">
           <span class="eyebrow">Trainingszeiten</span>
           <div class="prose" set:html={trainingHtml} />
-        </aside>
+        </div>
+      ) : (
+        <div class="team-card team-cta">
+          <p class="team-cta__title">Lust mitzumachen?</p>
+          <p>Komm einfach zum Probetraining vorbei – {people.length ? 'unsere Ansprechpartner sagen dir, wann und wo.' : 'melde dich vorher kurz bei uns.'}</p>
+          {!people.length && <a class="btn team-cta__btn" href={url('/kontakt/')}>Kontakt aufnehmen</a>}
+        </div>
       )}
-    </div>
-  </section>
-)}
+      {people.length > 0 && !peopleBelow && (
+        <div class="card team-card team-people" id="ansprechpartner">
+          <div class="team-people__head"><span class="eyebrow">Ansprechpartner</span><a href={url('/kontakt/')}>Alle Kontakte</a></div>
+          {people.map((c) => <ContactCard contact={c} compact />)}
+        </div>
+      )}
+    </aside>
+  </div>
+</section>
 
-{Astro.slots.has('belegung') && (
-  <section class="section section--alt" id="belegung">
-    <div class="container"><slot name="belegung" /></div>
-  </section>
-)}
-
-{section.children && (
-  <section class:list={['section', { 'section--alt': teamsAlt }]}>
+{!newsInMain && (
+  <section class="section">
     <div class="container">
-      <div class="section-head"><h2>Mannschaften</h2></div>
-      <div class="grid grid--tiles">
-        {section.children.map((c) => (
-          <a class="tile" href={url(`${base}${c.slug}/`)}>
-            <span class="tile__title">{c.title}</span>
-            <span class="tile__go" aria-hidden="true">→</span>
-          </a>
-        ))}
+      <div class="section-head">
+        <h2>Neues aus dem Bereich {section.title}</h2>
+        {posts.length > shown.length && allPostsHref && <a class="link-arrow" href={allPostsHref}>Alle {posts.length} Beiträge</a>}
       </div>
-    </div>
-  </section>
-)}
-
-{(spielplanHtml || widget || tableWidget || msp || events) && (
-  <section class:list={['section', { 'section--alt': spielplanAlt }]} id="spielplan">
-    <div class="container">
-      {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} feed={section.slug} />}
-      {(spielplanHtml || widget || msp) && (
-        <>
-          <div class="section-head"><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}{msp && <a class="link-arrow" href={msp.url} rel="noopener">Auf meinspielplan.de ansehen</a>}</div>
-          {msp?.plan && events?.mode !== 'extra' && <KalenderAbo slugs={[section.slug]} label="Spiele im Kalender abonnieren" />}
-          {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
-          {msp?.plan && msp.team && <MeinSpielplan plan={msp.plan} team={msp.team} />}
-          {msp && !msp.plan && <p class="muted">Alle Spiele, Ergebnisse und die Tabelle stehen auf <a href={msp.url} rel="noopener">meinspielplan.de</a>.</p>}
-          {events?.mode === 'extra' && <TeamGames mode="extra" items={events.items} today={events.today} feed={section.slug} />}
-          {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
-        </>
-      )}
-      {tableWidget && (
-        <div class:list={['tabelle', { 'tabelle--after': spielplanHtml || widget }]} id="tabelle">
-          <div class="section-head"><h2>Tabelle</h2></div>
-          <ConsentEmbed kind="fussballde" src={tableWidget.id} type={tableWidget.type} script={tableWidget.script} title={`Tabelle ${section.title} von fussball.de`} />
+      {shown.length ? <PostList posts={shown} /> : (
+        <div class="empty card">
+          <p><strong>Hier gibt es noch keine Beiträge.</strong></p>
+          <p class="muted">Fragen zum Training oder zur Mannschaft? Sprich unsere Ansprechpartner an.</p>
         </div>
       )}
     </div>
   </section>
 )}
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>Neues aus dem Bereich {section.title}</h2>
-      {posts.length > shown.length && <a class="link-arrow" href={url(`/aktuelles/tag/${slugify(section.tags[0])}/`)}>Alle {posts.length} Beiträge</a>}
-    </div>
-    {shown.length ? <PostList posts={shown} /> : (
-      <div class="empty card">
-        <p><strong>Hier gibt es noch keine Beiträge.</strong></p>
-        <p class="muted">Fragen zum Training oder zur Mannschaft? Sprich unsere Ansprechpartner an.</p>
-      </div>
-    )}
-  </div>
-</section>
-
-{people.length > 0 && (
-  <section class="section section--alt">
+{peopleBelow && (
+  <section class="section section--alt" id="ansprechpartner">
     <div class="container">
       <div class="section-head"><h2>Ansprechpartner</h2><a class="link-arrow" href={url('/kontakt/')}>Alle Kontakte</a></div>
       <div class="grid grid--cards">{people.map((c) => <ContactCard contact={c} />)}</div>
@@ -128,18 +185,74 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
 )}
 
 <style>
-  .intro { display: grid; gap: 32px; align-items: start; }
-  @media (min-width: 900px) { .intro--split { grid-template-columns: minmax(0, 1fr) 360px; } }
-  .intro:not(.intro--split) .training { max-width: 720px; }
-  .training { padding: 24px; }
-  .training .prose { font-size: 0.95rem; }
+  .team-grid { display: grid; gap: 28px; align-items: start; }
+  .team-main, .team-side { display: grid; gap: 28px; min-width: 0; }
+  /* Spiele-Kacheln (TeamGames) richten sich nach der Breite der Hauptspalte, nicht des Fensters */
+  .team-main { container-type: inline-size; }
+  .team-side { gap: 20px; }
+  @media (min-width: 960px) {
+    .team-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; }
+  }
+  /* Handy: Text → Trainingszeiten → Spiele … → Ansprechpartner (statt die ganze Seitenleiste ans Ende zu hängen) */
+  @media (max-width: 959px) {
+    .team-main, .team-side { display: contents; }
+    .team-main > *, .team-side > * { order: 3; }
+    .team-main > .team-text { order: 1; }
+    .team-side > .team-training, .team-side > .team-cta { order: 2; }
+    .team-side > .team-people { order: 4; }
+  }
+  .team-card { padding: 22px 24px; }
+  .team-text { max-width: none; }
+  .team-belegung :global(.section-head) { margin-bottom: 18px; }
+  .team-block :global(.tg) { margin-bottom: 0; }
+  .team-block > :global(* + *) { margin-top: 28px; }
+  .team-training .prose { font-size: 0.95rem; }
+  .team-training .prose :global(h3) { font-size: 1rem; margin: 1em 0 0.2em; }
+  .team-training .prose :global(p) { margin: 0 0 0.5em; }
+  .team-cta { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .team-cta p { margin: 0; opacity: 0.94; }
+  .team-cta .team-cta__title { font-size: 1.2rem; font-weight: 750; margin-bottom: 6px; opacity: 1; }
+  .team-cta__btn { margin-top: 14px; background: #fff; color: var(--red); }
+  .team-cta__btn:hover { background: #fff; color: var(--red-dark); }
+  .team-people__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .team-people__head .eyebrow { margin: 0; }
+  .team-people__head a { font-size: 0.85rem; font-weight: 650; text-decoration: none; }
+  .team-people :global(.contact--compact:first-of-type) { border-top: 0; margin-top: 8px; padding-top: 4px; }
+
   .tile { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 700; transition: 0.15s; }
   .tile:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); box-shadow: var(--shadow); }
   .tile__go { color: var(--red); }
-  #spielplan, #belegung, #tabelle { scroll-margin-top: 80px; }
-  .tabelle--after { margin-top: clamp(32px, 5vw, 56px); }
+
+  .plan { padding: 22px 24px; overflow: visible; }
+  .plan-panel > :global(.section-head) { margin-bottom: 18px; }
+  .plan-panel > :global(.consent:last-child) { margin-bottom: 0; }
+  .plan-panel + .plan-panel { margin-top: clamp(32px, 5vw, 48px); }
+  .plan-tabs { display: flex; gap: 4px; margin: -22px -24px 20px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .plan-tabs button { font: inherit; font-weight: 650; color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 14px 14px 12px; cursor: pointer; }
+  .plan-tabs button:hover { color: var(--ink); }
+  .plan-tabs button[aria-selected='true'] { color: var(--red); border-bottom-color: var(--red); }
+  .plan.is-tabbed .plan-panel + .plan-panel { margin-top: 0; }
+  .plan.is-tabbed .plan-panel > :global(.section-head h2) { display: none; }
+  .plan.is-tabbed .plan-head--bare { display: none; }
+  #spielplan, #belegung, #tabelle, #ansprechpartner { scroll-margin-top: 80px; }
   .spielplan { max-width: none; margin-bottom: 24px; }
   .spielplan :global(table) { min-width: min(100%, 560px); }
+
+  .news-list { display: grid; }
+  .news-item { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .news-item:first-child { border-top: 0; padding-top: 0; }
+  .news-item:last-child { padding-bottom: 0; }
+  .news-item__img { aspect-ratio: 4 / 3; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-2); }
+  .news-item__img > img { width: 100%; height: 100%; object-fit: cover; }
+  .news-item__ph { display: grid; place-items: center; height: 100%; background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); }
+  .news-item__ph img { width: 34px; height: auto; }
+  .news-item time { font-size: 0.82rem; color: var(--ink-3); }
+  .news-item h3 { margin: 2px 0 0; font-size: 1.02rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .news-item h3 a { color: var(--ink); text-decoration: none; }
+  .news-item h3 a::after { content: ''; position: absolute; inset: 0; }
+  .news-item h3 a:hover { color: var(--red); }
+  @media (max-width: 520px) { .news-item { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; } }
+
   .empty { padding: 28px; }
   .empty p { margin: 0; }
   .empty p + p { margin-top: 4px; }

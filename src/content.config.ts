@@ -22,6 +22,7 @@ const sections = defineCollection({
   schema: z.object({
     title: z.string(),
     image: z.string().nullish().transform((v) => v || undefined),
+    untertitel: z.string().nullish().transform((v) => v?.trim() || undefined),
     training: z.string().nullish().transform((v) => v || undefined),
     spielplan: z.string().nullish().transform((v) => v || undefined),
     fussballde: z.string().nullish().transform((v) => v || undefined),

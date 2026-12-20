@@ -51,3 +51,53 @@ describe('Spiele & Termine auf Mannschaftsseiten', () => {
     expect(html).not.toContain('id="spielplan"');
   });
 });
+
+describe('Aufbau der Mannschaftsseiten', () => {
+  const widget = { id: '1d6dbd4a-6922-4f97-8fae-584e5a5ed8a0', type: 'team-matches' };
+  const table = { id: '325ac7ea-f9d4-44f3-8c17-0467f369ff4a', type: 'table' };
+  const post = (i: number) => ({ id: `p${i}`, data: { title: `Beitrag ${i}`, date: new Date(`2026-0${i}-01`), tags: ['Alte Herren'], gallery: [] } });
+  const person = { id: 'c', data: { group: 'Fußball Senioren', name: 'Erika Muster', role: 'Alte Herren' } };
+
+  it('Spielplan und Tabelle als Reiter (ohne JavaScript beide sichtbar)', async () => {
+    const html = await render({ ...base, widget, tableWidget: table });
+    expect(html).toContain('data-tabs');
+    expect(html).toMatch(/role="tablist"[^>]*hidden/);
+    expect(html).toContain('id="tabelle"');
+    expect(html).toContain('id="panel-spielplan"');
+  });
+  it('nur Tabelle: keine Reiter', async () => {
+    const html = await render({ ...base, tableWidget: table });
+    expect(html).not.toContain('role="tablist"');
+    expect(html).toContain('id="tabelle"');
+  });
+  it('Trainingszeiten und Ansprechpartner stehen in der Seitenleiste', async () => {
+    const html = await render({ ...base, contacts: [person], trainingHtml: '<p>Mittwoch 19 Uhr</p>' });
+    expect(html).toMatch(/<aside[^>]*team-side[\s\S]*Trainingszeiten[\s\S]*Erika Muster[\s\S]*<\/aside>/);
+    expect(html).not.toContain('Lust mitzumachen');
+  });
+  it('ohne Trainingszeiten: Mitmach-Hinweis statt leerer Spalte', async () => {
+    const html = await render({ ...base });
+    expect(html).toContain('Lust mitzumachen');
+    expect(html).toContain('Kontakt aufnehmen');
+  });
+  it('wenig Inhalt: Beiträge als Liste in der Hauptspalte, sonst höchstens drei Kacheln darunter', async () => {
+    const posts = [1, 2, 3, 4].map(post);
+    const light = await render({ ...base, posts });
+    expect(light).toContain('news-list');
+    expect(light).not.toContain('post-card');
+    const full = await render({ ...base, posts, widget });
+    expect(full).not.toContain('news-list');
+    expect(full.match(/class="post-card/g)).toHaveLength(3);
+    expect(full).toContain('Alle 4 Beiträge');
+  });
+  it('leerer Belegungs-Slot erzeugt keinen leeren Abschnitt', async () => {
+    const html = await (await AstroContainer.create()).renderToString(SectionView, { props: base, slots: { belegung: '' } });
+    expect(html).not.toContain('id="belegung"');
+  });
+  it('viele Ansprechpartner: Raster unter den Beiträgen statt Seitenleiste', async () => {
+    const many = Array.from({ length: 7 }, (_, i) => ({ id: `c${i}`, data: { ...person.data, name: `Person ${i}` } }));
+    const html = await render({ ...base, contacts: many });
+    expect(html).not.toContain('team-people');
+    expect(html).toMatch(/<section[^>]*id="ansprechpartner"/);
+  });
+});
