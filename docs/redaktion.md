@@ -93,10 +93,31 @@ Unter **Termine** pflegst du alles, was ansteht: Vereinstermine (Generalversamml
 **Was wo erscheint:**
 
 - **Frei verwaltete Mannschaften** (ohne fussball.de-Widget): Die Mannschaftsseite zeigt die ganze Saison (1. Juli bis 30. Juni) mit nächstem Spiel, Bilanz und allen Ergebnissen – alles aus diesen Einträgen.
-- **Mannschaften mit fussball.de-Widget:** Über dem Widget stehen die nächsten Spiele und Termine aus dem CMS. Ergebnisse und Tabelle zeigt das Widget.
+- **Mannschaften mit fussball.de-Widget:** Über dem Widget stehen die nächsten Spiele (aus DFBnet, siehe unten) und Termine aus dem CMS. Ergebnisse und Tabelle zeigt das Widget.
 - **Volleyball:** Die Punktspiele kommen automatisch von meinspielplan.de, auch in die Terminübersicht – bitte **nicht** zusätzlich eintragen. Eigene Termine (z. B. ein Turnier) unter Bereich „Volleyball“ erscheinen auf der Volleyballseite als „Weitere Termine“.
 
 Vergangene Termine fallen beim nächtlichen Neubau automatisch aus der Übersicht. Ein Termin ändern oder absagen: Eintrag öffnen und ändern bzw. löschen.
+
+## Fußball-Spielplan aus DFBnet
+
+Die Spiele unserer Fußballmannschaften kommen aus dem Spielplan-Export von DFBnet in die Terminübersicht, auf die Startseite und auf die Mannschaftsseiten.
+
+**Wichtig:** Den Export aus DFBnet **nie direkt** im CMS hochladen. Er enthält Namen und Ausweisnummern der Schiedsrichter, und unser Website-Projekt auf GitHub ist öffentlich – alles, was hochgeladen wird, kann jeder sehen. Die Datei auch nicht in Excel bearbeiten (Excel beschädigt sie beim Speichern als CSV).
+
+**So geht's (ca. 2 Minuten, z. B. jeden Montag oder nach Verlegungen):**
+
+1. In DFBnet den Spielplan exportieren.
+2. [eintracht-berssen.de/spielplan-vorbereiten/](https://eintracht-berssen.de/spielplan-vorbereiten/) öffnen und die Datei hineinziehen. Die Seite zeigt, wie viele Spiele welcher Mannschaft gefunden wurden. Die Datei verlässt dabei deinen Rechner nicht.
+3. **Bereinigte Datei herunterladen.**
+4. Im CMS unter **DFBnet-Spielplan** die Datei bei „Bereinigte Spielplan-Datei“ hochladen (ersetzt die alte) und speichern.
+
+Nach dem nächsten Bau sind alle Spiele aktuell – verlegte Spiele haben das neue Datum, abgesetzte sind verschwunden. Hallenturniere erscheinen als ein Termin pro Mannschaft und Tag, die einzelnen Spiele stehen unter „Mehr Infos“.
+
+**Zuordnung der Mannschaften:** Unter **DFBnet-Spielplan → Zuordnung der Mannschaften** steht, welcher DFBnet-Name zu welcher unserer Mannschaften gehört (z. B. „SG Berssen/Eisten-Hüven“ → 1. Herren). Bei Namen wie „JSG Südhümmling“, die für mehrere Altersklassen gelten, ist zusätzlich die Mannschaftsart angegeben (z. B. C-Junioren → C-Jugend). Ändert sich zur neuen Saison ein Name, hier anpassen. Die Vorbereitungs-Seite weist auf Namen mit „Berßen/Berssen“ hin, die keiner Mannschaft zugeordnet sind.
+
+**Ein einzelnes Spiel ändern:** unter **Termine** einen Eintrag anlegen und bei **Spielkennung** die Kennung aus DFBnet eintragen (steht in der Vorschau der Vorbereitungs-Seite bzw. im Export). Dieser Eintrag ersetzt dann das importierte Spiel – z. B. für eine kurzfristige Verlegung oder um ein Ergebnis einzutragen.
+
+**Wenn die Seite sich nicht aktualisiert:** Ist die hochgeladene Datei beschädigt oder enthält sie doch Schiedsrichter-Daten, bricht der Bau absichtlich ab und die Website bleibt auf dem alten Stand. Die Meldung steht auf GitHub unter *Actions*. Dann die Datei über die Vorbereitungs-Seite neu erzeugen und hochladen – und eine versehentlich hochgeladene Original-Datei im CMS löschen.
 
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 

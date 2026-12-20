@@ -28,6 +28,8 @@ import { marked } from 'marked';
 import { sanitizeHtml } from './sanitize.mjs';
 import { loadPlan } from './meinspielplan';
 import { fromCms, fromMeinspielplan, mergeEvents, type Event } from './termine';
+import { loadDfbnetEvents } from './dfbnet-load';
+import dfbnetConfig from '../data/dfbnet.json';
 
 let eventsPromise: Promise<Event[]> | undefined;
 export function getEvents(): Promise<Event[]> {
@@ -39,7 +41,9 @@ export function getEvents(): Promise<Event[]> {
     const vb = await getEntry('sections', 'volleyball');
     const team = vb?.data.meinspielplanTeam;
     const plan = team ? await loadPlan(vb?.data.meinspielplan) : undefined;
-    return mergeEvents(cms, plan && team ? fromMeinspielplan(plan, team) : []);
+    // DFBnet: kaputte Datei oder Schiedsrichter-Daten → Bau bricht mit Meldung ab (Website bleibt auf altem Stand)
+    const dfbnet = loadDfbnetEvents(dfbnetConfig);
+    return mergeEvents(cms, plan && team ? fromMeinspielplan(plan, team) : [], dfbnet);
   })();
   return eventsPromise;
 }

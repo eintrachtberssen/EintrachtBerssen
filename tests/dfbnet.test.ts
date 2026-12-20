@@ -88,3 +88,22 @@ describe('DFBnet-Export', () => {
     expect(findUnmapped(games(), map)).toEqual(['SG Eisten-Hüven/Berßen']);
   });
 });
+
+import { loadDfbnetEvents } from '../src/lib/dfbnet-load';
+
+describe('loadDfbnetEvents (beim Bau)', () => {
+  const dir = new URL('./fixtures/', import.meta.url).pathname;
+  it('ohne Datei: keine Spiele', () => {
+    expect(loadDfbnetEvents({ datei: '', mannschaften: map }, dir)).toEqual([]);
+  });
+  it('liest die im CMS hinterlegte Datei relativ zum public-Ordner', () => {
+    const ev = loadDfbnetEvents({ datei: '/dfbnet-export.txt', mannschaften: map }, dir);
+    expect(ev.some((e) => e.key === '10529112')).toBe(true);
+  });
+  it('fehlende Datei bricht mit klarer Meldung ab', () => {
+    expect(() => loadDfbnetEvents({ datei: '/gibt-es-nicht.csv', mannschaften: map }, dir)).toThrow(/nicht gefunden/);
+  });
+  it('Pfade außerhalb des public-Ordners werden abgelehnt', () => {
+    expect(() => loadDfbnetEvents({ datei: '/../dfbnet.test.ts', mannschaften: map }, dir)).toThrow(DfbnetError);
+  });
+});

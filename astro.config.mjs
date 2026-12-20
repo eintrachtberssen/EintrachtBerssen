@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     legacyRedirects(redirects, base, site),
     // sitemap-index.xml für Suchmaschinen; Druckseiten und Weiterleitungen gehören nicht hinein
-    sitemap({ filter: (page) => !/\/(druck|spielplan)\//.test(page) && !page.endsWith('/404/') }),
+    sitemap({ filter: (page) => !/\/(druck|spielplan|spielplan-vorbereiten)\//.test(page) && !page.endsWith('/404/') }),
   ],
   build: { format: 'directory' },
   markdown: {
