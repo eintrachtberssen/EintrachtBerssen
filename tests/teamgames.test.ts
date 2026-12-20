@@ -33,6 +33,18 @@ describe('Spiele & Termine auf Mannschaftsseiten', () => {
     expect(html).toContain('Nächste Spiele &amp; Termine');
     expect(html).not.toContain('Saison 2026/27');
   });
+  it('Anstehend-Ansicht zeigt das nächste Spiel ebenfalls als Kachel', async () => {
+    const html = await render({ ...base, events: { mode: 'upcoming', items: season.slice(3), today: '2026-12-19' } });
+    expect(html).toContain('Nächstes Spiel');
+    expect(html).toContain('tg-next');
+    expect(html).not.toContain('tg-figs');
+    expect(html.match(/SV Werpeloh/g)).toHaveLength(1);
+  });
+  it('Übersicht mit mehreren Mannschaften: keine Kachel', async () => {
+    const section = findSection(['fussball'])!;
+    const html = await render({ ...base, section, path: ['fussball'], events: { mode: 'upcoming', items: season.slice(3), today: '2026-12-19' } });
+    expect(html).not.toContain('tg-next');
+  });
   it('ohne Termine kein Abschnitt', async () => {
     const html = await render(base);
     expect(html).not.toContain('Nächste Spiele');
