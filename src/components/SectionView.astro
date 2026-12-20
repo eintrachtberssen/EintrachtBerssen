@@ -5,6 +5,7 @@ import ConsentEmbed from './ConsentEmbed.astro';
 import ContactCard from './ContactCard.astro';
 import MeinSpielplan from './MeinSpielplan.astro';
 import TeamGames, { type TeamGamesMode } from './TeamGames.astro';
+import KalenderAbo from './KalenderAbo.astro';
 import type { Event } from '../lib/termine';
 import type { MspPlan } from '../lib/meinspielplan';
 import { type Section } from '../data/sections';
@@ -80,14 +81,15 @@ const spielplanAlt = section.children ? !teamsAlt : hasIntro;
 {(spielplanHtml || widget || tableWidget || msp || events) && (
   <section class:list={['section', { 'section--alt': spielplanAlt }]} id="spielplan">
     <div class="container">
-      {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} />}
+      {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} feed={section.slug} />}
       {(spielplanHtml || widget || msp) && (
         <>
           <div class="section-head"><h2>Spielplan</h2>{widgetLink && <a class="link-arrow" href={widgetLink} rel="noopener">Auf fussball.de ansehen</a>}{msp && <a class="link-arrow" href={msp.url} rel="noopener">Auf meinspielplan.de ansehen</a>}</div>
+          {msp?.plan && events?.mode !== 'extra' && <KalenderAbo slugs={[section.slug]} label="Spiele im Kalender abonnieren" />}
           {spielplanHtml && <div class="prose spielplan" set:html={spielplanHtml} />}
           {msp?.plan && msp.team && <MeinSpielplan plan={msp.plan} team={msp.team} />}
           {msp && !msp.plan && <p class="muted">Alle Spiele, Ergebnisse und die Tabelle stehen auf <a href={msp.url} rel="noopener">meinspielplan.de</a>.</p>}
-          {events?.mode === 'extra' && <TeamGames mode="extra" items={events.items} today={events.today} />}
+          {events?.mode === 'extra' && <TeamGames mode="extra" items={events.items} today={events.today} feed={section.slug} />}
           {widget && <ConsentEmbed kind="fussballde" src={widget.id} type={widget.type} script={widget.script} title={`Spielplan ${section.title} von fussball.de`} />}
         </>
       )}
