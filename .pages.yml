@@ -151,6 +151,9 @@ content:
       - name: image
         label: Mannschaftsfoto / Titelbild
         type: image
+      - name: untertitel
+        label: Untertitel unter dem Namen (optional, z. B. Liga oder Jahrgänge)
+        type: string
       - name: training
         label: Trainingszeiten
         type: text

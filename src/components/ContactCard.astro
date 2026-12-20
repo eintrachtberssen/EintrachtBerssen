@@ -1,13 +1,18 @@
 ---
 import { url } from '../lib/url';
-interface Props { contact: { id: string; data: { name: string; role?: string; phone?: string | null; email?: string | null; image?: string | null } } }
-const { name, role, phone, email, image } = Astro.props.contact.data;
+interface Props {
+  contact: { id: string; data: { name: string; role?: string; phone?: string | null; email?: string | null; image?: string | null } };
+  /** Schmale Zeile ohne eigenen Rahmen, z. B. für die Seitenleiste der Mannschaftsseiten */
+  compact?: boolean;
+}
+const { contact, compact = false } = Astro.props;
+const { name, role, phone, email, image } = contact.data;
 const photo = image?.trim() ? url(image.trim()) : undefined;
 const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('');
 const tel = phone?.replace(/[^\d+]/g, '').replace(/^0049/, '+49');
 const [user, domain] = (email ?? '').split('@');
 ---
-<div class="contact">
+<div class:list={['contact', { 'contact--compact': compact }]}>
   {photo ? <img class="photo" src={photo} alt={name} width="72" height="72" loading="lazy" decoding="async" /> : <span class="avatar" aria-hidden="true">{initials}</span>}
   <div>
     <p class="name">{name}</p>
@@ -28,4 +33,9 @@ const [user, domain] = (email ?? '').split('@');
   .role { color: var(--ink-2); font-size: 0.92rem; }
   .links { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: 0.92rem; overflow-wrap: anywhere; }
   .links a { text-decoration: none; }
+  .contact--compact { padding: 12px 0 0; margin-top: 12px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; gap: 12px; }
+  .contact--compact .photo { width: 48px; height: 48px; box-shadow: none; }
+  .contact--compact .avatar { width: 44px; height: 44px; font-size: 0.9rem; }
+  .contact--compact .role, .contact--compact .links { font-size: 0.86rem; }
+  .contact--compact .links { margin-top: 4px; }
 </style>
