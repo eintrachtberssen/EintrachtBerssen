@@ -21,7 +21,9 @@ export type Event = {
   /** z. B. Satzergebnisse */
   detail?: string;
   place?: string;
-  source: 'cms' | 'meinspielplan';
+  source: 'cms' | 'meinspielplan' | 'dfbnet';
+  /** Spielkennung (DFBnet) – ein CMS-Termin mit derselben Kennung ersetzt das importierte Spiel */
+  key?: string;
   bodyHtml?: string;
 };
 
