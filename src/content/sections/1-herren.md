@@ -1,5 +1,6 @@
 ---
 title: 1. Herren
+untertitel: 1. Kreisklasse Mitte
 training: |-
   Dienstag 19 Uhr<br>
   Freitag 18:30 Uhr
