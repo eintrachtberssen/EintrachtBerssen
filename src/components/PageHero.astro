@@ -14,7 +14,7 @@ const beside = split && image;
 const behind = !split && image;
 ---
 <section class:list={['page-hero', { 'has-image': behind, 'page-hero--split': beside }]} style={behind ? `--hero-img: url('${url(image)}')` : undefined}>
-  <div class={beside ? 'split' : 'container'}>
+  <div class:list={['container', { split: beside }]}>
     <div class:list={[{ split__text: beside }]}>
       {crumbs.length > 0 && (
         <nav class="breadcrumbs" aria-label="Brotkrümel">
@@ -26,19 +26,20 @@ const behind = !split && image;
       {lead && <p>{lead}</p>}
       <slot />
     </div>
-    {beside && <img class="split__img" {...thumb(image, '(min-width: 860px) min(58vw, 780px), 100vw', { original: true })} alt="" fetchpriority="high" />}
+    {beside && <img class="split__img" {...thumb(image, '(min-width: 1200px) 640px, (min-width: 860px) 54vw, 100vw', { original: true })} alt="" fetchpriority="high" />}
   </div>
 </section>
 <style>
   .has-image { background-image: linear-gradient(100deg, rgb(165 15 20 / 92%) 0%, rgb(215 20 26 / 70%) 55%, rgb(215 20 26 / 25%) 100%), var(--hero-img); background-size: cover; background-position: center 35%; padding: clamp(56px, 10vw, 120px) 0; }
 
   .page-hero--split { background: #7a080c; padding: 0; }
-  .split__text { padding: 32px var(--gutter); }
-  .split__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .split__text { padding: 32px 0; }
+  /* Handy: Foto über die volle Breite, also über den Seitenrand des Containers hinaus */
+  .split__img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 3 / 2; object-fit: cover; }
   @media (min-width: 860px) {
-    /* Text beginnt auf Höhe des Logos, das Foto reicht bis an den rechten Rand */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) min(58vw, 780px); align-items: stretch; }
-    .split__text { align-self: center; padding: 48px 40px 48px max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
-    .split__img { aspect-ratio: auto; height: clamp(340px, 36vw, 480px); }
+    /* Text beginnt auf Höhe des Logos, das Foto endet mit der Navigationsleiste */
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) min(56%, 640px); gap: 40px; align-items: center; padding-block: 40px; }
+    .split__text { padding: 0; }
+    .split__img { width: 100%; margin: 0; border-radius: var(--radius); }
   }
 </style>
