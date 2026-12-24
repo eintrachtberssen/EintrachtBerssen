@@ -1,6 +1,9 @@
 ---
 import { SITE } from '../data/site';
+import partnerRaw from '../data/partner.json';
+import { partnerSchema } from '../lib/schemas';
 import { url } from '../lib/url';
+const { facebook } = partnerSchema.parse(partnerRaw);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -16,7 +19,7 @@ const year = new Date().getFullYear();
         <li><a href={url('/aktuelles/')}>Aktuelles</a></li>
         <li><a href={url('/verein/termine/')}>Termine</a></li>
         <li><a href={url('/verein/vorstand/')}>Vorstand</a></li>
-        <li><a href={url('/verein/downloads/')}>Mitglied werden</a></li>
+        <li><a href={url('/verein/mitglied-werden/')}>Mitglied werden</a></li>
         <li><a href={url('/kontakt/')}>Ansprechpartner</a></li>
       </ul>
     </nav>
@@ -25,6 +28,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={url('/sport/fussball/#spielplan')}>Fußball-Spielplan</a></li>
         <li><a href={SITE.fanshop} rel="noopener">Fanshop</a></li>
+        {facebook && <li><a href={facebook} rel="noopener">Facebook</a></li>}
         <li><a href={url('/rss.xml')}>RSS-Feed</a></li>
       </ul>
     </nav>

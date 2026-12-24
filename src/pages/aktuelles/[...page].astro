@@ -15,11 +15,12 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page, tags } = Astro.props;
 ---
-<Base title={page.currentPage > 1 ? `Aktuelles – Seite ${page.currentPage}` : 'Aktuelles'}>
+<Base title={page.currentPage > 1 ? `Aktuelles – Seite ${page.currentPage}` : 'Aktuelles'} description={`Berichte, Ergebnisse und Neuigkeiten aus allen Abteilungen des SV Eintracht Berssen${page.currentPage > 1 ? ` – Seite ${page.currentPage} von ${page.lastPage}` : ''}.`}>
   <PageHero title="Aktuelles" lead="Berichte, Termine und Neuigkeiten aus allen Abteilungen." />
   <section class="section">
     <div class="container">
       <div class="filters"><TagChips tags={tags} all /></div>
+      <h2 class="visually-hidden">Beiträge</h2>
       <PostList posts={page.data} featureFirst={page.currentPage === 1} />
       <Pagination current={page.currentPage} last={page.lastPage} base="/aktuelles/" />
     </div>

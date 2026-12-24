@@ -12,6 +12,8 @@ import { type Section } from '../data/sections';
 import { contactsForSection, type ContactLike } from '../lib/contacts';
 import { formatDate } from '../lib/format';
 import { slugify } from '../lib/slug';
+import { thumb } from '../lib/thumbs';
+import { trainingChips } from '../lib/training';
 import { url } from '../lib/url';
 import type { PostLike } from '../lib/posts';
 
@@ -34,6 +36,7 @@ interface Props {
 const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, msp, crumbs = [], events } = Astro.props;
 const people = contactsForSection(section, contacts);
 const hasText = Boolean(entry?.body?.trim());
+const chips = trainingChips(entry?.data.training);
 const base = `/sport/${path.join('/')}/`;
 // Ein leerer benannter Slot zählt für Astro trotzdem als vorhanden – deshalb auf den Inhalt prüfen
 const belegungHtml = Astro.slots.has('belegung') ? (await Astro.slots.render('belegung')).trim() : '';
@@ -49,7 +52,9 @@ const peopleBelow = people.length > 6;
 const shown = posts.slice(0, newsInMain ? 5 : 3);
 const allPostsHref = section.tags[0] ? url(`/aktuelles/tag/${slugify(section.tags[0])}/`) : undefined;
 ---
-<PageHero title={section.title} lead={entry?.data.untertitel} crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} image={entry?.data.image} />
+<PageHero title={section.title} lead={entry?.data.untertitel} crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} image={entry?.data.image} split>
+  {chips.length > 0 && <ul class="hero-chips" aria-label="Trainingszeiten">{chips.map((c, i) => <li>{i === 0 ? `Training: ${c}` : c}</li>)}</ul>}
+</PageHero>
 
 <section class="section section--alt team">
   <div class="container team-grid">
@@ -116,7 +121,7 @@ const allPostsHref = section.tags[0] ? url(`/aktuelles/tag/${slugify(section.tag
               {shown.map((p) => (
                 <article class="news-item">
                   <span class="news-item__img" aria-hidden="true">
-                    {p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" decoding="async" /> : <span class="news-item__ph"><img src={url('/images/site/wappen.png')} alt="" /></span>}
+                    {p.data.image ? <img {...thumb(p.data.image, '120px')} alt="" loading="lazy" decoding="async" /> : <span class="news-item__ph"><img src={url('/images/site/wappen.png')} alt="" /></span>}
                   </span>
                   <div>
                     <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
@@ -185,7 +190,10 @@ const allPostsHref = section.tags[0] ? url(`/aktuelles/tag/${slugify(section.tag
 )}
 
 <style>
-  .team-grid { display: grid; gap: 28px; align-items: start; }
+  .hero-chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-chips li { background: rgb(255 255 255 / 16%); border-radius: 18px; padding: 6px 14px; font-weight: 600; font-size: 0.92rem; }
+  /* minmax(0, …): breite Inhalte wie die Volleyball-Tabelle scrollen in sich, statt die Seite breiter als den Bildschirm zu machen */
+  .team-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
   .team-main, .team-side { display: grid; gap: 28px; min-width: 0; }
   /* Spiele-Kacheln (TeamGames) richten sich nach der Breite der Hauptspalte, nicht des Fensters */
   .team-main { container-type: inline-size; }

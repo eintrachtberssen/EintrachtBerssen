@@ -51,12 +51,13 @@ const widgetLink = section.slug === 'fussball' ? SITE.fussballdeClub : undefined
 // Tennis: Platzbelegung direkt unter der Beschreibung
 const tennis = section.slug === 'tennis' ? belegungSchema.parse(belegungRaw).tennis : undefined;
 const tennisPdf = BELEGUNG_PDFS.find((d) => d.href.includes('Tennis'));
+const description = `${section.title}${entry?.data.untertitel ? ` (${entry.data.untertitel})` : ''} beim SV Eintracht Berssen: Trainingszeiten, Termine, Ansprechpartner und Neuigkeiten.`;
 const crumbs = path.slice(0, -1).map((_, i) => {
   const p = path.slice(0, i + 1);
   return { label: findSection(p)!.title, href: `/sport/${p.join('/')}/` };
 });
 ---
-<Base title={section.title} image={entry?.data.image}>
+<Base title={section.title} description={description} image={entry?.data.image ? url(entry.data.image) : undefined}>
   <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} tableWidget={tableWidget} widgetLink={widgetLink} msp={msp} crumbs={crumbs} events={events.items.length ? events : undefined}>
     {Content && <Content />}
     {tennis && tennis.entries.length > 0 && (

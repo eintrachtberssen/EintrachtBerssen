@@ -8,7 +8,9 @@ import TagChips from '../../components/TagChips.astro';
 import { getPosts, type Post } from '../../lib/content';
 import { postsForTags } from '../../lib/posts';
 import { formatDate, excerpt } from '../../lib/format';
+import { imageSize, isTall, thumb } from '../../lib/thumbs';
 import { url } from '../../lib/url';
+import { articleJsonLd } from '../../lib/jsonld';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -20,9 +22,14 @@ const { Content } = await render(post);
 const { title, date, tags, image, gallery } = post.data;
 // Titelbild nicht doppelt zeigen, wenn es schon im Text oder in der Galerie steht
 const showCover = image && !post.body?.includes(image) && !gallery.includes(image);
+// Plakate im Hochformat ganz zeigen, Querformate wie bisher über die volle Breite
+const tall = Boolean(image && isTall(image));
+const coverSizes = tall ? '(min-width: 700px) 620px, 100vw' : '(min-width: 1200px) 1136px, 100vw';
 const related = postsForTags(posts.filter((p) => p.id !== post.id), tags.filter((t) => t !== 'Fußball' && t !== 'Verein').length ? tags.filter((t) => t !== 'Fußball' && t !== 'Verein') : tags).slice(0, 3);
+const description = excerpt(post.body, 160) || `${title} – Beitrag vom ${formatDate(date)}.`;
+const abs = (p: string) => new URL(url(p), Astro.site).href;
 ---
-<Base title={title} description={excerpt(post.body, 160)} image={image ? url(image) : undefined}>
+<Base title={title} description={description} image={image ? url(image) : undefined} article jsonLd={articleJsonLd(abs, { id: post.id, title, date, image, description })}>
   <article class="container post">
     <header class="post-head">
       <a class="back" href={url('/aktuelles/')}>← Alle Beiträge</a>
@@ -30,7 +37,7 @@ const related = postsForTags(posts.filter((p) => p.id !== post.id), tags.filter(
       <h1>{title}</h1>
       {tags.length > 0 && <TagChips tags={tags} small />}
     </header>
-    {showCover && <img class="cover" src={url(image!)} alt="" />}
+    {showCover && <img class:list={['cover', { 'cover--tall': tall }]} {...thumb(image!, coverSizes, { original: true })} {...imageSize(image!)} alt="" />}
     <div class="body prose"><Content /></div>
     <Gallery images={gallery} title={title} />
   </article>
@@ -51,5 +58,6 @@ const related = postsForTags(posts.filter((p) => p.id !== post.id), tags.filter(
   time { display: block; color: var(--ink-3); font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
   h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); overflow-wrap: anywhere; }
   .cover { width: 100%; border-radius: var(--radius); margin-bottom: 32px; max-height: 600px; object-fit: cover; }
+  .cover--tall { width: auto; max-width: 100%; max-height: 760px; object-fit: contain; }
   .body { max-width: 760px; font-size: 1.06rem; }
 </style>

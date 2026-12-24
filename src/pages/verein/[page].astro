@@ -2,10 +2,10 @@
 import ContentPage from '../../components/ContentPage.astro';
 export function getStaticPaths() {
   return [
-    { params: { page: 'chronik' }, props: { lead: 'Seit dem 30. Mai 1946 – die Geschichte unseres Vereins.' } },
+    { params: { page: 'chronik' }, props: { lead: 'Seit dem 30. Mai 1946 – die Geschichte unseres Vereins.', description: 'Die Geschichte des SV Eintracht Berssen seit der Gründung am 30. Mai 1946.' } },
   ];
 }
 const { page } = Astro.params;
-const { lead } = Astro.props;
+const { lead, description } = Astro.props;
 ---
-<ContentPage id={page} lead={lead} crumbs={[{ label: 'Verein', href: '/verein/' }]} />
+<ContentPage id={page} lead={lead} description={description} crumbs={[{ label: 'Verein', href: '/verein/' }]} />

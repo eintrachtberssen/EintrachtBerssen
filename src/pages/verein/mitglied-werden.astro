@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import raw from '../../data/mitglied.json';
+import rawDownloads from '../../data/downloads.json';
+import { downloadsSchema, mitgliedSchema } from '../../lib/schemas';
+import { url } from '../../lib/url';
+
+const { intro, beitraege, schritte } = mitgliedSchema.parse(raw);
+// Die Anträge kommen aus den Downloads (Kategorie „Mitgliedschaft“) – dort ausgetauscht, sind sie auch hier neu
+const antraege = downloadsSchema.parse(rawDownloads).filter((d) => d.category === 'Mitgliedschaft');
+const local = (h: string) => h.startsWith('/');
+---
+<Base title="Mitglied werden" description="Mitglied werden beim SV Eintracht Berssen: Jahresbeiträge, Aufnahmeantrag und die drei Schritte zur Mitgliedschaft.">
+  <PageHero title="Mitglied werden" lead={intro} crumbs={[{ label: 'Verein', href: '/verein/' }]} />
+  <section class="section">
+    <div class="container">
+      {beitraege.length > 0 && (
+        <>
+          <h2>Was kostet das im Jahr?</h2>
+          <ul class="prices">
+            {beitraege.map((b) => (
+              <li class:list={[{ hot: b.hervorheben }]}>
+                <span class="amount">{b.betrag}</span>
+                <strong>{b.gruppe}</strong>
+                {b.zusatz && <small>{b.zusatz}</small>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2>So geht’s</h2>
+      <ol class="steps">
+        {schritte.map((s, i) => (
+          <li>
+            <span class="no" aria-hidden="true">{i + 1}</span>
+            <h3>{s.titel}</h3>
+            {s.text && <p>{s.text}</p>}
+            {i === 0 && antraege.length > 0 && (
+              <div class="forms">
+                {antraege.map((d, n) => <a class:list={['btn', { 'btn--ghost': n > 0 }]} href={local(d.href) ? url(d.href) : d.href} download={local(d.href) ? '' : undefined} rel={local(d.href) ? undefined : 'noopener'}>{d.title}</a>)}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="more">Noch Fragen? <a href={url('/verein/vorstand/')}>Der Vorstand hilft gern weiter.</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prices { list-style: none; padding: 0; margin: 0 0 clamp(36px, 5vw, 56px); display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .prices li { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .amount { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 10px; }
+  .prices strong { line-height: 1.3; text-wrap: balance; }
+  .prices small { color: var(--ink-3); font-size: 0.86rem; }
+  .prices .hot { background: var(--red); border-color: var(--red); color: #fff; }
+  .prices .hot small { color: #fff; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .steps h3 { margin: 0 0 6px; }
+  .steps p { margin: 0 0 14px; color: var(--ink-2); }
+  .no { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--red-soft); color: var(--red-dark); font-weight: 800; margin-bottom: 12px; }
+  .forms { display: flex; flex-wrap: wrap; gap: 8px; }
+  .more { margin: clamp(28px, 4vw, 44px) 0 0; color: var(--ink-2); }
+  @media (max-width: 640px) {
+    /* Handy: Beiträge als kurze Liste, Betrag rechts */
+    .prices { grid-template-columns: 1fr; gap: 8px; }
+    .prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding: 14px 18px; }
+    .amount { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 1.6rem; }
+    .prices small { grid-column: 1; }
+  }
+</style>

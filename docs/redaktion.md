@@ -27,7 +27,7 @@ Kommt keine E-Mail an? Bitte im Spam-Ordner nachsehen. Die Adresse muss genau di
      - einen Beitrag mit „Tennis“ siehst du auf der Tennis-Seite,
      - einen mit „D-Juniorinnen“ bei den D-Juniorinnen **und** automatisch unter Juniorinnen und Fußball.
      - Mehrere Tags sind erlaubt (z. B. „1. Herren“ + „Sponsoren“).
-   - **Titelbild** – erscheint groß in der Übersicht. Querformat sieht am besten aus.
+   - **Titelbild** – erscheint groß in der Übersicht. Querformat sieht am besten aus. Plakate im Hochformat werden dort ganz gezeigt, mit unscharfem Rand.
    - **Text** – wie in Word: fett, Listen, Links, Bilder einfügen.
    - **Bildergalerie** – optional mehrere Fotos, die unter dem Text als Galerie erscheinen.
 3. Oben rechts auf **Save** (Speichern) klicken.
@@ -36,6 +36,7 @@ Kommt keine E-Mail an? Bitte im Spam-Ordner nachsehen. Die Adresse muss genau di
 ### Gute Bilder
 
 - Fotos vom Handy kannst du direkt hochladen.
+- Handyfotos enthalten oft den **Aufnahmeort**. Auf der Homepage wird er automatisch entfernt. Die Originaldatei bleibt aber in unserem öffentlichen GitHub-Projekt einsehbar. Bei Fotos von privaten Orten deshalb vorher am Handy den Standort aus dem Foto entfernen.
 - Bitte nur Bilder, auf denen die Abgebildeten mit der Veröffentlichung einverstanden sind – bei Kindern die Eltern.
 
 ## Beitrag für später planen
@@ -81,7 +82,7 @@ Die Seite holt sich Spiele, Ergebnisse und Tabelle beim Bauen selbst und zeigt s
 Unter **Termine** pflegst du alles, was ansteht: Vereinstermine (Generalversammlung, Feste), Turniere und Spiele. Jeder Eintrag erscheint
 
 - in der **Terminübersicht** (Verein → Termine), solange er noch nicht vorbei ist,
-- im Kasten **„Was als Nächstes ansteht“** auf der Startseite (die nächsten fünf),
+- in der Karte **„Als Nächstes“** ganz oben auf der Startseite (die nächsten drei, am Handy zwei),
 - auf der Seite der gewählten **Mannschaft / Abteilung** (und auf den Seiten darüber, z. B. Herren und Fußball).
 
 **Neuer Termin:** *Termine* → *Neu*. Titel, Art „Termin“, Mannschaft/Bereich und Datum ausfüllen, Uhrzeit, Ort und Beschreibung sind freiwillig. Speichern – nach dem nächsten Bau (ein paar Minuten) steht er auf der Seite.
@@ -121,9 +122,11 @@ Nach dem nächsten Bau sind alle Spiele aktuell – verlegte Spiele haben das ne
 
 ## Trainingszeiten, Mannschaftsfotos, Ansprechpartner
 
-- **Abteilungen & Teams:** Für jede Mannschaft gibt es einen Eintrag. Dort kannst du Mannschaftsfoto, einen Untertitel (z. B. Liga oder Jahrgänge), Trainingszeiten und eine kurze Beschreibung pflegen. Trainingszeiten und Ansprechpartner stehen auf der Seite rechts neben Spielen und Spielplan; fehlen die Trainingszeiten, erscheint dort ein „Lust mitzumachen?“-Hinweis. Bitte keine neuen Einträge anlegen – neue Mannschaften richtet die technische Betreuung ein.
+- **Abteilungen & Teams:** Für jede Mannschaft gibt es einen Eintrag. Dort kannst du Mannschaftsfoto, einen Untertitel (z. B. Liga oder Jahrgänge), Trainingszeiten und eine kurze Beschreibung pflegen. Das Mannschaftsfoto steht groß im Kopf der Seite (Querformat, mindestens 1600 Pixel breit). Kurze Trainingszeiten (höchstens drei Zeilen) erscheinen zusätzlich direkt unter dem Namen. Trainingszeiten und Ansprechpartner stehen auf der Seite rechts neben Spielen und Spielplan; fehlen die Trainingszeiten, erscheint dort ein „Lust mitzumachen?“-Hinweis. Bitte keine neuen Einträge anlegen – neue Mannschaften richtet die technische Betreuung ein.
 - **Ansprechpartner:** Liste mit Gruppe, Name, Funktion, Telefon und E-Mail. Neue Person: unten auf **Add** klicken. Auf den Team-Seiten erscheinen automatisch die Trainer, deren Funktion den Teamnamen enthält (z. B. „Trainer D-Juniorinnen“). Optional kann pro Person ein **Foto** hinterlegt werden; es erscheint links in der Kachel (quadratische Fotos sehen am besten aus). Ohne Foto stehen dort wie bisher die Initialen.
 - **Sportgelände:** Einleitung, Kennzahlen (z. B. „3 – Fußballplätze“) und die einzelnen Bereiche mit Foto, Beschreibung und Ausstattungsliste. Ein neuer Bereich wird unten mit **Add** angelegt; mit „Als Neu markieren“ bekommt er ein rotes Neu-Abzeichen. Optional bekommt ein Bereich einen **Link-Knopf** (Ziel und Beschriftung), z. B. bei der Turnhalle „Hallenzeiten ansehen“. Ohne Foto zeigt die Seite einen roten Platzhalter „Foto folgt“.
+- **Mitglied werden:** Einleitung, Jahresbeiträge und die Schritte auf der Seite *Verein → Mitglied werden*. Die Anträge dort kommen aus *Downloads* (Kategorie „Mitgliedschaft“): Wird dort ein PDF ausgetauscht, ist es auch hier neu. Ändern sich die Beiträge, bitte Seite **und** Antrag anpassen.
+- **Partner und Facebook:** Partner mit Name, Logo und Website. Sobald mindestens ein Partner eingetragen ist, erscheint auf der Startseite über dem Fußbereich die Leiste „Unsere Partner“. Ist die Adresse der Facebook-Seite eingetragen, steht im Fußbereich ein Link dorthin.
 - **Downloads:** Liste der Dokumente auf der Seite *Verein → Downloads*.
   - *Neues Dokument:* unten auf **Add**, Titel und Kategorie eintragen (Einträge mit gleicher Kategorie stehen zusammen, z. B. „Protokolle“), bei **Datei hochladen** das PDF auswählen – oder statt einer Datei einen **Link** zu einer externen Datei eintragen (muss mit `https://` beginnen, sonst wird der Eintrag nicht angezeigt). Speichern.
   - *Dokument ersetzen* (z. B. neuer Aufnahmeantrag): den Eintrag öffnen, bei **Datei hochladen** die neue Datei wählen, speichern. Der Download-Link zeigt dann automatisch auf die neue Datei. Am besten der neuen Datei einen eigenen Namen geben (z. B. `aufnahmeantrag-2027.pdf`), dann bekommt niemand eine alte Fassung aus dem Browser-Zwischenspeicher.
