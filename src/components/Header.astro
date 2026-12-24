@@ -48,6 +48,8 @@ const isActive = (href: string) => current.startsWith(url(href));
   .has-sub { position: relative; }
   .has-sub > a::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: 0.6; }
   .sub { position: absolute; top: 100%; left: 0; min-width: 220px; padding: 8px !important; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(6px); transition: 0.15s; }
+  /* Menüs am rechten Rand nach links öffnen, sonst ragen sie auf schmalen Fenstern hinaus und die Seite lässt sich seitlich verschieben */
+  .has-sub:nth-last-child(-n + 2) > .sub { left: auto; right: 0; }
   .sub a { border-radius: var(--radius-sm); font-weight: 550; }
   .has-sub:hover > .sub, .has-sub:focus-within > .sub { opacity: 1; visibility: visible; transform: none; }
   .burger { display: none; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; padding: 10px; flex-direction: column; justify-content: center; gap: 5px; }

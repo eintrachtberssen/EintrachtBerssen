@@ -98,6 +98,16 @@ try {
           .map((e) => `${e.tagName.toLowerCase()}.${e.className.split(' ')[0]} ${Math.round(box(e).left)}–${Math.round(box(e).right)} (erlaubt ${Math.round(left)}–${Math.round(right)})`);
       });
       if (out.length) failures.push(`desktop 1920px Beitrag zu breit: ${[...new Set(out)].slice(0, 4).join('; ')}`);
+      // Kleines Notebook/Tablet quer: Das (unsichtbare) Aufklappmenü darf nicht hinausragen
+      await page.setViewportSize({ width: 1024, height: 900 });
+      const menu = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (menu > 0) failures.push(`desktop 1024px: ${menu}px horizontales Scrollen`);
+      await page.setViewportSize({ width: 1920, height: 1000 });
+      // Mannschaftsseite: Das Foto endet mit der Navigationsleiste
+      await page.goto(`http://localhost:${PORT}${base}/sport/fussball/herren/1-herren/`);
+      const foto = await page.evaluate(() => Math.round(document.querySelector('.split__img').getBoundingClientRect().right - document.querySelector('.nav > ul').getBoundingClientRect().right));
+      if (foto > 1) failures.push(`desktop 1920px Mannschaftsfoto: ${foto}px über die Navigation hinaus`);
+      await page.goto(`http://localhost:${PORT}${base}/beitrag/2020-09-17-fussballcamp-auf-unserem-sportgelaende/`);
       await page.setViewportSize({ width: 1280, height: 900 });
     }
     await page.route(/youtube/, (r) => r.abort());
