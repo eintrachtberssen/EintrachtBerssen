@@ -6,12 +6,19 @@
   var b = document.querySelector('.burger');
   var n = document.getElementById('site-nav');
   if (!b || !n) return;
-  b.addEventListener('click', function () {
-    var open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', String(!open));
-    b.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schließen');
-    n.classList.toggle('open', !open);
-    document.body.classList.toggle('nav-open', !open);
+  function isOpen() { return b.getAttribute('aria-expanded') === 'true'; }
+  function setOpen(open) {
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    n.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+  }
+  b.addEventListener('click', function () { setOpen(!isOpen()); });
+  // Escape schließt das Menü und setzt den Fokus zurück auf den Knopf
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    b.focus();
   });
 })();
 

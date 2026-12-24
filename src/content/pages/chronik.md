@@ -7,15 +7,14 @@ title: "Chronik"
 ## Gründungsdaten
 
 Gründungsdatum: 30. Mai 1946  
-Vereinslokal:Oeldig  
-Vereinsfarben:Rot/Weiß  
+Vereinslokal: Oeldig  
+Vereinsfarben: Rot/Weiß  
 Gründungsmitglieder: Hans Esser, Heinrich Triphaus, Dr. Alois gr. Darrelmann, Gerhard Ficker, Heinrich Oeldig, Hermann Meyners, Wilhelm Geers, Johann Wester  
 1\. Vorsitzender:  
 ![](/images/seiten/chronik/hans-esser.jpg)  
 Hans Esser übernahm den Vorsitz. Dieses Amt behielt er bis 1974 inne. 1946 war Hans Esser nicht nur als Funktionär einer der Fußballpioniere im Kreis Meppen, er zählte auch als Schiedsrichter zu den Pionieren im Fußballsport. Als Schiedsrichter war er über 30 Jahre aktiv.
 
-##   
-Gründungsmannschaft
+## Gründungsmannschaft
 
 ![](/images/seiten/chronik/gruendungsmannschaft.jpg)  
 Mannschaft der 1. Stunde: Josef Büter, Hermann Wessels, Heinz Schimanski, Heinz Krone, Heinz Bernutat, Hans Esser,  
@@ -45,8 +44,7 @@ Die gelungene Veranstaltung wurde mit einem Gottesdienst im Festzelt zum Ausklan
 ![](/images/seiten/chronik/jubilaeum-1996-gruendungsmitglieder.jpg)  
 Foto: Ehrung der Gründungsmitglieder
 
-#   
-Bestandsaufnahme zum Milleniumwechsel
+# Bestandsaufnahme zum Millenniumwechsel
 
   
 Der Vorstand des SV Eintracht Berßen besteht im Jahre 1999 aus folgenden Mitgliedern:  

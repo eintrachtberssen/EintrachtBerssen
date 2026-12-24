@@ -92,7 +92,7 @@ const nd = next && parts(next.date);
     {plan.table.length > 0 && (
       <div id="tabelle">
         <h3>Tabelle</h3>
-        <div class="table-scroll">
+        <div class="table-scroll" role="region" aria-label="Tabelle" tabindex="0">
           <table class="msp-table">
             <thead><tr><th>#</th><th>Team</th><th title="Spiele">Sp</th><th title="Siege">S</th><th>Sätze</th><th title="Punkte">Pkt</th></tr></thead>
             <tbody>
@@ -115,7 +115,7 @@ const nd = next && parts(next.date);
 
 <style>
   /* Breiten beziehen sich auf die Hauptspalte der Mannschaftsseite (Container in SectionView) */
-  .msp-top { display: grid; gap: 20px; margin-bottom: clamp(28px, 4vw, 44px); }
+  .msp-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: clamp(28px, 4vw, 44px); }
   @container (min-width: 640px) { .msp-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; } }
   .msp-next { padding: 22px 24px; border-top: 5px solid var(--red); }
   .msp-next p { margin: 2px 0 0; }
@@ -128,7 +128,7 @@ const nd = next && parts(next.date);
   .msp-figs dt { font-size: 0.85rem; color: var(--ink-3); }
   .msp-figs dd { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; line-height: 1.1; }
   .msp-figs small { font-size: 0.9rem; font-weight: 500; color: var(--ink-3); }
-  .msp-cols { display: grid; gap: 40px; }
+  .msp-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   @container (min-width: 900px) { .msp-cols { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
   .msp h3 { font-size: 1.25rem; margin: 0 0 8px; }
   .msp-plan { list-style: none; margin: 0; padding: 0; }

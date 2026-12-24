@@ -1,5 +1,5 @@
 ---
-title: "Einweihung unseres neuen Fußballplatz"
+title: "Einweihung unseres neuen Fußballplatzes"
 year: 2019
 images:
   - "/images/galerien/2019-2019-platzeinweihung/1.jpg"
