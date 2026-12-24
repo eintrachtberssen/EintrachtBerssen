@@ -3,3 +3,6 @@ dist/
 .astro/
 .superpowers/
 .env
+# Vorschaubilder (scripts/thumbs.mjs, entstehen bei jedem Bau neu)
+public/images/thumbs/
+.cache/

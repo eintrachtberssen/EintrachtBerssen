@@ -1,6 +1,6 @@
 ---
 // Liste von Terminen und Spielen (Terminübersicht, Startseite, Mannschaftsseiten).
-import { abteilung, type Event } from '../lib/termine';
+import { abteilung, dayParts, eventLabel, type Event } from '../lib/termine';
 
 interface Props {
   events: Event[];
@@ -12,19 +12,13 @@ interface Props {
   highlightNext?: boolean;
 }
 const { events, today, showBereich = false, highlightNext = false } = Astro.props;
-const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-const parts = (d: string) => {
-  const [y, m, day] = d.split('-').map(Number);
-  return { m, day, wd: WD[new Date(Date.UTC(y, m - 1, day)).getUTCDay()] };
-};
 const next = highlightNext ? events.find((e) => e.date >= today) : undefined;
 const CHIP: Record<string, string> = { Verein: 'v', Fußball: 'fb', Volleyball: 'vb', Tennis: 'tn' };
-const label = (e: Event) => (e.kind === 'spiel' && e.opponent ? `${e.home === false ? 'bei' : 'gegen'} ${e.opponent}` : e.title);
 const sub = (e: Event) => [e.kind === 'spiel' && e.opponent ? e.title : undefined, e.place].filter(Boolean).join(' · ');
 ---
 <ol class="evl">
   {events.map((e) => {
-    const d = parts(e.date);
+    const d = dayParts(e.date);
     const ab = abteilung(e.bereich);
     const past = e.date < today;
     const r = e.result;
@@ -34,11 +28,11 @@ const sub = (e: Event) => [e.kind === 'spiel' && e.opponent ? e.title : undefine
         data-abteilung={ab}
         data-heim={e.kind === 'spiel' && e.home ? '1' : undefined}
       >
-        <div class="evl-date"><strong>{d.day}.{d.m}.</strong><span>{d.wd}</span>{e.time && <span>, {e.time}</span>}</div>
+        <div class="evl-date"><strong>{d.day}.{d.month}.</strong><span>{d.weekday}</span>{e.time && <span>, {e.time}</span>}</div>
         <div class="evl-main">
           {showBereich && <span class:list={['evl-chip', CHIP[ab] && `evl-chip--${CHIP[ab]}`]}>{e.bereich}</span>}
           {e.kind === 'spiel' && e.home !== undefined && <span class:list={['evl-ha', { 'evl-ha--home': e.home }]}>{e.home ? 'Heim' : 'Auswärts'}</span>}
-          <strong class="evl-title">{label(e)}</strong>
+          <strong class="evl-title">{eventLabel(e)}</strong>
           {sub(e) && <span class="evl-sub">{sub(e)}</span>}
           {e.bodyHtml && (
             <details class="evl-more"><summary>Mehr Infos</summary><div class="prose" set:html={e.bodyHtml} /></details>

@@ -1,0 +1,15 @@
+{
+  "intro": "Fußball, Volleyball, Rückensport und Gymnastik. Für Tennis kommt die Mitgliedschaft im Tennisverein dazu.",
+  "beitraege": [
+    { "betrag": "20 €", "gruppe": "Kinder und Schüler bis 14" },
+    { "betrag": "25 €", "gruppe": "Jugendliche 15 bis 18" },
+    { "betrag": "50 €", "gruppe": "Erwachsene ab 19" },
+    { "betrag": "70 €", "gruppe": "Familien", "zusatz": "mit Kindern bis 18", "hervorheben": true },
+    { "betrag": "15 €", "gruppe": "Rentner ab 65" }
+  ],
+  "schritte": [
+    { "titel": "Antrag herunterladen", "text": "PDF öffnen, ausdrucken und ausfüllen." },
+    { "titel": "Unterschreiben", "text": "Bei Kindern und Jugendlichen unterschreiben die Eltern. Das SEPA-Mandat ist auf Seite 2." },
+    { "titel": "Abgeben", "text": "Beim Vorstand abgeben, fertig. Der Beitrag wird jedes Jahr am 15. Juli abgebucht." }
+  ]
+}

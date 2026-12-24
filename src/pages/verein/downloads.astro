@@ -10,13 +10,14 @@ const kind = (h: string) => (h.startsWith('/') ? (/\.([a-z0-9]+)$/i.exec(h)?.[1]
 const cats = [...new Set(list.map((d) => d.category))];
 const href = (h: string) => (h.startsWith('/') ? url(h) : h);
 ---
-<Base title="Downloads">
-  <PageHero title="Downloads" lead="Mitglied werden? Hier findest du alle Anträge und Dokumente." crumbs={[{ label: 'Verein', href: '/verein/' }]} />
+<Base title="Downloads" description="Aufnahmeanträge, Protokolle und Belegungspläne des SV Eintracht Berssen zum Herunterladen.">
+  <PageHero title="Downloads" lead="Anträge, Protokolle und Belegungspläne zum Herunterladen." crumbs={[{ label: 'Verein', href: '/verein/' }]} />
   <section class="section">
     <div class="container cats">
       {cats.map((c) => (
         <div>
           <h2>{c}</h2>
+          {c === 'Mitgliedschaft' && <p class="hint">Beiträge und Ablauf stehen auf der Seite <a href={url('/verein/mitglied-werden/')}>Mitglied werden</a>.</p>}
           <ul class="files">
             {list.filter((d) => d.category === c).map((d) => (
               <li>
@@ -39,4 +40,5 @@ const href = (h: string) => (h.startsWith('/') ? url(h) : h);
   .file:hover { border-color: var(--red); }
   .ico { flex: none; width: 48px; height: 56px; border-radius: 6px; background: var(--red-soft); color: var(--red-dark); font-weight: 800; font-size: 0.75rem; display: grid; place-items: center; }
   small { display: block; color: var(--ink-2); }
+  .hint { margin: -4px 0 14px; color: var(--ink-2); }
 </style>

@@ -5,11 +5,12 @@ import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
 import { url } from '../lib/url';
 import { CSP } from '../lib/csp';
+import { jsonLdHtml } from '../lib/jsonld';
 
-interface Props { title?: string; description?: string; image?: string; scripts?: string[]; /** nicht in Suchmaschinen */ noindex?: boolean }
-const { title, description = `${SITE.legalName} – Fußball, Tennis, Volleyball und Rückensport in Berssen.`, image, scripts = [], noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; scripts?: string[]; /** nicht in Suchmaschinen */ noindex?: boolean; /** Strukturierte Daten für Suchmaschinen (lib/jsonld) */ jsonLd?: Record<string, unknown>; /** Beitrag statt allgemeiner Seite */ article?: boolean }
+const { title, description = `${SITE.legalName} – Fußball, Tennis, Volleyball und Rückensport in Berssen.`, image, scripts = [], noindex = false, jsonLd, article = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} – Rot-Weiß seit 1946`;
-const ogImage = new URL(image ?? url('/images/site/banner.png'), Astro.site).href;
+const ogImage = new URL(image ?? url('/images/site/vorschau.jpg'), Astro.site).href;
 // Eindeutige Adresse dieser Seite (wichtig für Suchmaschinen, v. a. nach dem Domain-Umzug)
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -25,22 +26,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#d7141a" />
     <link rel="icon" href={url('/images/site/wappen.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={url('/images/site/apple-touch-icon.png')} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} – Aktuelles`} href={url('/rss.xml')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:type" content="website" />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="de_DE" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLdHtml(jsonLd)} />}
     <script src={url('/js/site.js')} defer></script>
     {scripts.map((s) => <script src={url(s)} defer></script>)}
   </head>
   <body>
-    <a class="visually-hidden" href="#main">Zum Inhalt springen</a>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <dialog class="lightbox" aria-label="Bildansicht">
       <img class="lightbox__img" alt="" />

@@ -1,5 +1,6 @@
 ---
 title: 2. Herren
+image: /images/teams/2-herren/zweite-herren.jpg
 untertitel: 4. Kreisklasse Emsland-Nord
 fussballde: |-
   <div 

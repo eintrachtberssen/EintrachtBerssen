@@ -6,7 +6,7 @@ import ContactCard from '../../components/ContactCard.astro';
 import { url } from '../../lib/url';
 const board = (await getContacts()).filter((c) => c.data.group === 'Vorstand');
 ---
-<Base title="Vorstand">
+<Base title="Vorstand" description="Der Vorstand des SV Eintracht Berssen: Namen, Aufgaben und Kontaktdaten.">
   <PageHero title="Vorstand" lead="Ehrenamtlich für den Verein im Einsatz." crumbs={[{ label: 'Verein', href: '/verein/' }]} />
   <section class="section">
     <div class="container">

@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const base = (process.env.BASE_PATH ?? '/').replace(/\/+$/, '');
 const PORT = 4329;
-const PAGES = ['/', '/aktuelles/', '/beitrag/2020-09-17-fussballcamp-auf-unserem-sportgelaende/', '/sport/tennis/', '/sport/fussball/juniorinnen/d-juniorinnen/', '/kontakt/', '/sport/fussball/', '/spielplan/', '/verein/fotos/2026-legendenspiel/', '/impressum.html'];
+const PAGES = ['/', '/aktuelles/', '/beitrag/2020-09-17-fussballcamp-auf-unserem-sportgelaende/', '/sport/tennis/', '/sport/fussball/juniorinnen/d-juniorinnen/', '/kontakt/', '/verein/mitglied-werden/', '/sport/fussball/herren/1-herren/', '/sport/fussball/', '/spielplan/', '/verein/fotos/2026-legendenspiel/', '/impressum.html'];
 
 const server = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'pipe', detached: true });
 await new Promise((resolve, reject) => {
@@ -17,15 +17,18 @@ await new Promise((resolve, reject) => {
 
 const failures = [];
 
-// Auswerten nach Abschluss evtl. Weiterleitungen (Meta-Refresh alter Adressen)
+// Auswerten nach Abschluss evtl. Weiterleitungen (Meta-Refresh alter Adressen). Das Warten auf „load“ läuft in der Seite selbst:
+// Sonst wird die Zielseite manchmal gemessen, bevor ihr CSS da ist, und der Test meldet ein Scrollen, das es nicht gibt.
+const loaded = () => document.readyState === 'complete' || new Promise((resolve) => addEventListener('load', () => resolve(true), { once: true }));
 async function evalSettled(page, fn) {
+  const run = () => page.evaluate(`(async () => { await (${loaded})(); return (${fn})(); })()`);
   for (let i = 0; i < 5; i++) {
-    try { return await page.evaluate(fn); } catch (e) {
+    try { return await run(); } catch (e) {
       if (!String(e).includes('Execution context was destroyed')) throw e;
       await page.waitForLoadState('load');
     }
   }
-  return page.evaluate(fn);
+  return run();
 }
 const browser = await chromium.launch();
 try {
@@ -71,7 +74,17 @@ try {
         return !(hit && (hit === a || a.contains(hit)));
       }).map((a) => a.textContent.trim()));
       if (hidden.length) failures.push(`mobil: Menüpunkte verdeckt/abgeschnitten: ${hidden.join(', ')}`);
+      // Escape schließt das Menü und setzt den Fokus zurück auf den Knopf
+      await page.keyboard.press('Escape');
+      if (await page.isVisible('#site-nav')) failures.push('mobil: Escape schließt das Menü nicht');
+      if (!(await page.evaluate(() => document.activeElement?.classList.contains('burger')))) failures.push('mobil: Fokus nach Escape nicht auf dem Menüknopf');
     }
+    // Tastatur: Der erste Tab zeigt den Link „Zum Inhalt springen“
+    await page.goto(`http://localhost:${PORT}${base}/`);
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(300);
+    const skip = await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { cls: document.activeElement.className, top: r.top, w: r.width }; });
+    if (skip.cls !== 'skip-link' || skip.top < 0 || skip.w < 50) failures.push(`${label}: Link „Zum Inhalt springen“ nicht sichtbar`);
     await page.goto(`http://localhost:${PORT}${base}/beitrag/2020-09-17-fussballcamp-auf-unserem-sportgelaende/`);
     if (await page.locator('iframe').count()) failures.push(`${label}: iframe vor Klick`);
     if (label === 'desktop') {

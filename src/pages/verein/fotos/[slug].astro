@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 const { album } = Astro.props as { album: CollectionEntry<'galleries'> };
 const images = albumImages(album.id, album.data.images);
 ---
-<Base title={album.data.title} image={images[0] ? url(images[0]) : undefined} description={album.data.description}>
+<Base title={album.data.title} image={images[0] ? url(images[0]) : undefined} description={album.data.description ?? `Fotoalbum „${album.data.title}“ (${album.data.year}) des SV Eintracht Berssen${images.length ? ` mit ${images.length} Bildern` : ''}.`}>
   <PageHero title={album.data.title} lead={images.length ? `${album.data.year} · ${images.length} Bilder` : `${album.data.year}`} crumbs={[{ label: 'Verein', href: '/verein/' }, { label: 'Fotos', href: '/verein/fotos/' }]} />
   <section class="section">
     <div class="container">

@@ -1,0 +1,41 @@
+---
+// Schnellzugriffe direkt unter dem Kopf der Startseite
+import { url } from '../lib/url';
+const LINKS = [
+  { href: '/verein/termine/', title: 'Spiele & Termine', text: 'Alle Mannschaften', icon: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>' },
+  { href: '/verein/belegungsplan/', title: 'Belegungsplan', text: 'Plätze und Turnhalle', icon: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 9h3v6H3M21 9h-3v6h3"/><circle cx="12" cy="12" r="2.6"/>' },
+  { href: '/verein/mitglied-werden/', title: 'Mitglied werden', text: 'Beiträge und Antrag', icon: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/>' },
+  { href: '/kontakt/', title: 'Ansprechpartner', text: 'Trainer und Vorstand', icon: '<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>' },
+];
+---
+<nav class="quick" aria-label="Schnellzugriff">
+  <div class="container">
+    <ul>
+      {LINKS.map((l) => (
+        <li><a href={url(l.href)}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={l.icon} /><span>{l.title}<small>{l.text}</small></span></a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+<style>
+  .quick { position: relative; z-index: 2; margin-top: -38px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgb(16 24 40 / 16%); overflow: hidden; }
+  li + li { border-left: 1px solid var(--line); }
+  a { display: flex; gap: 14px; align-items: center; height: 100%; padding: 18px 20px; color: var(--ink); text-decoration: none; font-weight: 700; line-height: 1.2; }
+  a:hover { background: var(--red-soft); color: var(--red-dark); }
+  a:focus-visible { outline-offset: -3px; }
+  svg { flex: none; width: 26px; height: 26px; stroke: var(--red); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  small { display: block; margin-top: 2px; font-weight: 500; color: var(--ink-3); font-size: 0.82rem; }
+  @media (max-width: 900px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li + li:nth-child(odd) { border-left: 0; }
+    li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    a { padding: 14px 10px; gap: 8px; font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    svg { width: 22px; height: 22px; }
+    small { display: none; }
+  }
+  /* sehr schmale Handys: Platz für den Text statt für die Symbole */
+  @media (max-width: 350px) { svg { display: none; } }
+</style>

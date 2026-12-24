@@ -51,3 +51,26 @@ export const downloadsSchema = z
       .filter((d) => d.title && d.href && (d.href.startsWith('/') || /^https?:/i.test(d.href)))
       .map((d) => ({ category: d.category ?? 'Weitere Dokumente', title: d.title!, href: d.href!, note: d.note })),
   );
+
+/** Seite „Mitglied werden“ (src/data/mitglied.json), tolerant gegenüber leeren Feldern aus der Eingabemaske. */
+export const mitgliedSchema = z.object({
+  intro: str,
+  beitraege: list(z.object({
+    betrag: z.coerce.string().nullish().transform((v) => v?.trim() || undefined),
+    gruppe: str,
+    zusatz: str,
+    hervorheben: z.boolean().nullish().transform((v) => v ?? false),
+  })).transform((l) => l.filter((b): b is typeof b & { betrag: string; gruppe: string } => Boolean(b.betrag && b.gruppe))),
+  schritte: list(z.object({ titel: str, text: str }))
+    .transform((l) => l.filter((s): s is typeof s & { titel: string } => Boolean(s.titel))),
+});
+
+/** Nur echte Webadressen (http/https) – javascript: & Co. und Seitenpfade werden verworfen. */
+const webLink = str.transform((v) => { const h = safeHref(v); return h && /^https?:\/\//i.test(h) ? h : undefined; });
+
+/** Partner-Leiste und Facebook-Link (src/data/partner.json); Einträge ohne Namen werden ausgelassen. */
+export const partnerSchema = z.object({
+  facebook: webLink,
+  partner: list(z.object({ name: str, logo: str, link: webLink }))
+    .transform((l) => l.filter((p): p is typeof p & { name: string } => Boolean(p.name))),
+});

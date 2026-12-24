@@ -31,6 +31,8 @@ for (const file of html) {
   if (/<iframe/i.test(s)) errors.push(`${rel}: iframe im ausgelieferten HTML`);
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) errors.push(`${rel}: Google Fonts`);
   const refs = [...s.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  // Vorschaubilder: „adresse 480w, adresse 960w“
+  for (const m of s.matchAll(/\ssrcset="([^"]+)"/g)) refs.push(...m[1].split(',').map((c) => c.trim().split(/\s+/)[0]));
   const refresh = /http-equiv="refresh" content="0;url=([^"]+)"/.exec(s);
   if (refresh) refs.push(refresh[1]);
   for (const r of refs) {

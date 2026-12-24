@@ -102,6 +102,16 @@ export function fromMeinspielplan(plan: MspPlan, team: string): Event[] {
   });
 }
 
+const WOCHENTAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+/** „2027-01-15“ → Tag, Monat und kurzer Wochentag für die Anzeige. */
+export function dayParts(date: string): { day: number; month: number; weekday: string } {
+  const [y, month, day] = date.split('-').map(Number);
+  return { day, month, weekday: WOCHENTAGE[new Date(Date.UTC(y, month - 1, day)).getUTCDay()] };
+}
+
+/** Hauptzeile eines Eintrags: bei Spielen „gegen …“/„bei …“, sonst der Titel. */
+export const eventLabel = (e: Event): string => (e.kind === 'spiel' && e.opponent ? `${e.home === false ? 'bei' : 'gegen'} ${e.opponent}` : e.title);
+
 const sortKey = (e: Event) => `${e.date} ${e.time ?? ''}`;
 const dupKey = (e: Event) => `${e.bereich}|${e.date}|${(e.opponent ?? '').trim().toLowerCase()}`;
 

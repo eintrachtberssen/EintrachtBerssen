@@ -265,6 +265,74 @@ content:
             label: Link-Knopf – Beschriftung (z. B. Hallenzeiten ansehen)
             type: string
 
+  # Seite /verein/mitglied-werden/. Die Anträge (PDF) kommen aus „Downloads“, Kategorie „Mitgliedschaft“.
+  - name: mitglied
+    label: Mitglied werden
+    type: file
+    path: src/data/mitglied.json
+    format: json
+    fields:
+      - name: intro
+        label: Einleitung
+        type: text
+      - name: beitraege
+        label: Jahresbeiträge
+        type: object
+        list: true
+        fields:
+          - name: betrag
+            label: Betrag (z. B. 50 €)
+            type: string
+            required: true
+          - name: gruppe
+            label: Für wen (z. B. Erwachsene ab 19)
+            type: string
+            required: true
+          - name: zusatz
+            label: Zusatz (optional, z. B. mit Kindern bis 18)
+            type: string
+          - name: hervorheben
+            label: Rot hervorheben
+            type: boolean
+      - name: schritte
+        label: So geht’s (Schritte – unter dem ersten stehen die Anträge zum Herunterladen)
+        type: object
+        list: true
+        fields:
+          - name: titel
+            label: Überschrift
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+
+  # Partner-Leiste auf der Startseite und Facebook-Link im Fußbereich. Leer = wird nicht angezeigt.
+  - name: partner
+    label: Partner und Facebook
+    type: file
+    path: src/data/partner.json
+    format: json
+    fields:
+      - name: facebook
+        label: Adresse der Facebook-Seite (https://www.facebook.com/…, erscheint als Link im Fußbereich)
+        type: string
+      - name: partner
+        label: Partner (Leiste mit Logos auf der Startseite)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: logo
+            label: Logo (am besten PNG mit weißem oder durchsichtigem Hintergrund)
+            type: image
+          - name: link
+            label: Website (optional, https://…)
+            type: string
+
   - name: downloads
     label: Downloads
     type: file

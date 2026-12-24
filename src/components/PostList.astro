@@ -1,9 +1,12 @@
 ---
 import PostCard from './PostCard.astro';
 import type { PostLike } from '../lib/posts';
-interface Props { posts: (PostLike & { body?: string })[]; featureFirst?: boolean }
-const { posts, featureFirst = false } = Astro.props;
+interface Props { posts: (PostLike & { body?: string })[]; featureFirst?: boolean; /** am Handy kompakte Zeilen statt großer Kacheln (außer dem ersten, hervorgehobenen Beitrag) */ compact?: boolean }
+const { posts, featureFirst = false, compact = false } = Astro.props;
 ---
-<div class="grid grid--cards">
-  {posts.map((p, i) => <PostCard post={p} featured={featureFirst && i === 0} />)}
+<div class:list={['grid', 'grid--cards', { 'post-list--compact': compact }]}>
+  {posts.map((p, i) => <PostCard post={p} featured={featureFirst && i === 0} compact={compact && !(featureFirst && i === 0)} />)}
 </div>
+<style>
+  @media (max-width: 640px) { .post-list--compact { gap: 12px; } }
+</style>

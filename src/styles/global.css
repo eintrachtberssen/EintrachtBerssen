@@ -6,7 +6,7 @@
   --red-soft: #fdecec;
   --ink: #16181d;
   --ink-2: #4a4f5a;
-  --ink-3: #7b8190;
+  --ink-3: #636977; /* mindestens 4,5:1 auf Weiß, --bg-2 und --red-soft */
   --line: #e7e8ec;
   --bg: #ffffff;
   --bg-2: #f6f6f8;
@@ -115,7 +115,18 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Erscheint, sobald man mit der Tab-Taste darauf kommt */
+.skip-link { position: absolute; left: 12px; top: 0; z-index: 100; padding: 12px 20px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: var(--ink); color: #fff; font-weight: 650; transform: translateY(-110%); }
+.skip-link:focus { transform: none; color: #fff; }
+main:focus { outline: none; }
+
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--red) 60%, transparent); outline-offset: 2px; }
+
+/* „Bewegung reduzieren“ in den Einstellungen des Geräts: keine Animationen, kein sanftes Scrollen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
 
 /* Zwei-Klick-Inhalte */
 .consent { position: relative; margin: 1.5em 0; border-radius: var(--radius); overflow: hidden; background: repeating-linear-gradient(135deg, #f3f3f6 0 12px, #ececf1 12px 24px); border: 1px solid var(--line); min-height: 240px; display: grid; place-items: center; }

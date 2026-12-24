@@ -3,13 +3,14 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/thumbs.mjs && astro dev",
+    "build": "node scripts/thumbs.mjs && astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "check": "astro build && node scripts/belegung-pdf.mjs && node scripts/check-site.mjs",
+    "check": "npm run build && node scripts/belegung-pdf.mjs && node scripts/check-site.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "pdf": "astro build && node scripts/belegung-pdf.mjs"
+    "pdf": "npm run build && node scripts/belegung-pdf.mjs",
+    "thumbs": "node scripts/thumbs.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

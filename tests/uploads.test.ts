@@ -17,6 +17,19 @@ describe('optimizeImages', () => {
     expect((await sharp(join(dir, 'sub', 'Handy Foto.JPG')).metadata()).width).toBe(1600);
     expect(statSync(join(dir, 'klein.png')).mtimeMs).toBe(before);
   });
+  it('removes metadata such as the GPS position from small photos and keeps the picture upright', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'uploads-'));
+    const file = join(dir, 'handy.jpg');
+    await sharp({ create: { width: 900, height: 600, channels: 3, background: '#00c' } })
+      .withExif({ IFD0: { Make: 'Handy' }, IFD3: { GPSLatitude: '52/1 48/1 0/1', GPSLatitudeRef: 'N' } })
+      .withMetadata({ orientation: 6 }).jpeg().toFile(file);
+    expect((await sharp(file).metadata()).exif).toBeDefined();
+    expect(await optimizeImages(dir)).toBe(1);
+    const after = await sharp(file).metadata();
+    expect(after.exif).toBeUndefined();
+    expect([after.width, after.height, after.orientation]).toEqual([600, 900, undefined]);
+    expect(await optimizeImages(dir)).toBe(0); // zweiter Lauf ändert nichts mehr
+  });
   it('does nothing for a missing folder', async () => {
     expect(await optimizeImages('/gibt/es/nicht')).toBe(0);
   });

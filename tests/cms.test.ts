@@ -18,6 +18,14 @@ describe('Pages CMS (.pages.yml)', () => {
     expect(values('termine', 'bereich')).toEqual([...BEREICHE]);
     expect(values('dfbnet', 'bereich')).toEqual([...BEREICHE]);
   });
+  it('Felder von „Mitglied werden“ und „Partner und Facebook“ passen zu den Datendateien', () => {
+    for (const name of ['mitglied', 'partner']) {
+      const block = yml.split(`\n  - name: ${name}\n`)[1].split(/\n  - name: |\n  # /)[0];
+      const data = JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
+      expect(block).toContain(`path: src/data/${name}.json`);
+      for (const k of Object.keys(data)) expect(block).toContain(`      - name: ${k}\n`);
+    }
+  });
   it('vorausgefüllte DFBnet-Zuordnung nutzt nur gültige Bereiche', () => {
     const d = JSON.parse(readFileSync(new URL('../src/data/dfbnet.json', import.meta.url), 'utf8'));
     for (const m of d.mannschaften) expect(BEREICHE).toContain(m.bereich);

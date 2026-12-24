@@ -4,14 +4,20 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/content';
 import { url } from '../lib/url';
 import { SITE } from '../data/site';
-import EventList from '../components/EventList.astro';
+import { thumb } from '../lib/thumbs';
+import { clubJsonLd } from '../lib/jsonld';
+import { partnerSchema } from '../lib/schemas';
+import partnerRaw from '../data/partner.json';
+import NextEvents from '../components/NextEvents.astro';
+import QuickLinks from '../components/QuickLinks.astro';
+import Partner from '../components/Partner.astro';
 import { getEvents } from '../lib/content';
 import { berlinToday, upcoming } from '../lib/termine';
 
 const posts = await getPosts();
 const latest = posts.slice(0, 7);
-const today = berlinToday();
-const nextEvents = upcoming(await getEvents(), today).slice(0, 5);
+const nextEvents = upcoming(await getEvents(), berlinToday()).slice(0, 3);
+const { facebook } = partnerSchema.parse(partnerRaw);
 
 const SPORTS = [
   { title: 'Fußball', href: '/sport/fussball/', img: '/images/site/fussball.jpg', text: 'Herren, Damen, Junioren & Juniorinnen' },
@@ -20,21 +26,29 @@ const SPORTS = [
   { title: 'Rückensport', href: '/sport/rueckensport/', img: '/images/site/frauensportgruppe.jpg', text: 'Kräftigung, Gleichgewicht, Wohlbefinden' },
 ];
 ---
-<Base>
-  <section class="hero" style={`--hero-img: url('${url('/images/site/hero-tribuene.jpg')}')`}>
-    <div class="container hero__inner">
-      <img class="hero__crest" src={url('/images/site/wappen.png')} alt="" width="100" height="114" />
-      <div>
-        <span class="hero__eyebrow">Rot-Weiß seit 1946</span>
-        <h1>SV Eintracht <span>Berssen</span></h1>
-        <p>Fußball, Tennis, Volleyball und Rückensport – Sport und Gemeinschaft in Klein und Groß Berssen.</p>
-        <div class="hero__cta">
-          <a class="btn btn--light" href={url('/aktuelles/')}>Aktuelles</a>
-          <a class="btn hero__ghost" href={url('/verein/downloads/')}>Mitglied werden</a>
+<Base jsonLd={clubJsonLd((p) => new URL(url(p), Astro.site).href, facebook ? [facebook] : [])}>
+  <section class="hero">
+    <picture>
+      <source media="(max-width: 640px)" srcset={url('/images/site/hero-sportgelaende-960.webp')} />
+      <img class="hero__bg" src={url('/images/site/hero-sportgelaende.webp')} alt="" width="1920" height="1280" fetchpriority="high" />
+    </picture>
+    <div class:list={['container', 'hero__inner', { 'hero__inner--next': nextEvents.length > 0 }]}>
+      <div class="hero__text">
+        <img class="hero__crest" src={url('/images/site/wappen.png')} alt="" width="100" height="114" />
+        <div>
+          <span class="hero__eyebrow">Rot-Weiß seit 1946</span>
+          <h1>SV Eintracht <span>Berssen</span></h1>
+          <p>Fußball, Tennis, Volleyball und Rückensport – Sport und Gemeinschaft in Klein und Groß Berssen.</p>
+          <div class="hero__cta">
+            <a class="btn btn--light" href={url('/verein/mitglied-werden/')}>Mitglied werden</a>
+            <a class="btn hero__ghost" href={url('/aktuelles/')}>Aktuelles</a>
+          </div>
         </div>
       </div>
+      {nextEvents.length > 0 && <NextEvents events={nextEvents} />}
     </div>
   </section>
+  <QuickLinks />
 
   <section class="section">
     <div class="container">
@@ -42,23 +56,11 @@ const SPORTS = [
         <div><span class="eyebrow">Neuigkeiten</span><h2>Aktuelles aus dem Verein</h2></div>
         <a class="link-arrow" href={url('/aktuelles/')}>Alle {posts.length} Beiträge</a>
       </div>
-      <PostList posts={latest} featureFirst />
+      <PostList posts={latest} featureFirst compact />
     </div>
   </section>
 
-  {nextEvents.length > 0 && (
-    <section class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <div><span class="eyebrow">Termine</span><h2>Was als Nächstes ansteht</h2></div>
-          <a class="link-arrow" href={url('/verein/termine/')}>Alle Termine</a>
-        </div>
-        <div class="next-events"><EventList events={nextEvents} today={today} showBereich highlightNext /></div>
-      </div>
-    </section>
-  )}
-
-  <section class:list={['section', { 'section--alt': nextEvents.length === 0 }]}>
+  <section class="section section--alt">
     <div class="container">
       <div class="section-head">
         <div><span class="eyebrow">Abteilungen</span><h2>Finde deinen Sport</h2></div>
@@ -67,7 +69,7 @@ const SPORTS = [
       <div class="sports">
         {SPORTS.map((s) => (
           <a class="sport" href={url(s.href)}>
-            <img src={url(s.img)} alt="" loading="lazy" />
+            <img {...thumb(s.img, '(min-width: 640px) 520px, 100vw')} alt="" loading="lazy" decoding="async" />
             <span class="sport__txt"><strong>{s.title}</strong><small>{s.text}</small></span>
           </a>
         ))}
@@ -75,7 +77,7 @@ const SPORTS = [
     </div>
   </section>
 
-  <section class:list={['section', { 'section--alt': nextEvents.length > 0 }]}>
+  <section class="section">
     <div class="container info">
       <a class="info__card info__card--red" href={url('/verein/termine/')}>
         <span class="eyebrow">Termine</span>
@@ -83,11 +85,11 @@ const SPORTS = [
         <p>Alle Spiele und Vereinstermine auf einen Blick.</p>
         <span class="link-arrow">Zu den Terminen</span>
       </a>
-      <a class="info__card" href={url('/verein/downloads/')}>
+      <a class="info__card" href={url('/verein/mitglied-werden/')}>
         <span class="eyebrow">Mitmachen</span>
         <h3>Mitglied werden</h3>
-        <p>Aufnahmeantrag herunterladen, ausfüllen und beim Vorstand abgeben.</p>
-        <span class="link-arrow">Zu den Anträgen</span>
+        <p>Beiträge, Aufnahmeantrag und wie es weitergeht.</p>
+        <span class="link-arrow">So geht’s</span>
       </a>
       <a class="info__card info__card--img" href={url('/kontakt/')} style={`--img: url('${url('/images/site/schiedsrichter.jpg')}')`}>
         <span class="eyebrow">Gesucht</span>
@@ -103,12 +105,15 @@ const SPORTS = [
       </a>
     </div>
   </section>
+  <Partner />
 </Base>
 
 <style>
-  .next-events { max-width: 900px; }
-  .hero { position: relative; color: #fff; background-image: linear-gradient(105deg, rgb(140 10 14 / 94%) 0%, rgb(215 20 26 / 82%) 50%, rgb(215 20 26 / 35%) 100%), var(--hero-img); background-size: cover; background-position: center; padding: clamp(64px, 12vw, 150px) 0 clamp(56px, 10vw, 120px); overflow: hidden; }
-  .hero__inner { display: flex; gap: 32px; align-items: center; }
+  .hero { position: relative; isolation: isolate; color: #fff; background: #7a080c; padding: clamp(64px, 8vw, 104px) 0 clamp(90px, 10vw, 132px); overflow: hidden; }
+  .hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(122 8 12 / 95%) 0%, rgb(165 15 20 / 86%) 34%, rgb(120 10 14 / 34%) 66%, rgb(20 10 10 / 28%) 100%); }
+  .hero__inner--next { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: center; }
+  .hero__text { display: flex; gap: 28px; align-items: center; }
   .hero__crest { width: clamp(72px, 12vw, 130px); height: auto; filter: drop-shadow(0 8px 24px rgb(0 0 0 / 30%)); flex: none; }
   .hero__eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: rgb(255 255 255 / 16%); padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
   .hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin: 0 0 12px; letter-spacing: -0.035em; line-height: 1; }
@@ -117,7 +122,19 @@ const SPORTS = [
   .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
   .hero__ghost { background: transparent; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 70%); }
   .hero__ghost:hover { background: rgb(255 255 255 / 14%); }
-  @media (max-width: 640px) { .hero__inner { flex-direction: column; align-items: flex-start; gap: 20px; } }
+  @media (max-width: 1060px) {
+    .hero__inner--next { grid-template-columns: 1fr; gap: 32px; }
+    .hero__inner--next > :global(.next) { max-width: 560px; }
+  }
+  /* Handy: Termine und Schnellzugriffe sollen ohne langes Scrollen sichtbar sein */
+  @media (max-width: 640px) {
+    .hero { padding: 28px 0 60px; }
+    .hero::before { background: linear-gradient(180deg, rgb(122 8 12 / 93%) 0%, rgb(165 15 20 / 80%) 60%, rgb(120 10 14 / 62%) 100%); }
+    .hero__inner--next { gap: 22px; }
+    .hero__crest, .hero__eyebrow { display: none; }
+    .hero h1 { font-size: 2.3rem; }
+    .hero p { font-size: 1rem; margin-bottom: 18px; }
+  }
 
   .sports { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .sport { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; box-shadow: var(--shadow); }

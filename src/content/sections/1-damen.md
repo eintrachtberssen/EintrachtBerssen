@@ -1,5 +1,6 @@
 ---
 title: 1. Damen
+image: /images/teams/1-damen/erste-damen.jpg
 untertitel: Kreisliga Emsland
 fussballde: |-
   <div 

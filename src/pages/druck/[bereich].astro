@@ -44,6 +44,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
   <meta http-equiv="Content-Security-Policy" content={CSP} />
   <meta name="robots" content="noindex" />
   <title>{title}</title>
+  <link rel="icon" href={url('/images/site/wappen.png')} type="image/png" />
   <style>
     @page { size: A4 landscape; margin: 0; }
     * { box-sizing: border-box; }
@@ -63,7 +64,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
     .subhead { display: flex; font-size: 7pt; font-weight: 700; color: #4a4f5a; }
     .subhead span { flex: 1; text-align: center; border-top: 0.2mm solid #e2e3e8; padding-top: 0.6mm; }
     .axis, .col { position: relative; }
-    .axis span { position: absolute; right: 1.5mm; transform: translateY(-50%); font-size: 7.5pt; font-weight: 700; color: #7b8190; font-variant-numeric: tabular-nums; }
+    .axis span { position: absolute; right: 1.5mm; transform: translateY(-50%); font-size: 7.5pt; font-weight: 700; color: #636977; font-variant-numeric: tabular-nums; }
     .col { display: flex; gap: 0.8mm; background: repeating-linear-gradient(to bottom, #e7e8ec 0 0.2mm, transparent 0.2mm calc(100% / var(--hours))); border-left: 0.2mm solid #e7e8ec; border-right: 0.2mm solid #e7e8ec; border-bottom: 0.2mm solid #e7e8ec; }
     .place { position: relative; flex: 1; }
     .place + .place { border-left: 0.2mm dashed #d0d2d8; }
@@ -76,7 +77,7 @@ const site = new URL(url('/verein/belegungsplan/'), Astro.site).href.replace(/^h
     .jugend, .hueven { border-left-color: #3f9a3a; background: #e4f2e2; }
     .senioren, .stavern { border-left-color: #2f6fd6; background: #e2ecfb; }
     .berssen { border-left-color: #d7141a; background: #fbe3e3; }
-    .blocked { border-left-color: #b8bcc6; background: repeating-linear-gradient(135deg, #f1f2f4 0 1.5mm, #e8e9ec 1.5mm 3mm); color: #7b8190; }
+    .blocked { border-left-color: #b8bcc6; background: repeating-linear-gradient(135deg, #f1f2f4 0 1.5mm, #e8e9ec 1.5mm 3mm); color: #636977; }
 
     footer { display: flex; gap: 6mm; align-items: flex-start; font-size: 7.6pt; color: #4a4f5a; border-top: 0.2mm solid #e7e8ec; padding-top: 2.5mm; }
     .legend { display: flex; gap: 4mm; flex-wrap: wrap; flex: none; }

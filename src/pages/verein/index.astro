@@ -6,6 +6,7 @@ import { url } from '../../lib/url';
 const items = NAV.find((n) => n.label === 'Verein')!.children!;
 const DESC: Record<string, string> = {
   Termine: 'Spiele, Turniere und Vereinstermine.',
+  'Mitglied werden': 'Beiträge, Antrag und wie es geht.',
   Vorstand: 'Wer den Verein führt und für was zuständig ist.',
   Chronik: 'Von der Gründung 1946 bis heute.',
   Fotos: 'Bilder von Festen, Turnieren und Spielen.',
@@ -14,7 +15,7 @@ const DESC: Record<string, string> = {
   Downloads: 'Aufnahmeanträge und Protokolle.',
 };
 ---
-<Base title="Verein">
+<Base title="Verein" description="Alles über den SV Eintracht Berssen 1946: Termine, Vorstand, Chronik, Fotos, Sportgelände und Mitgliedschaft.">
   <PageHero title="Verein" lead={`${SITE.legalName} – gegründet am ${SITE.founded}, Farben Rot und Weiß.`} />
   <section class="section">
     <div class="container grid grid--tiles">

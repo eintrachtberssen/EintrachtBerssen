@@ -9,7 +9,7 @@ const color = (e: Entry) => (mode !== 'halle' ? teamKind(e.team) : /^(belegt|sch
 ---
 <div class="week">
   {groups.map((g) => (
-    <section class="day" data-day={g.day} aria-label={g.day}>
+    <div class="day" data-day={g.day}>
       <header><h3>{g.day}</h3><span class="today-badge">Heute</span></header>
       {g.entries.length ? (
         <ul>
@@ -26,7 +26,7 @@ const color = (e: Entry) => (mode !== 'halle' ? teamKind(e.team) : /^(belegt|sch
           ))}
         </ul>
       ) : <p class="empty">Keine festen Zeiten</p>}
-    </section>
+    </div>
   ))}
 </div>
 
