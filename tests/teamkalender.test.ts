@@ -103,8 +103,12 @@ describe('Kalenderdatei lesen', () => {
     expect(read(e(['SUMMARY:A', 'CLASS:PRIVATE']), e(['SUMMARY:Beschäftigt', 'CLASS:CONFIDENTIAL']), e(['SUMMARY:C', 'STATUS:CANCELLED']), e([]), e(['SUMMARY:  '])).events).toEqual([]);
   });
   it('ein kaputter Eintrag kostet nicht den ganzen Kalender', () => {
+    // Warnung abfangen, sonst erscheint sie bei jedem Lauf in GitHub Actions, als käme sie aus dem echten Kalender
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { events } = read(['UID:x', 'DTSTART:kaputt', 'SUMMARY:Kaputt'], ['UID:z', 'SUMMARY:Ohne Datum'], ['UID:y', at('20270303T190000'), 'SUMMARY:Feier']);
     expect(events.map((e) => e.title)).toEqual(['Feier']);
+    expect(warn.mock.calls.flat().join()).toContain('2 Einträge waren nicht lesbar');
+    warn.mockRestore();
   });
 });
 
@@ -120,7 +124,7 @@ describe('Kennungen', () => {
 
 describe('Kalender laden', () => {
   const URL_ = 'https://cloud.example.org/remote.php/dav/public-calendars/GEHEIM?export';
-  const good = ics(['UID:a', at('20260325T193000'), 'SUMMARY:SV Lahn (H)'], ['UID:b', at('20270303T190000'), 'SUMMARY:Training']);
+  const good = ics(['UID:a', at('20260325T193000'), 'SUMMARY:SV Lahn (H)'], ['UID:b', at('20270303T190000'), 'SUMMARY:Training'], ['UID:c', at('20260704T190000'), 'SUMMARY:Grillabend'], ['UID:d', at('20260705T190000'), 'SUMMARY:Geheim', 'CLASS:PRIVATE']);
   const run = async (answers: (() => Response | Promise<Response>)[], url: string | undefined = URL_) => {
     const log: string[] = [];
     const spies = (['log', 'info', 'warn', 'error'] as const).map((k) => vi.spyOn(console, k).mockImplementation((...a) => void log.push(a.join(' '))));
@@ -131,11 +135,12 @@ describe('Kalender laden', () => {
   };
   it('meldet nur Anzahlen', async () => {
     const { res, log } = await run([() => new Response(good)]);
-    expect(res.events).toHaveLength(1);
+    expect(res.events).toHaveLength(2);
     expect(res.trainings).toHaveLength(1);
-    expect(log).toContain('2026: 1');
+    expect(log).toContain('2026: 2 (davon 1 Spiele)');
+    expect(log).toContain('ausgelassen (privat, vertraulich, abgesagt, ohne Titel): 1');
     expect(log).toContain('Training: 1');
-    expect(log).not.toMatch(/GEHEIM|example\.org|Lahn/);
+    expect(log).not.toMatch(/GEHEIM|example\.org|Lahn|Grillabend|Geheim/);
   });
   it('versucht es dreimal und verrät die Adresse nicht', async () => {
     const netz = () => Promise.reject(Object.assign(new TypeError('fetch failed https://cloud.example.org'), { cause: { code: 'ENOTFOUND', hostname: 'cloud.example.org' } }));
@@ -146,7 +151,7 @@ describe('Kalender laden', () => {
     expect(log).not.toMatch(/GEHEIM|example\.org/);
   });
   it('zweiter Versuch klappt', async () => {
-    expect((await run([() => new Response('', { status: 502 }), () => new Response(good)])).res.events).toHaveLength(1);
+    expect((await run([() => new Response('', { status: 502 }), () => new Response(good)])).res.events).toHaveLength(2);
   });
   it('Anmeldeseite statt Kalender gilt als Fehler', async () => {
     const html = () => new Response('<!doctype html><title>Anmelden</title>');

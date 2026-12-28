@@ -4,9 +4,11 @@
 import { createHash } from 'node:crypto';
 import ICAL from 'ical.js';
 import type { Bereich } from '../data/tags';
-import type { Event } from './termine';
+import { yearOf, type Event } from './termine';
 
 export type Kalender = { events: Event[]; trainings: Event[] };
+/** skipped: Einträge, die bewusst nicht erscheinen (privat, vertraulich, abgesagt, ohne Titel) */
+type Gelesen = Kalender & { skipped: number };
 
 /**
  * https-Adresse der Kalenderdatei. Der öffentliche Link von Nextcloud (…/apps/calendar/p/<Kennung>) zeigt eine
@@ -66,14 +68,17 @@ const MONTHS_AHEAD = 12;
 const MAX_OCCURRENCES = 3000;
 
 /** Kalenderdatei auswerten. Kaputte Einträge werden einzeln ausgelassen. */
-export function parseKalender(ics: string, bereich: Bereich, now: Date = new Date()): Kalender {
-  const out: Kalender = { events: [], trainings: [] };
+export function parseKalender(ics: string, bereich: Bereich, now: Date = new Date()): Gelesen {
+  const out: Gelesen = { events: [], trainings: [], skipped: 0 };
   const limit = new Date(now);
   limit.setUTCMonth(limit.getUTCMonth() + MONTHS_AHEAD);
 
   const add = (item: ICAL.Event, start: ICAL.Time, end: ICAL.Time | null, key: string) => {
     const prop = (n: string) => String(item.component.getFirstPropertyValue(n) ?? '').trim();
-    if (/^(PRIVATE|CONFIDENTIAL)$/i.test(prop('class')) || /^CANCELLED$/i.test(prop('status')) || !prop('summary')) return;
+    if (/^(PRIVATE|CONFIDENTIAL)$/i.test(prop('class')) || /^CANCELLED$/i.test(prop('status')) || !prop('summary')) {
+      out.skipped++;
+      return;
+    }
     const { training, ...eintrag } = parseEintrag(prop('summary'), prop('description'));
     const from = local(start);
     const to = end && end.compare(start) > 0 ? local(end) : undefined;
@@ -155,12 +160,13 @@ export async function loadKalender(
       if (!res.ok) throw new KalenderError(`HTTP ${res.status}`);
       const text = await res.text();
       if (!/^\uFEFF?\s*BEGIN:VCALENDAR/i.test(text)) throw new KalenderError('keine Kalenderdatei erhalten – stimmt der Abonnement-Link?');
-      const kalender = parseKalender(text.replace(/^\uFEFF?\s*/, ''), bereich, now);
-      const years = new Map<string, number>();
-      for (const e of kalender.events) years.set(e.date.slice(0, 4), (years.get(e.date.slice(0, 4)) ?? 0) + 1);
-      const perYear = [...years].sort().map(([y, n]) => `${y}: ${n}`).join(', ');
-      console.log(`[kalender] ${bereich} gelesen – Spiele und Termine ${perYear || 'keine'}; Training: ${kalender.trainings.length}`);
-      return kalender;
+      const { events, trainings, skipped } = parseKalender(text.replace(/^\uFEFF?\s*/, ''), bereich, now);
+      const perYear = [...new Set(events.map((e) => yearOf(e.date)))].sort().map((y) => {
+        const items = events.filter((e) => yearOf(e.date) === y);
+        return `${y}: ${items.length} (davon ${items.filter((e) => e.kind === 'spiel').length} Spiele)`;
+      });
+      console.log(`[kalender] ${bereich} gelesen – Spiele und Termine ${perYear.join(', ') || 'keine'}; Training: ${trainings.length}; ausgelassen (privat, vertraulich, abgesagt, ohne Titel): ${skipped}`);
+      return { events, trainings };
     } catch (e) {
       error = e;
     }
