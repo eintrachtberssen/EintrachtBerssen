@@ -4,9 +4,11 @@
 import { createHash } from 'node:crypto';
 import ICAL from 'ical.js';
 import type { Bereich } from '../data/tags';
-import type { Event } from './termine';
+import { yearOf, type Event } from './termine';
 
 export type Kalender = { events: Event[]; trainings: Event[] };
+/** skipped: Einträge, die bewusst nicht erscheinen (privat, vertraulich, abgesagt, ohne Titel) */
+type Gelesen = Kalender & { skipped: number };
 
 /**
  * https-Adresse der Kalenderdatei. Der öffentliche Link von Nextcloud (…/apps/calendar/p/<Kennung>) zeigt eine
@@ -23,8 +25,14 @@ export function normalizeKalenderUrl(input: string | null | undefined): string |
 
 export type Eintrag = Pick<Event, 'kind' | 'title' | 'opponent' | 'home' | 'result'> & { training: boolean };
 
-/** Titel und Notiz deuten: „SV Lahn (H)“, „Testspiel bei SV Lahn“, Notiz „Ergebnis: 3:1“ (eigene Tore zuerst). */
-export function parseEintrag(rawTitle: string, notes: string): Eintrag {
+/** Heimspiel, wenn der Ort in Berßen liegt (auch „Berssen“ oder „Klein Berßen“). */
+const HOME = /ber(?:ss|ß)en/i;
+
+/**
+ * Titel, Notiz und Ort deuten: „Spiel gg. SV Lahn“, „SV Lahn (H)“, „Testspiel bei SV Lahn“, Notiz „Ergebnis: 3:1“
+ * (eigene Tore zuerst). Heim/Auswärts: erst Angabe im Titel, sonst der Ort.
+ */
+export function parseEintrag(rawTitle: string, notes: string, place = ''): Eintrag {
   const marker = /\s*\((h|heim|a|auswärts)\)\s*$/i.exec(rawTitle);
   const name = (marker ? rawTitle.slice(0, marker.index) : rawTitle).trim();
   const training = { kind: 'termin' as const, title: name, training: true };
@@ -32,10 +40,10 @@ export function parseEintrag(rawTitle: string, notes: string): Eintrag {
   if (/turnier|cup\b/i.test(name)) return termin;
 
   const score = /\b(?:end)?ergebnis\s*:?\s*(\d{1,2})\s*[:–-]\s*(\d{1,2})(?!\d)/i.exec(notes);
-  // „gegen X“, „Testspiel bei X“ – aber nicht „Grillabend bei Hans“
-  const game = /^(?:([\p{L}-]*spiel)\s*:?\s*)?(?:(gegen|bei)\s+)?(\S.*)$/iu.exec(name);
+  // „gg. X“, „Testspiel bei X“ – aber nicht „Grillabend bei Hans“
+  const game = /^(?:([\p{L}-]*spiel)\s*:?\s*)?(?:(gegen|gg\.?|bei)\s+)?(\S.*)$/iu.exec(name);
   if (game && (marker || score || game[2])) {
-    const home = marker ? /^h/i.test(marker[1]) : game[2]?.toLowerCase() === 'bei' ? false : undefined;
+    const home = marker ? /^h/i.test(marker[1]) : game[2]?.toLowerCase() === 'bei' ? false : place.trim() ? HOME.test(place) : undefined;
     return {
       kind: 'spiel',
       title: game[1] ?? 'Spiel',
@@ -66,15 +74,18 @@ const MONTHS_AHEAD = 12;
 const MAX_OCCURRENCES = 3000;
 
 /** Kalenderdatei auswerten. Kaputte Einträge werden einzeln ausgelassen. */
-export function parseKalender(ics: string, bereich: Bereich, now: Date = new Date()): Kalender {
-  const out: Kalender = { events: [], trainings: [] };
+export function parseKalender(ics: string, bereich: Bereich, now: Date = new Date()): Gelesen {
+  const out: Gelesen = { events: [], trainings: [], skipped: 0 };
   const limit = new Date(now);
   limit.setUTCMonth(limit.getUTCMonth() + MONTHS_AHEAD);
 
   const add = (item: ICAL.Event, start: ICAL.Time, end: ICAL.Time | null, key: string) => {
     const prop = (n: string) => String(item.component.getFirstPropertyValue(n) ?? '').trim();
-    if (/^(PRIVATE|CONFIDENTIAL)$/i.test(prop('class')) || /^CANCELLED$/i.test(prop('status')) || !prop('summary')) return;
-    const { training, ...eintrag } = parseEintrag(prop('summary'), prop('description'));
+    if (/^(PRIVATE|CONFIDENTIAL)$/i.test(prop('class')) || /^CANCELLED$/i.test(prop('status')) || !prop('summary')) {
+      out.skipped++;
+      return;
+    }
+    const { training, ...eintrag } = parseEintrag(prop('summary'), prop('description'), prop('location'));
     const from = local(start);
     const to = end && end.compare(start) > 0 ? local(end) : undefined;
     (training ? out.trainings : out.events).push({
@@ -155,12 +166,13 @@ export async function loadKalender(
       if (!res.ok) throw new KalenderError(`HTTP ${res.status}`);
       const text = await res.text();
       if (!/^\uFEFF?\s*BEGIN:VCALENDAR/i.test(text)) throw new KalenderError('keine Kalenderdatei erhalten – stimmt der Abonnement-Link?');
-      const kalender = parseKalender(text.replace(/^\uFEFF?\s*/, ''), bereich, now);
-      const years = new Map<string, number>();
-      for (const e of kalender.events) years.set(e.date.slice(0, 4), (years.get(e.date.slice(0, 4)) ?? 0) + 1);
-      const perYear = [...years].sort().map(([y, n]) => `${y}: ${n}`).join(', ');
-      console.log(`[kalender] ${bereich} gelesen – Spiele und Termine ${perYear || 'keine'}; Training: ${kalender.trainings.length}`);
-      return kalender;
+      const { events, trainings, skipped } = parseKalender(text.replace(/^\uFEFF?\s*/, ''), bereich, now);
+      const perYear = [...new Set(events.map((e) => yearOf(e.date)))].sort().map((y) => {
+        const items = events.filter((e) => yearOf(e.date) === y);
+        return `${y}: ${items.length} (davon ${items.filter((e) => e.kind === 'spiel').length} Spiele)`;
+      });
+      console.log(`[kalender] ${bereich} gelesen – Spiele und Termine ${perYear.join(', ') || 'keine'}; Training: ${trainings.length}; ausgelassen (privat, vertraulich, abgesagt, ohne Titel): ${skipped}`);
+      return { events, trainings };
     } catch (e) {
       error = e;
     }

@@ -40,6 +40,14 @@ describe('EventList', () => {
     expect(html).toContain('data-abteilung="Verein"');
     expect(html).not.toContain('data-heim');
   });
+  it('mehrtägige Termine zeigen den letzten Tag', async () => {
+    const t = (e: Partial<Event>) => render({ today: '2027-01-01', events: [ev({ kind: 'termin', title: 'Sommerferien', date: '2027-07-08', ...e })] });
+    expect(await t({ end: '2027-08-19' })).toContain('bis Mi 18.8.');
+    expect(await t({ time: '18:00', end: '2027-07-10T12:00' })).toContain('bis Sa 10.7.');
+    expect(await t({ end: '2027-07-09' })).not.toContain('bis ');
+    expect(await t({ time: '18:00', end: '2027-07-08T23:00' })).not.toContain('bis ');
+    expect(await t({ time: '20:00', end: '2027-07-09T01:00' })).not.toContain('bis ');
+  });
   it('Heimspiel bekommt data-heim für den Filter', async () => {
     const html = await render({ today: '2027-01-01', events: [ev({ opponent: 'X', home: true })] });
     expect(html).toContain('data-heim="1"');
