@@ -32,28 +32,28 @@
 - `parseKalender(ics: string, bereich: Bereich, now?: Date): { events: Event[]; trainings: Event[] }`
 - `loadKalender(input, bereich, opts?): Promise<{ events; trainings }>` – wirft nie, bei Fehler leer
 
-- [ ] Tests zu jeder Zeile der Regeltabelle und den Punkten unter „Review Focus“, dann umsetzen, Tests grün, Commit
+- [x] Tests zu jeder Zeile der Regeltabelle und den Punkten unter „Review Focus“, dann umsetzen, Tests grün, Commit
 
 ### Task 2: Einmischen und Abos
 **Files:** Modify `src/lib/termine.ts` (`mergeEvents`, `yearOf`), `src/lib/content.ts`, `src/lib/kalender.ts`, `src/pages/kalender/[feed].{ics,xml}.ts`, `.github/workflows/deploy.yml`; Tests in `tests/termine.test.ts`, `tests/kalender.test.ts`
 
 **Interfaces – Produces:** `getTrainings(): Promise<Event[]>`; `Feed.training?: boolean`; Feed-Slug `alte-herren-training`; `aboSlugs(slug: string): string[]`
 
-- [ ] Tests: CMS ersetzt nur gleiche Art am selben Tag · `aboSlugs('alte-herren')` = beide, sonst nur der eigene · `toIcs` nutzt `end`; dann umsetzen, Commit
+- [x] Tests: CMS ersetzt nur gleiche Art am selben Tag · `aboSlugs('alte-herren')` = beide, sonst nur der eigene · `toIcs` nutzt `end`; dann umsetzen, Commit
 
 ### Task 3: Mannschaftsseite nach Kalenderjahr
 **Files:** Modify `src/components/{TeamGames,SectionView,EventList}.astro`, `src/pages/sport/[...path].astro`; Test `tests/teamgames.test.ts`
 
 **Interfaces – Produces:** `TeamGamesMode` zusätzlich `'year'`; Prop `archiv?: string` (Adresse des Archivs)
 
-- [ ] Tests: „Jahr 2026“ statt „Saison“, „Ausblick 2027“, Bilanz nur aus dem laufenden Jahr, beide Abos auch ohne Termine, Archiv-Link nur mit `archiv`; dann umsetzen, Commit
+- [x] Tests: „Jahr 2026“ statt „Saison“, „Ausblick 2027“, Bilanz nur aus dem laufenden Jahr, beide Abos auch ohne Termine, Archiv-Link nur mit `archiv`; dann umsetzen, Commit
 
 ### Task 4: Archiv und Anleitung
 **Files:** Create `src/components/JahresArchiv.astro`, `src/pages/sport/fussball/herren/alte-herren/archiv.astro`; Modify `docs/redaktion.md`; Test `tests/teamgames.test.ts`
 
-- [ ] Tests: Jahre absteigend, nur das neueste offen, Bilanz je Jahr, Leerzustand; dann umsetzen, Commit
+- [x] Tests: Jahre absteigend, nur das neueste offen, Bilanz je Jahr, Leerzustand; dann umsetzen, Commit
 
 ### Task 5: Gesamtprobe
-- [ ] `npm test`, `npx astro check`, Bau gegen einen lokalen https-Kalender, `node scripts/check-site.mjs`, `npm run smoke`
-- [ ] `grep` in `dist/` und im Protokoll: weder Adresse noch Notizen noch Torschützen
-- [ ] Bau ohne Secret und mit nicht erreichbarem Kalender läuft durch
+- [x] `npm test`, `npx astro check`, Bau gegen einen lokalen https-Kalender, `node scripts/check-site.mjs`, `npm run smoke`
+- [x] `grep` in `dist/` und im Protokoll: weder Adresse noch Notizen noch Torschützen
+- [x] Bau ohne Secret und mit nicht erreichbarem Kalender läuft durch

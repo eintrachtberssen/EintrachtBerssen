@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import SectionView from '../src/components/SectionView.astro';
+import JahresArchiv from '../src/components/JahresArchiv.astro';
 import { findSection } from '../src/data/sections';
 import type { Event } from '../src/lib/termine';
 
@@ -49,6 +50,66 @@ describe('Spiele & Termine auf Mannschaftsseiten', () => {
     const html = await render(base);
     expect(html).not.toContain('Nächste Spiele');
     expect(html).not.toContain('id="spielplan"');
+  });
+});
+
+describe('Kalenderjahr-Ansicht (Alte Herren)', () => {
+  const items = [
+    ev({ date: '2026-03-25', opponent: 'SV Lahn', home: true, result: [3, 1] }),
+    ev({ date: '2026-10-07', opponent: 'SV Bokeloh', home: false, result: [2, 2] }),
+    ev({ date: '2027-01-15', kind: 'termin', title: 'Weihnachtsfeier' }),
+    ev({ date: '2027-03-24', opponent: 'SV Börger', home: true, result: undefined }),
+  ];
+  const year = (props: Record<string, unknown> = {}, archiv?: string) => render({ ...base, events: { mode: 'year', items, today: '2026-12-28', archiv, ...props } });
+  it('laufendes Jahr mit Bilanz, Termine des neuen Jahres als Ausblick', async () => {
+    const html = await year();
+    expect(html).toContain('Jahr 2026');
+    expect(html).not.toContain('Saison');
+    expect(html).toMatch(/1 – 1 – 0/);
+    expect(html).toContain('5:3');
+    expect(html).toMatch(/<dd[^>]*>1 \/ 1<\/dd>/);
+    expect(html.indexOf('Ausblick 2027')).toBeGreaterThan(html.indexOf('bei SV Bokeloh'));
+    expect(html.indexOf('Weihnachtsfeier')).toBeGreaterThan(html.indexOf('Ausblick 2027'));
+    expect(html.match(/is-next/g)).toHaveLength(1);
+  });
+  it('bietet beide Abos an, auch wenn gerade nichts ansteht', async () => {
+    const html = await year({ items: [] });
+    expect(html).toContain('Alte Herren inkl. Training');
+    expect(html).toMatch(/href="webcal:\/\/[^"]+\/kalender\/alte-herren-training\.ics"/);
+    expect(html).toContain('href="/kalender/alte-herren.xml"');
+    expect(html).toContain('noch keine Spiele oder Termine');
+  });
+  it('Link zum Archiv nur, wenn es eins gibt', async () => {
+    expect(await year()).not.toContain('Frühere Jahre');
+    expect(await year({}, '/sport/fussball/herren/alte-herren/archiv/')).toMatch(/href="\/sport\/fussball\/herren\/alte-herren\/archiv\/"[^>]*>Frühere Jahre/);
+  });
+  it('andere Mannschaften behalten ein einziges Abo', async () => {
+    const section = findSection(['fussball', 'herren', '1-herren'])!;
+    const html = await render({ ...base, section, events: { mode: 'upcoming', items: season.slice(3), today: '2026-12-19' } });
+    expect(html).not.toContain('inkl. Training');
+  });
+});
+
+describe('Archiv nach Jahren', () => {
+  const archiv = async (events: Event[]) => (await AstroContainer.create()).renderToString(JahresArchiv, { props: { events, today: '2027-06-20' } });
+  it('neuestes Jahr zuerst und offen, Bilanz je Jahr', async () => {
+    const html = await archiv([
+      ev({ date: '2025-05-07', opponent: 'SV Lahn', home: true, result: [0, 1] }),
+      ev({ date: '2026-03-25', opponent: 'SV Lahn', home: true, result: [3, 1] }),
+      ev({ date: '2026-09-26', kind: 'termin', title: 'Raddecup' }),
+      ev({ date: '2026-10-07', opponent: 'SV Bokeloh', home: false, result: [2, 2] }),
+    ]);
+    expect(html.indexOf('>2026<')).toBeLessThan(html.indexOf('>2025<'));
+    expect(html.match(/<details[^>]*\bopen\b/g)).toHaveLength(1);
+    expect(html).toContain('2 Spiele · 1 Sieg, 1 Unentschieden, 0 Niederlagen · 5:3 Tore');
+    expect(html).toContain('1 Spiel · 0 Siege, 0 Unentschieden, 1 Niederlage · 0:1 Tore');
+    expect(html).toContain('Raddecup');
+  });
+  it('Jahr ohne Ergebnisse: keine Bilanz', async () => {
+    expect(await archiv([ev({ date: '2026-09-26', kind: 'termin', title: 'Raddecup' })])).not.toContain('Tore');
+  });
+  it('Leerzustand', async () => {
+    expect(await archiv([])).toContain('noch keine früheren Jahre');
   });
 });
 

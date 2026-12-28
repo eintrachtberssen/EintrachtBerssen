@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import EventList from '../src/components/EventList.astro';
@@ -12,6 +13,16 @@ describe('EventList', () => {
     expect(html).toContain('bei SV Werpeloh');
     expect(html).toContain('Auswärts');
     expect(html).toMatch(/class="[^"]*win[^"]*"[^>]*>2:1/);
+  });
+  it('Farben: Sieg grün, Unentschieden schwarz, Niederlage rot', async () => {
+    const html = await render({ today: '2027-02-01', events: [[3, 1], [2, 2], [1, 4]].map((result) => ev({ opponent: 'X', home: false, result: result as [number, number] })) });
+    expect(html).toMatch(/win[^>]*>3:1/);
+    expect(html).toMatch(/draw[^>]*>2:2/);
+    expect(html).toMatch(/loss[^>]*>1:4/);
+    const css = readFileSync('src/components/EventList.astro', 'utf8');
+    expect(css).toMatch(/\.win \{ color: #0b7a3b; \}/);
+    expect(css).toMatch(/\.draw \{ color: var\(--ink\); \}/);
+    expect(css).toMatch(/\.loss \{ color: var\(--red\); \}/);
   });
   it('„Ergebnis folgt“ nur bei vergangenem Spiel ohne Ergebnis', async () => {
     const past = await render({ today: '2027-02-01', events: [ev({ opponent: 'X', home: true })] });

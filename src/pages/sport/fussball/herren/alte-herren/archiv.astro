@@ -1,0 +1,23 @@
+---
+// Archiv der Alten Herren: alle Spiele und Termine früherer Kalenderjahre (Quelle: Mannschaftskalender, siehe lib/teamkalender).
+import Base from '../../../../../layouts/Base.astro';
+import PageHero from '../../../../../components/PageHero.astro';
+import JahresArchiv from '../../../../../components/JahresArchiv.astro';
+import { findSection } from '../../../../../data/sections';
+import { getEvents } from '../../../../../lib/content';
+import { KALENDER_TEAM } from '../../../../../lib/kalender';
+import { berlinToday, forBereiche, yearOf } from '../../../../../lib/termine';
+
+const today = berlinToday();
+const events = forBereiche(await getEvents(), [KALENDER_TEAM.bereich]).filter((e) => yearOf(e.date) < yearOf(today));
+const path = ['fussball', 'herren', KALENDER_TEAM.slug];
+const crumbs = path.map((_, i) => ({ label: findSection(path.slice(0, i + 1))!.title, href: `/sport/${path.slice(0, i + 1).join('/')}/` }));
+---
+<Base title="Alte Herren: Archiv" description="Spiele, Ergebnisse und Termine der Alten Herren des SV Eintracht Berssen aus früheren Jahren.">
+  <PageHero title="Archiv Alte Herren" lead="Spiele, Ergebnisse und Termine aus früheren Jahren." crumbs={[{ label: 'Sport', href: '/sport/' }, ...crumbs]} />
+  <section class="section section--alt">
+    <div class="container archiv"><JahresArchiv events={events} today={today} /></div>
+  </section>
+</Base>
+
+<style>.archiv { max-width: 900px; }</style>

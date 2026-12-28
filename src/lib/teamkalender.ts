@@ -116,7 +116,7 @@ export function parseKalender(ics: string, bereich: Bereich, now: Date = new Dat
       broken++;
     }
   }
-  if (broken) console.warn(`[kalender] ${bereich}: ${broken} Einträge waren nicht lesbar und fehlen.`);
+  if (broken) warn(`${bereich}: ${broken} Einträge waren nicht lesbar und fehlen.`);
   return out;
 }
 
@@ -129,7 +129,8 @@ function reason(e: unknown): string {
 }
 class KalenderError extends Error {}
 
-const warn = (text: string) => console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}[kalender] ${text}`);
+// In GitHub Actions als Warnung am Lauf anzeigen; der Befehl zählt nur am Zeilenanfang, Astro schreibt davor aber ohne Umbruch
+const warn = (text: string) => console.warn(`${process.env.GITHUB_ACTIONS ? '\n::warning::' : ''}[kalender] ${text}`);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const ATTEMPTS = 3;
 

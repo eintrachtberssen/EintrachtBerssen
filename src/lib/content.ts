@@ -38,7 +38,7 @@ let kalenderPromise: Promise<Kalender> | undefined;
 const getKalender = () => (kalenderPromise ??= loadKalender(process.env.AH_KALENDER_URL, KALENDER_TEAM.bereich));
 
 /** Training aus dem Kalender. Bewusst getrennt von getEvents(), damit es nur im Abo inkl. Training erscheint. */
-export const getTrainings = async (): Promise<Event[]> => (await getKalender()).trainings.toSorted(byDate);
+export const getTrainings = async (): Promise<Event[]> => [...(await getKalender()).trainings].sort(byDate);
 
 let eventsPromise: Promise<Event[]> | undefined;
 export function getEvents(): Promise<Event[]> {

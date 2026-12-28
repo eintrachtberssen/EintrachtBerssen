@@ -99,6 +99,28 @@ Unter **Termine** pflegst du alles, was ansteht: Vereinstermine (Generalversamml
 
 Vergangene Termine fallen beim nächtlichen Neubau automatisch aus der Übersicht. Ein Termin ändern oder absagen: Eintrag öffnen und ändern bzw. löschen.
 
+## Alte Herren: Termine aus dem Mannschaftskalender
+
+Die Alten Herren pflegen ihre Termine nur in ihrem **Nextcloud-Kalender**. Die Homepage liest ihn bei jedem Bau, also jede Nacht und nach jedem Speichern im CMS. Bitte dort eintragen und **nicht** zusätzlich im CMS.
+
+| Titel im Kalender | Notiz (Beschreibung) | Auf der Homepage |
+|---|---|---|
+| `SV Lahn (H)` | `Ergebnis: 3:1` | Heimspiel gegen SV Lahn, 3:1 in Grün |
+| `SV Bokeloh (A)` | `Ergebnis: 1:4` | Auswärtsspiel bei SV Bokeloh, 1:4 in Rot |
+| `Testspiel gegen BW Lorup (H)` | – | Heimspiel gegen BW Lorup, bezeichnet als „Testspiel“ |
+| `Grillabend` | – | normaler Termin |
+| `Training` | – | nur im Abo „Alte Herren inkl. Training“ |
+
+- **Ergebnis:** Eure Tore stehen immer vorn, auch auswärts. Sieg grün, Unentschieden schwarz, Niederlage rot. Fehlt es nach dem Spiel, steht dort „Ergebnis folgt“.
+- **Torschützen:** in eine eigene Zeile der Notiz, immer gleich geschrieben, z. B. `Torschützen: Müller 2, Schulte`. Die Homepage zeigt sie nicht an; so lassen sie sich später auswerten.
+- **Training:** Alles mit „Training“ im Titel gilt als Training (außer „Trainingslager“ und Spiele).
+- **Turniere** (Titel mit „Turnier“ oder „Cup“) erscheinen als Termin ohne Ergebnis.
+- **Was öffentlich wird:** Titel, Beginn, Ende, Ort und Ergebnis. Notizen und Teilnehmer nicht. Soll ein Eintrag gar nicht erscheinen, in Nextcloud die Sichtbarkeit auf **privat** oder **vertraulich** stellen.
+- **Archiv:** Die Mannschaftsseite zeigt das laufende Kalenderjahr. Zum Jahreswechsel wandert das alte Jahr automatisch ins Archiv („Frühere Jahre“). Das Archiv kommt ebenfalls aus dem Kalender: **alte Einträge dort nicht löschen**. Nachträgliche Korrekturen wirken auch im Archiv.
+- **Doppelt eingetragen?** Steht im CMS am selben Tag ein Termin (bzw. Spiel) der Alten Herren, gilt der aus dem CMS.
+
+**Technik:** Die Adresse steht als Repository-Secret `AH_KALENDER_URL` in GitHub (*Settings → Secrets and variables → Actions*). Es ist der Abonnement-Link des freigegebenen Kalenders und endet auf `?export`. Ist der Kalender beim Bau nicht erreichbar, fehlen diese Termine bis zum nächsten erfolgreichen Bau; im Lauf unter *Actions* steht dann eine Warnung. Dort steht auch, wie viele Einträge pro Jahr gelesen wurden.
+
 ## Fußball-Spielplan aus DFBnet
 
 Die Spiele unserer Fußballmannschaften kommen aus dem Spielplan-Export von DFBnet in die Terminübersicht, auf die Startseite und auf die Mannschaftsseiten.
