@@ -25,8 +25,14 @@ export function normalizeKalenderUrl(input: string | null | undefined): string |
 
 export type Eintrag = Pick<Event, 'kind' | 'title' | 'opponent' | 'home' | 'result'> & { training: boolean };
 
-/** Titel und Notiz deuten: „SV Lahn (H)“, „Testspiel bei SV Lahn“, Notiz „Ergebnis: 3:1“ (eigene Tore zuerst). */
-export function parseEintrag(rawTitle: string, notes: string): Eintrag {
+/** Heimspiel, wenn der Ort in Berßen liegt (auch „Berssen“ oder „Klein Berßen“). */
+const HOME = /ber(?:ss|ß)en/i;
+
+/**
+ * Titel, Notiz und Ort deuten: „Spiel gg. SV Lahn“, „SV Lahn (H)“, „Testspiel bei SV Lahn“, Notiz „Ergebnis: 3:1“
+ * (eigene Tore zuerst). Heim/Auswärts: erst Angabe im Titel, sonst der Ort.
+ */
+export function parseEintrag(rawTitle: string, notes: string, place = ''): Eintrag {
   const marker = /\s*\((h|heim|a|auswärts)\)\s*$/i.exec(rawTitle);
   const name = (marker ? rawTitle.slice(0, marker.index) : rawTitle).trim();
   const training = { kind: 'termin' as const, title: name, training: true };
@@ -34,10 +40,10 @@ export function parseEintrag(rawTitle: string, notes: string): Eintrag {
   if (/turnier|cup\b/i.test(name)) return termin;
 
   const score = /\b(?:end)?ergebnis\s*:?\s*(\d{1,2})\s*[:–-]\s*(\d{1,2})(?!\d)/i.exec(notes);
-  // „gegen X“, „Testspiel bei X“ – aber nicht „Grillabend bei Hans“
-  const game = /^(?:([\p{L}-]*spiel)\s*:?\s*)?(?:(gegen|bei)\s+)?(\S.*)$/iu.exec(name);
+  // „gg. X“, „Testspiel bei X“ – aber nicht „Grillabend bei Hans“
+  const game = /^(?:([\p{L}-]*spiel)\s*:?\s*)?(?:(gegen|gg\.?|bei)\s+)?(\S.*)$/iu.exec(name);
   if (game && (marker || score || game[2])) {
-    const home = marker ? /^h/i.test(marker[1]) : game[2]?.toLowerCase() === 'bei' ? false : undefined;
+    const home = marker ? /^h/i.test(marker[1]) : game[2]?.toLowerCase() === 'bei' ? false : place.trim() ? HOME.test(place) : undefined;
     return {
       kind: 'spiel',
       title: game[1] ?? 'Spiel',
@@ -79,7 +85,7 @@ export function parseKalender(ics: string, bereich: Bereich, now: Date = new Dat
       out.skipped++;
       return;
     }
-    const { training, ...eintrag } = parseEintrag(prop('summary'), prop('description'));
+    const { training, ...eintrag } = parseEintrag(prop('summary'), prop('description'), prop('location'));
     const from = local(start);
     const to = end && end.compare(start) > 0 ? local(end) : undefined;
     (training ? out.trainings : out.events).push({

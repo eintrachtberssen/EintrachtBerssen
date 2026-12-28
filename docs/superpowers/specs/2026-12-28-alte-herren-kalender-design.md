@@ -27,7 +27,8 @@ Diese eine Stelle soll reichen: Homepage, Ergebnisse, Archiv und Abos kommen aus
 | Kalender | Homepage |
 |---|---|
 | Titel endet auf `(H)` / `(A)` | Spiel, Heim/Auswärts, Gegner = Rest des Titels |
-| `… gegen X`, `… bei X` | Spiel gegen/bei X (auch mit Art davor: „Testspiel gegen X (H)“) |
+| `Spiel gg. X`, `… gegen X`, `… bei X` | Spiel gegen/bei X (auch mit Art davor: „Testspiel gegen X“) |
+| Ort des Spiels | ohne `(H)`/`(A)`: Berssen/Berßen = Heim, anderer Ort = auswärts (so pflegt die Mannschaft ihren Kalender) |
 | Notiz `Ergebnis: 3:1` | Ergebnis, eigene Tore immer zuerst; macht aus dem Eintrag ein Spiel |
 | Turnier/Cup im Titel | immer Termin, nie „gegen …“ |
 | „Training“ im Titel, kein Spiel, nicht „Trainingslager“ | nur im Abo inkl. Training |

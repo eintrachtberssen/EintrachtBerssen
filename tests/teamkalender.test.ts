@@ -34,6 +34,18 @@ describe('Titel und Notiz deuten', () => {
     expect(parseEintrag('Freundschaftsspiel bei SV Börger', '')).toMatchObject({ title: 'Freundschaftsspiel', opponent: 'SV Börger', home: false });
     expect(parseEintrag('gegen SV Lahn', '')).toMatchObject({ kind: 'spiel', opponent: 'SV Lahn' });
   });
+  it('Schreibweise der Mannschaft: „Spiel gg. …“, Heim/Auswärts aus dem Ort', () => {
+    expect(parseEintrag('Spiel gg. SV Bokeloh', '', 'Berssen')).toMatchObject({ kind: 'spiel', title: 'Spiel', opponent: 'SV Bokeloh', home: true });
+    expect(parseEintrag('Spiel gg. Schleper/Lehrte', 'Ergebnis: 1:2', 'Lehrte')).toMatchObject({ opponent: 'Schleper/Lehrte', home: false, result: [1, 2] });
+    expect(parseEintrag('Spiel gg Lahn', '', 'Sportplatz Klein Berßen')).toMatchObject({ opponent: 'Lahn', home: true });
+    expect(parseEintrag('Spiel gg. Lahn', '', '')).toMatchObject({ kind: 'spiel', opponent: 'Lahn', home: undefined });
+    // Die Angabe im Titel geht vor
+    expect(parseEintrag('Spiel gg. Lahn (H)', '', 'Lahn').home).toBe(true);
+    expect(parseEintrag('Spiel bei Lahn', '', 'Berssen').home).toBe(false);
+  });
+  it('„gg.“ mitten im Titel macht aus einer Fahrt kein Spiel', () => {
+    expect(parseEintrag('Sommerfahrt zum Saisonabschluss gg. SV Meppen', '', '')).toMatchObject({ kind: 'termin', title: 'Sommerfahrt zum Saisonabschluss gg. SV Meppen' });
+  });
   it('Ergebnis aus der Notiz, eigene Tore zuerst', () => {
     expect(parseEintrag('SV Lahn (A)', 'Ergebnis: 1:4\nTorschützen: Müller')).toMatchObject({ kind: 'spiel', home: false, result: [1, 4] });
     expect(parseEintrag('BW Lorup', 'ergebnis 2 - 2')).toMatchObject({ kind: 'spiel', opponent: 'BW Lorup', result: [2, 2] });

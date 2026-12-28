@@ -105,12 +105,13 @@ Die Alten Herren pflegen ihre Termine nur in ihrem **Nextcloud-Kalender**. Die H
 
 | Titel im Kalender | Notiz (Beschreibung) | Auf der Homepage |
 |---|---|---|
-| `SV Lahn (H)` | `Ergebnis: 3:1` | Heimspiel gegen SV Lahn, 3:1 in Grün |
-| `SV Bokeloh (A)` | `Ergebnis: 1:4` | Auswärtsspiel bei SV Bokeloh, 1:4 in Rot |
-| `Testspiel gegen BW Lorup (H)` | – | Heimspiel gegen BW Lorup, bezeichnet als „Testspiel“ |
+| `Spiel gg. SV Lahn`, Ort `Berssen` | `Ergebnis: 3:1` | Heimspiel gegen SV Lahn, 3:1 in Grün |
+| `Spiel gg. SV Bokeloh`, Ort `Bokeloh` | `Ergebnis: 1:4` | Auswärtsspiel bei SV Bokeloh, 1:4 in Rot |
+| `Testspiel gegen BW Lorup`, Ort `Berssen` | – | Heimspiel gegen BW Lorup, bezeichnet als „Testspiel“ |
 | `Grillabend` | – | normaler Termin |
 | `Training` | – | nur im Abo „Alte Herren inkl. Training“ |
 
+- **Heim oder auswärts:** Das ergibt sich aus dem **Ort**: Steht dort „Berssen“ oder „Berßen“, ist es ein Heimspiel, bei jedem anderen Ort ein Auswärtsspiel. Ohne Ort steht nur „gegen …“. Soll etwas anderes gelten, ans Ende des Titels `(H)` oder `(A)` schreiben.
 - **Ergebnis:** Eure Tore stehen immer vorn, auch auswärts. Sieg grün, Unentschieden schwarz, Niederlage rot. Fehlt es nach dem Spiel, steht dort „Ergebnis folgt“.
 - **Torschützen:** in eine eigene Zeile der Notiz, immer gleich geschrieben, z. B. `Torschützen: Müller 2, Schulte`. Die Homepage zeigt sie nicht an; so lassen sie sich später auswerten.
 - **Training:** Alles mit „Training“ im Titel gilt als Training (außer „Trainingslager“ und Spiele).

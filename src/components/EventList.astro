@@ -1,6 +1,6 @@
 ---
 // Liste von Terminen und Spielen (Terminübersicht, Startseite, Mannschaftsseiten).
-import { abteilung, dayParts, eventLabel, type Event } from '../lib/termine';
+import { abteilung, dayParts, eventLabel, lastDay, type Event } from '../lib/termine';
 
 interface Props {
   events: Event[];
@@ -14,7 +14,12 @@ interface Props {
 const { events, today, showBereich = false, highlightNext = false } = Astro.props;
 const next = highlightNext ? events.find((e) => e.date >= today) : undefined;
 const CHIP: Record<string, string> = { Verein: 'v', Fußball: 'fb', Volleyball: 'vb', Tennis: 'tn' };
-const sub = (e: Event) => [e.kind === 'spiel' && e.opponent ? e.title : undefined, e.place].filter(Boolean).join(' · ');
+const until = (e: Event) => {
+  const last = lastDay(e);
+  const d = last && dayParts(last);
+  return d ? `bis ${d.weekday} ${d.day}.${d.month}.` : undefined;
+};
+const sub = (e: Event) => [until(e), e.kind === 'spiel' && e.opponent ? e.title : undefined, e.place].filter(Boolean).join(' · ');
 ---
 <ol class="evl">
   {events.map((e) => {

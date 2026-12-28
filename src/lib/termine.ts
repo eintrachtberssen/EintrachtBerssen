@@ -111,6 +111,17 @@ export function dayParts(date: string): { day: number; month: number; weekday: s
   return { day, month, weekday: WOCHENTAGE[new Date(Date.UTC(y, month - 1, day)).getUTCDay()] };
 }
 
+/** Letzter Tag eines mehrtägigen Termins; undefined, wenn er am selben Tag oder in der Nacht danach endet. */
+export function lastDay(e: Event): string | undefined {
+  if (!e.end) return undefined;
+  const [day, time] = e.end.split('T');
+  const last = new Date(`${day}T00:00:00Z`);
+  // Ganztägig ist `end` schon der Tag danach, und ein Ende vor 6 Uhr zählt noch zum Vorabend
+  if (!time || time < '06:00') last.setUTCDate(last.getUTCDate() - 1);
+  const iso = last.toISOString().slice(0, 10);
+  return iso > e.date ? iso : undefined;
+}
+
 /** Hauptzeile eines Eintrags: bei Spielen „gegen …“/„bei …“, sonst der Titel. */
 export const eventLabel = (e: Event): string => (e.kind === 'spiel' && e.opponent ? `${e.home === false ? 'bei' : 'gegen'} ${e.opponent}` : e.title);
 
