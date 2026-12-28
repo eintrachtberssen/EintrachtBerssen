@@ -1,7 +1,7 @@
 // Anstehende Termine als RSS-Feed, z. B. /kalender/1-herren.xml – wird beim täglichen Bau neu erzeugt.
 import rss from '@astrojs/rss';
 import type { APIContext, GetStaticPaths } from 'astro';
-import { getEvents } from '../../lib/content';
+import { getEvents, getTrainings } from '../../lib/content';
 import { feedEvents, feeds, rssItem } from '../../lib/kalender';
 import { berlinToday, upcoming } from '../../lib/termine';
 import { SITE } from '../../data/site';
@@ -12,7 +12,7 @@ export const getStaticPaths = (() => feeds().map((feed) => ({ params: { feed: fe
 export async function GET({ props, site }: APIContext) {
   const { feed } = props as { feed: ReturnType<typeof feeds>[number] };
   const home = new URL(url('/'), site).href;
-  const events = upcoming(feedEvents(await getEvents(), feed), berlinToday());
+  const events = upcoming(feedEvents(await getEvents(), feed, await getTrainings()), berlinToday());
   return rss({
     title: `${SITE.name} – ${feed.title}`,
     description: `Anstehende Spiele und Termine: ${feed.title}`,

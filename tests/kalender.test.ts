@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feedEvents, feedFor, feeds, fold, icsEscape, pageFor, plain, rssItem, rssTitle, summary, toIcs } from '../src/lib/kalender';
+import { aboSlugs, feedEvents, feedFor, feeds, fold, icsEscape, pageFor, plain, rssItem, rssTitle, summary, toIcs } from '../src/lib/kalender';
 import type { Event } from '../src/lib/termine';
 
 const ev = (e: Partial<Event>): Event => ({ id: 'x', date: '2027-01-24', title: 'Punktspiel', bereich: '1. Herren', kind: 'termin', source: 'cms', ...e });
@@ -86,5 +86,27 @@ describe('kalender', () => {
     const item = rssItem(ev({ id: 'msp-7' }), SITE);
     expect(item.link).toBe('https://eintracht-berssen.de/sport/fussball/herren/1-herren/');
     expect(item.customData).toBe('<guid isPermaLink="false">msp-7@eintracht-berssen.de</guid>');
+  });
+});
+
+describe('Abo inkl. Training (Alte Herren)', () => {
+  it('eigener Feed, nur bei den Alten Herren angeboten', () => {
+    expect(feedFor('alte-herren-training')).toMatchObject({ title: 'Alte Herren inkl. Training', bereiche: ['Alte Herren'], training: true, page: '/sport/fussball/herren/alte-herren/' });
+    expect(feeds().filter((f) => f.training).map((f) => f.slug)).toEqual(['alte-herren-training']);
+    expect(aboSlugs('alte-herren')).toEqual(['alte-herren', 'alte-herren-training']);
+    expect(aboSlugs('1-herren')).toEqual(['1-herren']);
+    expect(aboSlugs('herren')).toEqual(['herren']);
+  });
+  it('kein Training in den übrigen Feeds, sortiert im Trainings-Abo', () => {
+    const events = [ev({ id: 'a', bereich: 'Alte Herren', date: '2027-03-01' }), ev({ id: 'b', bereich: 'Alte Herren', date: '2027-03-20' })];
+    const trainings = [ev({ id: 't', bereich: 'Alte Herren', title: 'Training', date: '2027-03-10' })];
+    const ids = (slug: string) => feedEvents(events, feedFor(slug)!, trainings).map((e) => e.id);
+    expect(ids('alte-herren-training')).toEqual(['a', 't', 'b']);
+    for (const slug of ['alle', 'fussball', 'herren', 'alte-herren']) expect(ids(slug)).toEqual(['a', 'b']);
+  });
+  it('Ende aus dem Kalender statt pauschal zwei Stunden', () => {
+    const out = toIcs([ev({ time: '19:30', date: '2027-03-24', end: '2027-03-24T21:15' }), ev({ date: '2027-06-11', end: '2027-06-14' })], { name: 'x', site: SITE, now: NOW });
+    expect(out).toContain('DTEND;TZID=Europe/Berlin:20270324T211500');
+    expect(out).toContain('DTSTART;VALUE=DATE:20270611\r\nDTEND;VALUE=DATE:20270614');
   });
 });

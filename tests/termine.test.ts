@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parsePlan, teamMatches } from '../src/lib/meinspielplan';
 import {
-  abteilung, berlinToday, parseTime, bilanz, forBereiche, fromCms, fromMeinspielplan, groupByMonth, inSeason, mergeEvents, seasonOf, upcoming,
+  abteilung, berlinToday, parseTime, bilanz, forBereiche, fromCms, fromMeinspielplan, groupByMonth, inSeason, mergeEvents, seasonOf, upcoming, yearOf,
   type Event,
 } from '../src/lib/termine';
 
@@ -105,4 +105,16 @@ describe('termine', () => {
     expect(abteilung('Veranstaltung')).toBe('Verein');
     expect(abteilung('Volleyball')).toBe('Volleyball');
   });
+});
+
+describe('Kalender der Mannschaft einmischen', () => {
+  const e = (x: Partial<Event>): Event => ({ id: Math.random().toString(36), date: '2027-01-15', title: 'Weihnachtsfeier', bereich: 'Alte Herren', kind: 'termin', source: 'kalender', ...x });
+  it('CMS ersetzt den Kalendereintrag am selben Tag, aber nur bei gleicher Art und Mannschaft', () => {
+    const cms = e({ id: 'cms', source: 'cms', title: 'Weihnachtsfeier AH' });
+    const spiel = e({ id: 'spiel', kind: 'spiel', opponent: 'SV Lahn', time: '15:00' });
+    const morgen = e({ id: 'morgen', date: '2027-01-16' });
+    const andere = e({ id: 'andere', bereich: '1. Herren' });
+    expect(mergeEvents([cms], [e({ id: 'doppelt' }), spiel, morgen, andere]).map((x) => x.id).sort()).toEqual(['andere', 'cms', 'morgen', 'spiel']);
+  });
+  it('yearOf', () => expect(yearOf('2027-01-15')).toBe('2027'));
 });

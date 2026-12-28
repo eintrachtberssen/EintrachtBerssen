@@ -31,7 +31,7 @@ interface Props {
   msp?: { url: string; team?: string; plan?: MspPlan };
   crumbs?: { label: string; href: string }[];
   /** Spiele/Termine aus dem CMS (Termine) – siehe TeamGames */
-  events?: { mode: TeamGamesMode; items: Event[]; today: string };
+  events?: { mode: TeamGamesMode; items: Event[]; today: string; archiv?: string };
 }
 const { section, path, posts, contacts, entry, trainingHtml, spielplanHtml, widget, tableWidget, widgetLink, msp, crumbs = [], events } = Astro.props;
 const people = contactsForSection(section, contacts);
@@ -79,7 +79,7 @@ const allPostsHref = section.tags[0] ? url(`/aktuelles/tag/${slugify(section.tag
 
       {(hasGames || hasPlan || tableWidget) && (
         <div class="team-block" id="spielplan">
-          {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} feed={section.slug} />}
+          {events && events.mode !== 'extra' && <TeamGames mode={events.mode} items={events.items} today={events.today} showBereich={Boolean(section.children)} feed={section.slug} archiv={events.archiv} />}
           {(hasPlan || tableWidget) && (
             <div class:list={['card', 'plan', { 'plan--tabs': tabbed }]} data-tabs={tabbed ? '' : undefined}>
               {tabbed && (

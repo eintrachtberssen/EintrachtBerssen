@@ -7,7 +7,8 @@ import Base from '../../layouts/Base.astro';
 import SectionView from '../../components/SectionView.astro';
 import { flattenSections, allTags, findSection } from '../../data/sections';
 import { getPosts, getContacts, getEvents } from '../../lib/content';
-import { berlinToday, forBereiche, inSeason, seasonOf, upcoming } from '../../lib/termine';
+import { berlinToday, forBereiche, inSeason, seasonOf, upcoming, yearOf } from '../../lib/termine';
+import { KALENDER_TEAM } from '../../lib/kalender';
 import { postsForTags } from '../../lib/posts';
 import { parseFussballdeWidget } from '../../lib/fussballde';
 import { loadPlan, normalizePlanUrl } from '../../lib/meinspielplan';
@@ -38,11 +39,18 @@ const mspUrl = normalizePlanUrl(entry?.data.meinspielplan);
 const mspTeam = entry?.data.meinspielplanTeam;
 const msp = mspUrl ? { url: mspUrl, team: mspTeam, plan: mspTeam ? await loadPlan(mspUrl) : undefined } : undefined;
 // Spiele & Termine aus dem CMS: Volleyball zeigt nur eigene Zusatztermine (Punktspiele kommen von meinspielplan),
-// Seiten mit Widget oder Unterseiten die nächsten Einträge, frei verwaltete Mannschaften die ganze Saison.
+// Seiten mit Widget oder Unterseiten die nächsten Einträge, frei verwaltete Mannschaften die ganze Saison,
+// die Alten Herren (eigener Kalender) das Kalenderjahr – frühere Jahre stehen im Archiv.
 const today = berlinToday();
 const mine = forBereiche(await getEvents(), allTags(section));
 const seasonItems = inSeason(mine, seasonOf(today));
-const events = msp
+const year = yearOf(today);
+const events = section.slug === KALENDER_TEAM.slug
+  ? {
+      mode: 'year' as const, items: mine.filter((e) => yearOf(e.date) >= year), today,
+      archiv: mine.some((e) => yearOf(e.date) < year) ? `/sport/${path.join('/')}/archiv/` : undefined,
+    }
+  : msp
   ? { mode: 'extra' as const, items: upcoming(mine, today).filter((e) => e.source === 'cms'), today }
   : !widget && !section.children && seasonItems.some((e) => e.kind === 'spiel')
     ? { mode: 'season' as const, items: seasonItems, today }
@@ -58,7 +66,7 @@ const crumbs = path.slice(0, -1).map((_, i) => {
 });
 ---
 <Base title={section.title} description={description} image={entry?.data.image ? url(entry.data.image) : undefined}>
-  <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} tableWidget={tableWidget} widgetLink={widgetLink} msp={msp} crumbs={crumbs} events={events.items.length ? events : undefined}>
+  <SectionView section={section} path={path} posts={posts} contacts={contacts} entry={entry} trainingHtml={trainingHtml} spielplanHtml={spielplanHtml} widget={widget} tableWidget={tableWidget} widgetLink={widgetLink} msp={msp} crumbs={crumbs} events={events.items.length || events.mode === 'year' ? events : undefined}>
     {Content && <Content />}
     {tennis && tennis.entries.length > 0 && (
       <Fragment slot="belegung">

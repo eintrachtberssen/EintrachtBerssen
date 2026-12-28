@@ -1,0 +1,35 @@
+---
+// Archiv einer Mannschaft: je Jahr ein aufklappbarer Block mit Bilanz, das neueste Jahr zuerst und offen.
+import EventList from './EventList.astro';
+import { bilanz, yearOf, type Event } from '../lib/termine';
+
+interface Props { events: Event[]; today: string }
+const { events, today } = Astro.props;
+const years = [...new Set(events.map((e) => yearOf(e.date)))].sort().reverse().map((year) => {
+  const items = events.filter((e) => yearOf(e.date) === year);
+  return { year, items, b: bilanz(items) };
+});
+const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+---
+{years.length === 0 && <p class="muted">Hier stehen noch keine früheren Jahre. Zum Jahreswechsel kommen die Spiele und Termine des alten Jahres automatisch dazu.</p>}
+{years.map(({ year, items, b }, i) => (
+  <details class="jahr card" open={i === 0}>
+    <summary>
+      <h2>{year}</h2>
+      {b.played > 0 && <span class="muted">{`${n(b.played, 'Spiel', 'Spiele')} · ${n(b.won, 'Sieg', 'Siege')}, ${b.draw} Unentschieden, ${n(b.lost, 'Niederlage', 'Niederlagen')} · ${b.goals[0]}:${b.goals[1]} Tore`}</span>}
+    </summary>
+    <EventList events={items} today={today} />
+  </details>
+))}
+
+<style>
+  .jahr { padding: 0 24px; margin-bottom: 16px; }
+  .jahr summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 18px 0; cursor: pointer; }
+  .jahr summary::before { content: '▸'; color: var(--red); font-size: 1.1rem; width: 0.8em; }
+  .jahr[open] summary::before { content: '▾'; }
+  .jahr summary::-webkit-details-marker { display: none; }
+  .jahr h2 { font-size: 1.5rem; margin: 0; }
+  .jahr[open] summary { border-bottom: 2px solid var(--ink); }
+  .jahr :global(.evl-row:last-child) { border-bottom: 0; }
+  @media (max-width: 560px) { .jahr { padding: 0 16px; } }
+</style>
