@@ -2,7 +2,7 @@
 // Ein Feed je Mannschaft/Abteilung (Sport-Seiten), dazu „alle“ und „verein“. Reine Funktionen – getestet.
 import { allTags, flattenSections } from '../data/sections';
 import { SITE } from '../data/site';
-import type { Event } from './termine';
+import { byDate, type Event } from './termine';
 
 export type Feed = {
   /** Dateiname ohne Endung: /kalender/<slug>.ics bzw. .xml */
@@ -12,9 +12,15 @@ export type Feed = {
   bereiche?: readonly string[];
   /** Seite, auf die Termine verlinken */
   page: string;
+  /** Enthält auch das Training aus dem Mannschaftskalender */
+  training?: boolean;
 };
 
 export const FEED_ALL = 'alle';
+
+/** Mannschaft mit eigenem Kalender (Secret AH_KALENDER_URL, siehe teamkalender.ts). */
+export const KALENDER_TEAM = { slug: 'alte-herren', bereich: 'Alte Herren' } as const;
+const TRAINING_FEED = `${KALENDER_TEAM.slug}-training`;
 
 /** Alle Feeds: gesamt, Vereinstermine und jede Sport-Seite (inkl. Unterseiten wie „Herren“). */
 export function feeds(): Feed[] {
@@ -24,13 +30,19 @@ export function feeds(): Feed[] {
     ...flattenSections().map(({ path, section }) => ({
       slug: section.slug, title: section.title, bereiche: allTags(section), page: `/sport/${path.join('/')}/`,
     })),
+    { slug: TRAINING_FEED, title: `${KALENDER_TEAM.bereich} inkl. Training`, bereiche: [KALENDER_TEAM.bereich], page: pageFor(KALENDER_TEAM.bereich), training: true },
   ];
 }
 
 export const feedFor = (slug: string) => feeds().find((f) => f.slug === slug);
 
-export const feedEvents = (events: Event[], feed: Feed) =>
-  feed.bereiche ? events.filter((e) => feed.bereiche!.includes(e.bereich)) : events;
+/** Abos, die auf der Seite einer Mannschaft angeboten werden (Alte Herren: auch inkl. Training). */
+export const aboSlugs = (slug: string) => (slug === KALENDER_TEAM.slug ? [slug, TRAINING_FEED] : [slug]);
+
+export function feedEvents(events: Event[], feed: Feed, trainings: Event[] = []): Event[] {
+  const all = feed.training ? [...events, ...trainings].sort(byDate) : events;
+  return feed.bereiche ? all.filter((e) => feed.bereiche!.includes(e.bereich)) : all;
+}
 
 /** Seite der Mannschaft zu einem Bereich (z. B. „1. Herren“ → /sport/fussball/herren/1-herren/). */
 export function pageFor(bereich: string): string {
@@ -142,9 +154,9 @@ export function toIcs(events: Event[], opts: { name: string; site: string; now: 
     lines.push('BEGIN:VEVENT', `UID:${e.id}@${host}`, `DTSTAMP:${stamp(opts.now)}`);
     if (e.time) {
       lines.push(`DTSTART;TZID=Europe/Berlin:${compact(e.date)}T${e.time.replace(':', '')}00`);
-      lines.push(`DTEND;TZID=Europe/Berlin:${addHours(e.date, e.time, HOURS)}`);
+      lines.push(`DTEND;TZID=Europe/Berlin:${e.end?.includes('T') ? `${e.end.replace(/[-:]/g, '')}00` : addHours(e.date, e.time, HOURS)}`);
     } else {
-      lines.push(`DTSTART;VALUE=DATE:${compact(e.date)}`, `DTEND;VALUE=DATE:${compact(nextDay(e.date))}`);
+      lines.push(`DTSTART;VALUE=DATE:${compact(e.date)}`, `DTEND;VALUE=DATE:${compact(e.end ?? nextDay(e.date))}`);
     }
     lines.push(`SUMMARY:${icsEscape(summary(e))}`);
     if (e.place) lines.push(`LOCATION:${icsEscape(e.place)}`);

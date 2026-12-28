@@ -22,14 +22,23 @@ export function usedTags(posts: Post[]): Tag[] {
 
 export const PAGE_SIZE = 12;
 
-// Termine aus dem CMS + Volleyball von meinspielplan.de, einmal pro Bau geladen.
+// Termine aus dem CMS, Volleyball von meinspielplan.de, DFBnet und Kalender der Alten Herren, einmal pro Bau geladen.
 import { getEntry } from 'astro:content';
 import { marked } from 'marked';
 import { sanitizeHtml } from './sanitize.mjs';
 import { loadPlan } from './meinspielplan';
-import { fromCms, fromMeinspielplan, mergeEvents, type Event } from './termine';
+import { byDate, fromCms, fromMeinspielplan, mergeEvents, type Event } from './termine';
 import { loadDfbnetEvents } from './dfbnet-load';
+import { loadKalender, type Kalender } from './teamkalender';
+import { KALENDER_TEAM } from './kalender';
 import dfbnetConfig from '../data/dfbnet.json';
+
+let kalenderPromise: Promise<Kalender> | undefined;
+/** Kalender der Alten Herren; die Adresse steht nur als Secret in GitHub Actions. */
+const getKalender = () => (kalenderPromise ??= loadKalender(process.env.AH_KALENDER_URL, KALENDER_TEAM.bereich));
+
+/** Training aus dem Kalender. Bewusst getrennt von getEvents(), damit es nur im Abo inkl. Training erscheint. */
+export const getTrainings = async (): Promise<Event[]> => (await getKalender()).trainings.toSorted(byDate);
 
 let eventsPromise: Promise<Event[]> | undefined;
 export function getEvents(): Promise<Event[]> {
@@ -43,7 +52,7 @@ export function getEvents(): Promise<Event[]> {
     const plan = team ? await loadPlan(vb?.data.meinspielplan) : undefined;
     // DFBnet: kaputte Datei oder Schiedsrichter-Daten → Bau bricht mit Meldung ab (Website bleibt auf altem Stand)
     const dfbnet = loadDfbnetEvents(dfbnetConfig);
-    return mergeEvents(cms, plan && team ? fromMeinspielplan(plan, team) : [], dfbnet);
+    return mergeEvents(cms, plan && team ? fromMeinspielplan(plan, team) : [], dfbnet, (await getKalender()).events);
   })();
   return eventsPromise;
 }

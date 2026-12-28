@@ -1,4 +1,4 @@
-// Termine und Spiele: CMS-Einträge (src/content/termine) und automatische Quellen (meinspielplan.de)
+// Termine und Spiele: CMS-Einträge (src/content/termine) und automatische Quellen (meinspielplan.de, DFBnet, Kalender)
 // in einen gemeinsamen Typ bringen, sortieren, filtern und zusammenfassen. Reine Funktionen – getestet.
 import type { MspPlan } from './meinspielplan';
 import { teamMatches } from './meinspielplan';
@@ -11,6 +11,8 @@ export type Event = {
   date: string;
   /** HH:MM */
   time?: string;
+  /** Ende, falls bekannt: YYYY-MM-DDTHH:MM, ganztägig YYYY-MM-DD (erster Tag danach) */
+  end?: string;
   title: string;
   bereich: Bereich;
   kind: 'termin' | 'spiel';
@@ -21,7 +23,7 @@ export type Event = {
   /** z. B. Satzergebnisse */
   detail?: string;
   place?: string;
-  source: 'cms' | 'meinspielplan' | 'dfbnet';
+  source: 'cms' | 'meinspielplan' | 'dfbnet' | 'kalender';
   /** Spielkennung (DFBnet) – ein CMS-Termin mit derselben Kennung ersetzt das importierte Spiel */
   key?: string;
   bodyHtml?: string;
@@ -113,7 +115,12 @@ export function dayParts(date: string): { day: number; month: number; weekday: s
 export const eventLabel = (e: Event): string => (e.kind === 'spiel' && e.opponent ? `${e.home === false ? 'bei' : 'gegen'} ${e.opponent}` : e.title);
 
 const sortKey = (e: Event) => `${e.date} ${e.time ?? ''}`;
+/** Eine Reihenfolge für alle Listen: Datum, dann Uhrzeit. */
+export const byDate = (a: Event, b: Event) => sortKey(a).localeCompare(sortKey(b));
 const dupKey = (e: Event) => `${e.bereich}|${e.date}|${(e.opponent ?? '').trim().toLowerCase()}`;
+
+// Titel im Mannschaftskalender sind frei („Weihnachtsfeier“, „Weihnachtsfeier AH“) – dort zählen Tag und Art
+const dayKey = (e: Event) => `${e.bereich}|${e.date}|${e.kind}`;
 
 /** Alles zusammen, nach Datum/Uhrzeit sortiert. Gleiches Spiel aus mehreren Quellen: der CMS-Eintrag gewinnt. */
 export function mergeEvents(...lists: Event[][]): Event[] {
@@ -121,9 +128,10 @@ export function mergeEvents(...lists: Event[][]): Event[] {
   const cms = all.filter((e) => e.source === 'cms');
   const cmsGames = new Set(cms.filter((e) => e.kind === 'spiel' && e.opponent).map(dupKey));
   const cmsKeys = new Set(cms.map((e) => e.key).filter(Boolean));
+  const cmsDays = new Set(cms.map(dayKey));
   return all
-    .filter((e) => e.source === 'cms' || (!cmsGames.has(dupKey(e)) && !(e.key && cmsKeys.has(e.key))))
-    .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+    .filter((e) => e.source === 'cms' || (!cmsGames.has(dupKey(e)) && !(e.key && cmsKeys.has(e.key)) && !(e.source === 'kalender' && cmsDays.has(dayKey(e)))))
+    .sort(byDate);
 }
 
 /** Heutiges Datum in deutscher Zeit (YYYY-MM-DD). */
@@ -141,6 +149,9 @@ export function seasonOf(date: string): string {
   const start = m >= 7 ? y : y - 1;
   return `${start}/${String(start + 1).slice(2)}`;
 }
+
+/** Kalenderjahr, z. B. „2027“. */
+export const yearOf = (date: string) => date.slice(0, 4);
 
 export const inSeason = (events: Event[], season: string) => events.filter((e) => seasonOf(e.date) === season);
 
